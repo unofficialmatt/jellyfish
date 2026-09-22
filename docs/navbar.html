@@ -300,6 +300,10 @@
     <p class="callout-heading">Keep the JS breakpoint in sync</p>
     <p>The hamburger / submenu toggle logic in <span class="code-ref">navbar.js</span> decides mobile vs. desktop from a hardcoded JS global &mdash; <span class="code-ref">breakPoints.navBar</span> (<span class="code-ref">src/js/breakpoints.js</span>, default <span class="code-ref">1200</span>, matching <span class="variable-ref">$nav-expands</span>) &mdash; it doesn't read the CSS breakpoint. Change <span class="variable-ref">$nav-expands</span> without updating <span class="code-ref">breakPoints.navBar</span> to match, and the JS and CSS disagree right at the boundary (a submenu that should hover-open instead needs a tap, or vice versa). This dual source of truth is a known limitation, parked for removal alongside the rest of the navbar's JS in a future navigation rewrite.</p>
   </div>
+  <div class="callout has-icon">
+    <p class="callout-heading">The hamburger doesn't have to live inside .navbar</p>
+    <p><span class="code-ref">navbar.js</span> links a <span class="css-ref">.hamburger</span> button to its menu by <span class="code-ref">aria-controls</span> pointing at the menu's <span class="code-ref">id</span>, not by DOM nesting. Keep that attribute pair matched and the button can be placed anywhere in the markup &mdash; useful if a consumer theme's header layout needs it outside <span class="css-ref">.navbar-brand</span>.</p>
+  </div>
   <h3 class="h4">Variables</h3>
   <div class="variables-reference">
         <h4 class="h6">Sass variables</h4>

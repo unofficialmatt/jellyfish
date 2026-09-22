@@ -6,15 +6,17 @@ function jfGetNavbarType(navmenu) {
   }
 }
 
-function jfToggleNavBar(navbar, navbarType) {
-  // VARS
-  var navmenu = navbar.querySelector(".navbar-menu"),
-    navbarHamburgers = navbar.querySelectorAll(".hamburger");
-
-  // Only run if navbar exists
+function jfToggleNavBar(navmenu, navbarType) {
+  // Only run if navmenu exists
   if (!navmenu) {
     return;
   }
+
+  // Hamburgers are linked to the menu by aria-controls, not DOM nesting,
+  // so a trigger can live anywhere on the page (not just inside .navbar)
+  var navbarHamburgers = navmenu.id
+    ? document.querySelectorAll('[aria-controls="' + navmenu.id + '"]')
+    : [];
 
   // If navmenu doesnt have a data-attr type,
 
@@ -48,16 +50,17 @@ function jfToggleNavBar(navbar, navbarType) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  var navbarHamburgers = document.querySelectorAll(".navbar .hamburger");
+  var navbarHamburgers = document.querySelectorAll(".hamburger[aria-controls]");
 
   navbarHamburgers.forEach(function (hamburger) {
     hamburger.addEventListener("click", function (e) {
-      var navbar = this.closest(".navbar"),
-        navmenu = navbar.querySelector(".navbar-menu");
+      var navmenu = document.getElementById(
+        hamburger.getAttribute("aria-controls")
+      );
 
       if (navmenu) {
         var navbarType = jfGetNavbarType(navmenu);
-        jfToggleNavBar(navbar, navbarType);
+        jfToggleNavBar(navmenu, navbarType);
       }
     });
   });
@@ -101,11 +104,8 @@ document.addEventListener("keydown", function (e) {
     }
 
     activeNavMenus.forEach(function (navmenu) {
-      // Get the navbar
-      var navbar = navmenu.closest(".navbar");
-
       var navbarType = jfGetNavbarType(navmenu);
-      jfToggleNavBar(navbar, navbarType);
+      jfToggleNavBar(navmenu, navbarType);
     });
   }
 });
@@ -131,9 +131,6 @@ document.addEventListener("click", function (e) {
   }
 
   activeNavMenus.forEach(function (navmenu) {
-    // Get the navbar
-    var navbar = navmenu.closest(".navbar");
-
     // Get the navbar type
     var navbarType;
 
@@ -144,6 +141,6 @@ document.addEventListener("click", function (e) {
     }
 
     // Close the navbar
-    jfToggleNavBar(navbar, navbarType);
+    jfToggleNavBar(navmenu, navbarType);
   });
 });

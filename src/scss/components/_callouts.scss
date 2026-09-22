@@ -92,7 +92,7 @@
     letter-spacing: 0.02em;
   }
 
-  .callout a {
+  .callout a:not([class]) {
     font-weight: get-weight(bold);
     color: token(callout-link-color);
     &:hover,

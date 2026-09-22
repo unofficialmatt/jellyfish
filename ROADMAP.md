@@ -95,13 +95,32 @@ What shipped in the v5 modernisation, what's still open, and what was deliberate
 ## Outstanding for 5.0
 
 - **Docs SEO** — per-page canonical and Open Graph meta, JSON-LD (`TechArticle`, `BreadcrumbList`) and an `llms.txt` index. Not started. The head partial also still carries an `x-ua-compatible` meta that can go.
-- **Migration audit against real projects** — JellyPress (WordPress) is done and drove the two fixes above. Hits the migration table did *not* cover, worth adding to it: `.vw-100` (v4 full-bleed utility → `.bleed`), `.no-border` on cards (→ `--jf-card-border-width`), and `$borders` quietly becoming form-input-scoped, which reads oddly on non-form elements. Also worth a migration note: because `$borders`, `$border-radius` and friends are `token()` references now rather than literals, any consumer doing Sass maths on them (`$border-radius * 0.5`) breaks and needs `calc()`. Drupal themes still to audit.
+- **Migration audit against real projects** — JellyPress (WordPress) is done and drove the two fixes above. Hits the migration table did _not_ cover, worth adding to it: `.vw-100` (v4 full-bleed utility → `.bleed`), `.no-border` on cards (→ `--jf-card-border-width`), and `$borders` quietly becoming form-input-scoped, which reads oddly on non-form elements. Also worth a migration note: because `$borders`, `$border-radius` and friends are `token()` references now rather than literals, any consumer doing Sass maths on them (`$border-radius * 0.5`) breaks and needs `calc()`. Drupal themes still to audit.
 
 ---
 
 ## Future developments
 
 Decided against for now, with the reasoning, so each can be picked up cold.
+
+### Bugs found in consumter use
+
+node_modules/jellyfish-ui/src/scss/abstracts/01-tools/\_functions.scss
+Error: "'neutral' / '700' not found in $colors map. Cancelling compile."
+╷
+188 │ @return \_color-token("color", $base, $shade);
+
+when doing $color-headings-preferred: get-color(neutral, role-shade(emphasis)); in colors abstracts
+
+    node_modules/jellyfish-ui/src/scss/abstracts/01-tools/_functions.scss
+
+Error: $map: rgb(0, 121, 252) is not a map.
+   ╷
+97 │     @if not map-has-key($map, $key)
+│ ^^^^^^^^^^^^^^^^^^^^^^^
+
+$color-headings-preferred: get-color(primary);
+when using in color abstracts
 
 ### Navbar structural rewrite (5.1)
 
@@ -120,11 +139,11 @@ Considerable work, parked to hit the 5.0 deadline. The navbar keeps its bug fixe
 
 ### Sass module migration (`@use` / `@forward`) — not doing
 
-Staying on flat `@import`. Jellyfish ships as one stylesheet among many into WordPress and Drupal themes, where the consumer controls neither load order nor the Sass entry point; module isolation only pays off when a framework owns the whole cascade. Converting the manifests to `@forward` makes every partial an isolated module: cross-module variable and mixin references fail loudly, but cross-module *function* calls fail **silently** — Sass emits something like `em(32px)` as literal dead text. Fixing that means adding explicit `@use` to every file touching a helper, across the whole tree at once. Revisit only if Dart Sass 3.0 actually removes `@import`, likely alongside a build-tool change.
+Staying on flat `@import`. Jellyfish ships as one stylesheet among many into WordPress and Drupal themes, where the consumer controls neither load order nor the Sass entry point; module isolation only pays off when a framework owns the whole cascade. Converting the manifests to `@forward` makes every partial an isolated module: cross-module variable and mixin references fail loudly, but cross-module _function_ calls fail **silently** — Sass emits something like `em(32px)` as literal dead text. Fixing that means adding explicit `@use` to every file touching a helper, across the whole tree at once. Revisit only if Dart Sass 3.0 actually removes `@import`, likely alongside a build-tool change.
 
 ### Blanket `:where()` on base selectors — tried, reverted
 
-Zeroing the specificity of base element selectors lets themes override them without `!important`, but in environments with uncontrolled load order it also lets *any* unrelated bare-element rule win on a source-order tie. Two failures found in practice: a generic `body { font-size: … }` from plugin boilerplate silently rescaling the em-based type system, and `html { box-sizing: … }` tying with `* { box-sizing: inherit }` and flipping every border-box layout to content-box. A class always outranks a bare element anyway. `:where()` stays reserved for structural inner parts of a component and for individual rules that need an `!important` removed — case by case.
+Zeroing the specificity of base element selectors lets themes override them without `!important`, but in environments with uncontrolled load order it also lets _any_ unrelated bare-element rule win on a source-order tie. Two failures found in practice: a generic `body { font-size: … }` from plugin boilerplate silently rescaling the em-based type system, and `html { box-sizing: … }` tying with `* { box-sizing: inherit }` and flipping every border-box layout to content-box. A class always outranks a bare element anyway. `:where()` stays reserved for structural inner parts of a component and for individual rules that need an `!important` removed — case by case.
 
 ### `contrast-color()` + container style queries — revisit ~2027
 
