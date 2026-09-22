@@ -95,7 +95,7 @@ table.is-hoverable {
 }
 
 table.is-responsive {
-  @include below($table-responsive-breakpoint) {
+  @include layout-below($table-responsive-breakpoint) {
     thead {
       border: none;
       clip: rect(0 0 0 0);

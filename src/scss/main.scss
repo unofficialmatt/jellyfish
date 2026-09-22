@@ -1,5 +1,9 @@
-// Compiles all scss files into dist/css/jellyfish.css
 @charset "UTF-8";
+// Compiles all scss files into dist/css/jellyfish.css — this file (and the
+// dist/ it produces) is never what a consumer imports; real projects @import
+// the layer manifests below directly
+$scoped-layout: true;
+
 @import "abstracts/01-tools/__all";
 @import "abstracts/02-settings/__all";
 @import "base/__all";

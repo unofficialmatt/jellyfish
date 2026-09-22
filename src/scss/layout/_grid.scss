@@ -1,6 +1,13 @@
 // Grid chassis — shared by both engines: page shell, container, .col base,
 // .bleed helpers, .auto-grid, ordering.
 
+@if $scoped-layout {
+  body,
+  .grid-scope {
+    container: #{$token-prefix}-layout / inline-size;
+  }
+}
+
 // Optional page cap. Unset = no cap. Container adapts via its 100% maths;
 // --jf-bleed-space is re-capped so bleeds stop at the shell edge.
 .page {
@@ -63,7 +70,7 @@
   margin-inline-end: calc(var(#{token-name("bleed-space")}) * -1);
 }
 @each $point, $px in $breakpoints {
-  @include above($point) {
+  @include layout-above($point) {
     .bleed-#{$point} {
       margin-inline: calc(var(#{token-name("bleed-space")}) * -1);
     }
@@ -110,7 +117,7 @@
   }
 }
 @each $point, $px in $breakpoints {
-  @include above($point) {
+  @include layout-above($point) {
     @for $i from 1 through $grid-columns {
       .order-#{$point}-#{$i} {
         order: #{$i};

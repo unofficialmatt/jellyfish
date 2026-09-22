@@ -13,7 +13,8 @@ img {
   &.align-center {
     @extend %embedded-content;
   }
-  @include above(sm) {
+  // Float alignment follows the space, not the viewport.
+  @include layout-above(sm) {
     &.align-start,
     &.align-left {
       margin-block: 0 token(flow);

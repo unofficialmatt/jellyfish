@@ -29,7 +29,7 @@
   }
 }
 @each $point, $px in $breakpoints {
-  @include above($point) {
+  @include layout-above($point) {
     @for $i from 1 through $grid-columns {
       .grid > .col.#{$point}-#{$i} {
         #{token-name("col-span")}: #{$i};
@@ -58,28 +58,40 @@
   grid-column: span var(#{token-name("col-span")}) / -1;
 }
 
-@mixin col-bleed($n) {
+@mixin col-bleed($n, $side: both) {
   max-width: none;
   width: calc(100% + var(#{token-name("bleed-space")}) * #{$n});
+  @if $side == both {
+    margin-inline: calc(var(#{token-name("bleed-space")}) * -1);
+  } @else if $side == start {
+    margin-inline-start: calc(var(#{token-name("bleed-space")}) * -1);
+  } @else if $side == end {
+    margin-inline-end: calc(var(#{token-name("bleed-space")}) * -1);
+  }
 }
 .grid > .col.bleed {
   @include col-bleed(2);
 }
-.grid > .col.bleed-start,
+.grid > .col.bleed-start {
+  @include col-bleed(1, start);
+}
 .grid > .col.bleed-end {
-  @include col-bleed(1);
+  @include col-bleed(1, end);
 }
 @each $point, $px in $breakpoints {
-  @include above($point) {
+  @include layout-above($point) {
     .grid > .col.bleed-#{$point} {
       @include col-bleed(2);
     }
-    .grid > .col.bleed-start-#{$point},
+    .grid > .col.bleed-start-#{$point} {
+      @include col-bleed(1, start);
+    }
     .grid > .col.bleed-end-#{$point} {
-      @include col-bleed(1);
+      @include col-bleed(1, end);
     }
     .grid > .col.bleed-none-#{$point} {
       width: auto;
+      margin-inline: 0;
     }
   }
 }

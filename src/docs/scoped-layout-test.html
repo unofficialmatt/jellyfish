@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <title>Scoped layout test ~ 🎐 Jellyfish UI</title>
+  <meta name="description" content="Standalone harness for $scoped-layout — the grid, ordering, bleed and hide/show measuring a .grid-scope instead of the viewport. No docs sidebar, so the space maths is honest.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../dist/css/jellyfish.min.css" media="all">
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+</head>
+
+<body class="slt harness">
+  <div class="vp-edge start"></div>
+  <div class="vp-edge end"></div>
+
+  <section>
+    <div class="container">
+      <h1>Scoped layout test</h1>
+      <p class="note">A column class normally means the size of the whole page. With <code>$scoped-layout</code> on, add <code>.grid-scope</code> to any element and it becomes its own space instead &mdash; the grid, ordering, bleed and <code>hide-*</code> inside it measure that element, not the browser window. Each case below has a resize handle (drag the dashed edge) so you can change that space without touching the real window.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 id="scope-columns">1. Column count follows the scope, not the window</h2>
+      <p class="note">Drag the box narrower and wider &mdash; the grid should go from 1 up to 4 columns, at the same widths a full-page grid would use, just measured against the box instead of the window. The two tags show why this matters: <code>hide-below-md</code> follows the box; <code>vp-hide-below-md</code> always follows the real window, no matter how narrow you drag the box.</p>
+      <div class="resize-box">
+        <div class="grid-scope">
+          <div class="grid">
+            <div class="col xs-12 sm-6 md-4 lg-3"><div class="block">col 1</div></div>
+            <div class="col xs-12 sm-6 md-4 lg-3"><div class="block">col 2</div></div>
+            <div class="col xs-12 sm-6 md-4 lg-3"><div class="block">col 3</div></div>
+            <div class="col xs-12 sm-6 md-4 lg-3"><div class="block">col 4</div></div>
+          </div>
+          <span class="tag-hide follows-scope hide-below-md">hide-below-md (follows box)</span>
+          <span class="tag-hide follows-device vp-hide-below-md">vp-hide-below-md (follows device)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 id="scope-toggle-demo">2. Turning a scope on and off live</h2>
+      <p class="note">Two columns, each with its own small grid inside. With the toggle <strong>off</strong>, neither nested grid is its own scope, so they measure all the way up to the page &mdash; they stay full width even though their own column is only half that, and dragging the box does nothing to them. Switch the toggle <strong>on</strong> and each nested grid becomes its own scope, matching its column instead &mdash; now dragging the box reflows them.</p>
+      <button type="button" class="button" id="scope-toggle" aria-pressed="false" aria-controls="scope-toggle-target">
+        <span id="scope-toggle-label">Turn .grid-scope ON on the outer columns</span>
+      </button>
+      <div class="resize-box" style="margin-block-start: 1rem;">
+        <div class="grid" id="scope-toggle-target">
+          <div class="col md-6">
+            <div class="block">
+              outer col A
+              <div class="grid" style="margin-block-start: .5rem;">
+                <div class="col xs-12 sm-6"><div class="block edge-block">nested 1</div></div>
+                <div class="col xs-12 sm-6"><div class="block edge-block">nested 2</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="col md-6">
+            <div class="block">
+              outer col B
+              <div class="grid" style="margin-block-start: .5rem;">
+                <div class="col xs-12 sm-6"><div class="block edge-block">nested 1</div></div>
+                <div class="col xs-12 sm-6"><div class="block edge-block">nested 2</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 id="scope-order-bleed">3. Reordering and bleed inside a scope</h2>
+      <p class="note">Click a width below 900px and back above it. The first two blocks should swap places; the highlighted (green) block always stays last, and its edge should reach the true edge of the browser window &mdash; not just the edge of the dashed box. A bleed always escapes all the way to the page, whatever scope it's nested inside. (Buttons instead of a drag handle here on purpose: a draggable box needs its overflow set to show the handle, and that would trap the escaping bleed right back inside it.)</p>
+      <div class="button-list" role="group" aria-label="Scope width">
+        <button type="button" class="button" data-scope-width="360">Narrow (360px, below md)</button>
+        <button type="button" class="button" data-scope-width="960">Wide (960px, above md)</button>
+        <button type="button" class="button" data-scope-width="">Reset</button>
+      </div>
+      <div class="scope-box" id="case3-scope-box">
+        <div class="grid-scope">
+          <div class="grid">
+            <div class="col xs-12 md-4 order-md-2"><div class="block">order-md-2 (shows middle from md)</div></div>
+            <div class="col xs-12 md-4 order-md-1"><div class="block">order-md-1 (shows first from md)</div></div>
+            <div class="col xs-12 md-4 order-md-3 bleed-end-md"><div class="block edge-block">order-md-3 + bleed-end-md (shows last from md, bleeds right edge)</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 id="scope-nested">4. A scope inside another scope</h2>
+      <p class="note">Real case this stands in for: a card with its own internal grid, sitting inside a sidebar that's also a scope. The whole dashed box you're dragging is the outer scope (the "sidebar") &mdash; the pink label inside it just marks that, it isn't split into columns itself. Below it, narrower (60% as wide), is a second, nested scope (the "card") holding the two green columns. Drag the handle. <strong>What should happen:</strong> the green columns go side by side only once the <em>narrower green area itself</em> reaches 600px wide &mdash; not the dashed box, not the window. Watch the "inner scope width" number below: it should read 600px or more exactly when they do. <strong>What would mean it's broken:</strong> the columns splitting at some other width than that number shows.</p>
+      <div class="resize-box">
+        <div class="grid-scope">
+          <div class="block">Outer scope ("sidebar") &mdash; not itself split into columns, just the outer box.</div>
+          <div class="grid-scope" id="case4-inner-scope" style="width: 60%; margin-block-start: 1rem;">
+            <div class="grid">
+              <div class="col xs-12 sm-6"><div class="block edge-block">inner 1</div></div>
+              <div class="col xs-12 sm-6"><div class="block edge-block">inner 2</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <pre class="readout" id="case4-readout">…</pre>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 id="scope-table">5. A responsive table inside a scope</h2>
+      <p class="note">Drag the box across 900px. The table should stack to a card layout based on the <em>box's</em> width, not the window's &mdash; you should be able to make it stack in a full-width browser just by narrowing the box, and un-stack it again by widening the box, with no window resize at all.</p>
+      <div class="resize-box">
+        <div class="grid-scope">
+          <table class="has-border is-responsive table-auto-col">
+            <caption>Drag the handle below 900px to see it stack</caption>
+            <thead>
+              <tr><th scope="col">Species</th><th scope="col">Stinger</th><th scope="col">Habitat</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-label="Species">Cotylorhiza tuberculata</th>
+                <td data-label="Stinger">Mild</td>
+                <td data-label="Habitat">Mediterranean Sea</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Species">Pelagia noctiluca</th>
+                <td data-label="Stinger">Severe</td>
+                <td data-label="Habitat">Mediterranean Sea</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Species">Rhopilema nomadica</th>
+                <td data-label="Stinger">Severe</td>
+                <td data-label="Habitat">Indo-Pacific Ocean</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 id="scope-image">6. A floated image inside a scope</h2>
+      <p class="note">Drag the box across 600px. Above that, the image should float with text wrapping around it; below it, the image should just sit on its own line &mdash; driven by the box, not the window.</p>
+      <div class="resize-box">
+        <div class="grid-scope">
+          <p><img src="https://picsum.photos/160/100" class="align-start" alt="">Text should wrap around the floated image above the box's own 600px point, and stack below it under that &mdash; watch the box width, not the browser window, as you drag.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 id="scope-form">7. A form row inside a scope</h2>
+      <p class="note">Drag the box across 600px. Above that, the two fields should sit side by side, sharing the row equally; below it, they should stack.</p>
+      <div class="resize-box">
+        <div class="grid-scope">
+          <form class="form-row">
+            <label class="col" for="slt-fn">First name<input id="slt-fn" type="text" autocomplete="given-name"></label>
+            <label class="col" for="slt-ln">Last name<input id="slt-ln" type="text" autocomplete="family-name"></label>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 id="scope-width-needed">8. A scope needs something to measure</h2>
+      <p class="note">Turning something into a scope can shrink it to nothing if it has no width of its own to fall back on. Three boxes below: a plain control, a scope with an explicit width (fine), and a scope with no width, sized only by its own content. If the third box visibly collapses narrower than its text needs, that's the gotcha the docs warn about.</p>
+      <div class="collapse-repro">
+        <div class="control">plain control, no grid-scope</div>
+        <div class="sized grid-scope">grid-scope, width: 12rem &mdash; expected fine</div>
+        <div class="unsized grid-scope">grid-scope, no explicit width &mdash; expected to collapse</div>
+      </div>
+      <hr>
+      <p class="note">Same idea, as an inline element instead of a flex item:</p>
+      <span class="inline-block-repro grid-scope">inline-block grid-scope, no explicit width</span>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('scope-toggle');
+      var label = document.getElementById('scope-toggle-label');
+      var target = document.getElementById('scope-toggle-target');
+
+      btn.addEventListener('click', function () {
+        var on = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(on));
+        target.querySelectorAll(':scope > .col').forEach(function (col) {
+          col.classList.toggle('grid-scope', on);
+        });
+        label.textContent = on
+          ? 'Turn .grid-scope OFF on the outer columns'
+          : 'Turn .grid-scope ON on the outer columns';
+      });
+
+      var scopeBox = document.getElementById('case3-scope-box');
+      document.querySelectorAll('[data-scope-width]').forEach(function (widthBtn) {
+        widthBtn.addEventListener('click', function () {
+          var width = widthBtn.getAttribute('data-scope-width');
+          scopeBox.style.maxWidth = width ? width + 'px' : '';
+        });
+      });
+
+      function px(n) { return Math.round(n * 100) / 100 + 'px'; }
+
+      var case4Readout = document.getElementById('case4-readout');
+      var case4Scope = document.getElementById('case4-inner-scope');
+      function updateCase4Readout() {
+        var w = case4Scope.getBoundingClientRect().width;
+        case4Readout.textContent = 'inner scope width  ' + px(w) + '  (columns should split side by side once this crosses 600px)';
+      }
+      if (window.ResizeObserver) {
+        new ResizeObserver(updateCase4Readout).observe(case4Scope);
+      } else {
+        updateCase4Readout();
+        window.addEventListener('resize', updateCase4Readout, { passive: true });
+      }
+    })();
+  </script>
+</body>
+
+</html>

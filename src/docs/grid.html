@@ -204,6 +204,28 @@
 </div>
 
 <div class="section is-tight bg-base">
+  <h2 class="h3" id="scoped-layout">Scoped layout</h2>
+  <p>A column class means the size of the space you're in &mdash; by default, that space is the page. With <span class="variable-ref">$scoped-layout: true</span> (Sass, <span class="code-ref">!default false</span>), <span class="css-ref">.grid</span>/<span class="css-ref">.row</span> columns, <span class="css-ref">.order-*</span>, <span class="css-ref">.bleed-*</span> and <span class="css-ref">hide-*</span> all measure the nearest ancestor <span class="code-ref">@container #{$token-prefix}-layout</span> (<span class="code-ref">jf-layout</span> at the default prefix) instead of the viewport. <span class="code-ref">&lt;body&gt;</span> declares that container by default, so a normal page is unchanged &mdash; a column class still means "when the page is this wide." Add <span class="css-ref">.grid-scope</span> to any block-level element to give it its own, narrower space; a column layout inside it (a sidebar, a card, a modal body) then follows <em>that</em> space instead of the page.</p>
+  <pre class="language-markup"><code><!--
+      <div class="grid-scope">
+        <div class="grid">
+          <div class="col sm-6 md-4">…</div>
+          <div class="col sm-6 md-4">…</div>
+          <div class="col sm-6 md-4">…</div>
+        </div>
+      </div>
+      --></code></pre>
+  <p>Browsers without container-query support fall back to the ordinary viewport media query automatically &mdash; nothing to opt into. Forms, embedded-image floats and responsive tables all route through the same space as the grid. Only the navbar and the <span class="code-ref">:root</span> custom-property breakpoints deliberately stay viewport-based: the navbar's JS reads <span class="code-ref">window.innerWidth</span> directly and has to agree with a device-level query, and root custom properties describe the page as a whole, not a layout region.</p>
+  <p>Use <span class="css-ref">.hide-{bp}</span> / <span class="css-ref">.hide-above-{bp}</span> / <span class="css-ref">.hide-below-{bp}</span> for "hide when this space is this size" &mdash; they follow <span class="css-ref">.grid-scope</span> the same way columns do. When something should hide by the physical <strong>screen</strong> size regardless of the space it sits in, use the <span class="code-ref">$scoped-layout</span>-only <span class="css-ref">.vp-hide-{bp}</span> / <span class="css-ref">.vp-hide-above-{bp}</span> / <span class="css-ref">.vp-hide-below-{bp}</span> family instead &mdash; same breakpoint names, always viewport.</p>
+  <div class="callout has-icon warning">
+    <p class="callout-heading">.grid-scope needs a size to measure</p>
+    <p><span class="code-ref">container-type: inline-size</span> gives an element inline-size containment, which stops it sizing to its own content. Adding <span class="css-ref">.grid-scope</span> to an element that has no explicit width and would otherwise size from its content &mdash; an auto-sized flex item, an <span class="code-ref">inline-block</span> &mdash; can collapse it. Give it an explicit width (or a sizing context like <span class="code-ref">flex: 1</span>) before adding <span class="css-ref">.grid-scope</span>.</p>
+  </div>
+  <p>The <a href="#classic-scrollbar-caveat">classic-scrollbar bleed caveat</a> below applies identically here &mdash; <span class="css-ref">.grid-scope</span> doesn't change it, since <span class="code-ref">--jf-bleed-space</span> stays <span class="code-ref">100vw</span>-based regardless of the flag.</p>
+  <p><span class="bold">See it live:</span> the <a href="./scoped-layout-test.html">scoped layout test page</a> is a standalone harness (no sidebar) with a draggable resize box per case &mdash; column count, a live <span class="css-ref">.grid-scope</span> toggle, order/bleed inside a scope, nested scopes, and the collapse gotcha above.</p>
+</div>
+
+<div class="section is-tight bg-base">
   <h2 class="h3">Containers</h2>
   <p>A <span class="css-ref">.container</span> is full width with the side space applied as <em>padding</em>, computed from <span class="code-ref">100%</span> so it's exact &mdash; content is precisely <span class="code-ref">--jf-container-max</span> once the page is wide enough, <span class="code-ref">--jf-container-gutter</span> otherwise. The knobs are custom properties &mdash; override at <span class="code-ref">:root</span> or on a scope, no recompile:</p>
   <p><span class="bold">See it live:</span> the <a href="./container-test.html">container &amp; bleed test page</a> is a standalone harness (no sidebar, so the viewport maths is honest) with viewport rulers and a live readout for every case below.</p>
@@ -254,7 +276,7 @@
         <div class="col md-6 bleed-end"><img src="…" alt="…"></div>
       </div>
       --></code></pre>
-  <div class="callout has-icon warning">
+  <div class="callout has-icon warning" id="classic-scrollbar-caveat">
     <p class="callout-heading">Classic-scrollbar caveat</p>
     <p>Bleeds are <span class="code-ref">100vw</span>-based (a nested element can't measure the viewport otherwise), and <span class="code-ref">100vw</span> includes the scrollbar. With an overlay scrollbar that's exact; with a classic scrollbar a full bleed's far edge sits under it. Put <span class="code-ref">overflow-x: clip</span> on <span class="code-ref">&lt;body&gt;</span> (not <span class="code-ref">hidden</span> &mdash; <span class="code-ref">clip</span> keeps <span class="code-ref">position: sticky</span> working) if a sliver of horizontal scroll shows. For pixel accuracy, a script setting <span class="code-ref">--jf-bleed-space</span> from <span class="code-ref">innerWidth - documentElement.clientWidth</span> is the only fully-reliable route.</p>
   </div>

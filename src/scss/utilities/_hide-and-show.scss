@@ -25,7 +25,7 @@ $i in $breakpoints {
 
   // If we're not on the first loop through, set up classes that only affect this breakpoint size
   @if $loop_count !=1 {
-    @include between($last, $point) {
+    @include layout-between($last, $point) {
       .hide-#{$last} {
         display: none !important;
       }
@@ -41,7 +41,7 @@ $i in $breakpoints {
   }
 
   #{$hide-below-selector} {
-    @include below($point) {
+    @include layout-below($point) {
       display: none !important;
     }
   }
@@ -55,12 +55,36 @@ $i in $breakpoints {
   }
 
   #{$hide-above-selector} {
-    @include above($point) {
+    @include layout-above($point) {
       display: none !important;
     }
   }
   $last: $point; // Store the current point to be used on the next loop
   $loop_count: $loop_count+1; // Increment loop count
+}
+
+@if $scoped-layout {
+  $vp-last: null;
+  @each $point, $i in $breakpoints {
+    .vp-hide-below-#{$point} {
+      @include below($point) {
+        display: none !important;
+      }
+    }
+    .vp-hide-above-#{$point} {
+      @include above($point) {
+        display: none !important;
+      }
+    }
+    @if $vp-last {
+      .vp-hide-#{$vp-last} {
+        @include between($vp-last, $point) {
+          display: none !important;
+        }
+      }
+    }
+    $vp-last: $point;
+  }
 }
 
 .text-replace {

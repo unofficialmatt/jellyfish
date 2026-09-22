@@ -462,6 +462,11 @@
         <td><span class="code-ref">(sm: 600px, md: 900px, lg: 1200px, xl: 1800px)</span></td>
         <td>Flat <span class="code-ref">key: px</span> map, <a href="./breakpoints.html">fixed</a> &mdash; not overridable. Keys are the grid / visibility class namespace; values feed the media mixins.</td>
       </tr>
+      <tr>
+        <td><span class="variable-ref">$scoped-layout</span></td>
+        <td><span class="code-ref">false</span></td>
+        <td>Opt in to <a href="./grid.html#scoped-layout">container-based grid, order, bleed and hide/show</a> &mdash; <span class="css-ref">.col</span>, <span class="css-ref">.order-*</span>, <span class="css-ref">.bleed-*</span> and <span class="css-ref">hide-*</span> measure the nearest <span class="css-ref">.grid-scope</span> ancestor (<span class="code-ref">&lt;body&gt;</span> by default) instead of the viewport. Off is byte-identical to a build without the flag.</td>
+      </tr>
     </tbody>
   </table>
 

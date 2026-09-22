@@ -1,0 +1,78 @@
+// Shared chrome for the standalone, no-sidebar test harnesses (container-test.html,
+// scoped-layout-test.html): viewport rulers, section rhythm, the two demo-block
+// colours, and the live-readout typography. Each page's own file adds only what's
+// specific to it — .readout's positioning differs (a fixed HUD vs inline per-case),
+// so that part stays local.
+.harness {
+  margin: 0;
+  padding-block: token(space-lg) token(space-2xl);
+  // Contains the residual scrollbar-width bleed overshoot without creating a
+  // scroll container.
+  overflow-x: clip;
+
+  // Fixed rulers at the true viewport edges — a bleed is correct when a
+  // bleeding block's edge sits on these (or, with a classic scrollbar, just
+  // under the right one).
+  .vp-edge {
+    position: fixed;
+    inset-block: 0;
+    width: token(border-width-strong);
+    background: token(color-error-500);
+    z-index: 9999;
+    pointer-events: none;
+
+    &.start {
+      inset-inline-start: 0;
+    }
+    &.end {
+      inset-inline-end: 0;
+    }
+  }
+
+  .readout {
+    padding: token(space-2xs) token(space-xs);
+    font-family: token(font-monospace);
+    font-size: token(font-size-xs);
+    line-height: token(leading-base);
+    background: token(color-neutral-900);
+    color: token(color-neutral-50);
+    white-space: pre;
+  }
+
+  // Spacing between numbered test cases only — a nested real .section (the
+  // seam-collapse / is-tight / is-loose cases on container-test.html) must
+  // keep its own margin-free seam behaviour, not inherit this.
+  > section {
+    margin-block-end: token(space-xl);
+  }
+  h2 {
+    margin-block: 0 token(space-3xs);
+  }
+  .note {
+    margin-block: 0 token(space-md);
+    max-width: 80ch;
+  }
+
+  // Content-box marker.
+  .block {
+    background: token(color-primary-50);
+    border: token(border-width) token(border-style) token(color-primary-300);
+    color: token(color-primary-900);
+    padding: token(space-sm);
+    border-radius: token(radius-md);
+  }
+
+  // A block that bleeds, or otherwise needs to stand out — distinct colour so
+  // the edges read clearly.
+  .edge-block {
+    background: token(color-success-50);
+    border-color: token(color-success-400);
+    color: token(color-success-900);
+  }
+
+  hr {
+    margin-block: token(space-sm);
+    border: 0;
+    border-block-start: token(border-width) dashed token(border-color);
+  }
+}

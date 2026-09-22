@@ -488,7 +488,7 @@ div.code-toolbar {
 // still gives its Action / Effect column the remaining width.
 #content table:not(.table-auto-col),
 .table-left-col {
-  @include above($table-responsive-breakpoint) {
+  @include layout-above($table-responsive-breakpoint) {
     tr > *:first-child {
       inline-size: 18rem;
     }

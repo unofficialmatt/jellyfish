@@ -200,8 +200,8 @@ form {
     padding-inline: calc(get-space(2xs) * 0.5);
   }
 }
-// Bare columns fill equally from sm up (same as .row).
-@include above(sm) {
+// Bare columns fill equally from sm up (same as .row; follows the same space).
+@include layout-above(sm) {
   .form-row > .col {
     flex: 1 1 0;
     max-width: 100%;

@@ -1,0 +1,90 @@
+// Shared rulers/rhythm/.block colours come from .harness (_docs-harness.scss) —
+// this file only has what's specific to the scoped-layout cases.
+body.slt {
+  .readout {
+    margin-block: token(space-sm);
+    border-radius: token(radius-md);
+    display: inline-block;
+  }
+
+  // Drag the inline-end handle to resize independently of the viewport — the
+  // only way to see a container query re-trigger without touching window size.
+  .resize-box {
+    resize: inline;
+    overflow: auto;
+    max-width: 100%;
+    min-width: 12rem;
+    padding: token(space-sm);
+    border: token(border-width-strong) dashed token(color-secondary-600);
+    border-radius: token(radius-md);
+  }
+
+  // Same idea as .resize-box, but width-toggled by buttons instead of dragged —
+  // no `overflow` set, so a .bleed inside it can still visually escape the box.
+  // `resize` needs overflow != visible to render its handle, which would clip
+  // an escaping bleed right back in — this variant is for the one case where
+  // bleed needs to be seen reaching the viewport edge, not the box edge.
+  // No padding-inline: --jf-bleed-space has no way to know about it, so any
+  // inline padding here silently eats into the bleed's reach (confirmed via
+  // the live readout — it accounted for the whole measured shortfall).
+  .scope-box {
+    max-width: 100%;
+    min-width: 12rem;
+    margin-block-start: token(space-sm);
+    padding-block: token(space-sm);
+    border: token(border-width-strong) dashed token(color-secondary-600);
+    border-radius: token(radius-md);
+    @include motion(max-width);
+  }
+
+  .tag-hide {
+    display: inline-block;
+    padding: token(space-3xs) token(space-2xs);
+    border-radius: token(radius-md);
+    font-family: token(font-monospace);
+    font-size: token(font-size-xs);
+  }
+  .tag-hide.follows-scope {
+    background: token(color-success-100);
+    color: token(color-success-900);
+  }
+  .tag-hide.follows-device {
+    background: token(color-secondary-100);
+    color: token(color-secondary-900);
+  }
+
+  // The collapse-gotcha repro: a plain control, a sized .grid-scope (fine), an
+  // unsized one (expected to collapse — inline-size containment stops it
+  // sizing from content).
+  .collapse-repro {
+    display: flex;
+    gap: token(space-sm);
+    align-items: flex-start;
+
+    > * {
+      padding: token(space-sm);
+      border-radius: token(radius-md);
+      flex: 0 0 auto;
+    }
+    .control {
+      background: token(color-primary-50);
+      border: token(border-width) token(border-style) token(color-primary-300);
+    }
+    .sized {
+      background: token(color-success-50);
+      border: token(border-width) token(border-style) token(color-success-400);
+      width: 12rem;
+    }
+    .unsized {
+      background: token(color-error-100);
+      border: token(border-width) token(border-style) token(color-error-400);
+    }
+  }
+  .inline-block-repro {
+    display: inline-block;
+    background: token(color-error-100);
+    border: token(border-width) token(border-style) token(color-error-400);
+    padding: token(space-sm);
+    border-radius: token(radius-md);
+  }
+}

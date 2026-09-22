@@ -15,7 +15,7 @@
 }
 
 // Bare columns fill equally from sm up.
-@include above(sm) {
+@include layout-above(sm) {
   .row > .col {
     flex: 1 1 0;
     max-width: 100%;
@@ -29,7 +29,7 @@
   }
 }
 @each $point, $px in $breakpoints {
-  @include above($point) {
+  @include layout-above($point) {
     @for $i from 1 through $grid-columns {
       .row > .col.#{$point}-#{$i} {
         flex: 0 0 #{$grid-one-col * $i};
@@ -67,7 +67,7 @@
   }
 }
 @each $point, $px in $breakpoints {
-  @include above($point) {
+  @include layout-above($point) {
     .row.collapse-#{$point} {
       margin-inline: 0;
       row-gap: 0;

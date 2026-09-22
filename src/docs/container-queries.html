@@ -7,6 +7,7 @@
 <h1 class="section-heading h2">Container queries</h1>
 <div class="section is-tight bg-base">
   <p class="standfirst">A <a href="./breakpoints.html">breakpoint</a> reacts to the viewport; a container query reacts to the size of a component's own ancestor &mdash; the same card can stack in a narrow sidebar and sit side-by-side in a wide one, on the same page, at the same viewport width.</p>
+  <p>The <a href="./grid.html#scoped-layout"><span class="variable-ref">$scoped-layout</span></a> setting applies this same idea to the grid itself &mdash; with it on, <span class="css-ref">.grid</span>/<span class="css-ref">.row</span> columns, ordering, bleed and <span class="css-ref">hide-*</span> all measure the nearest <span class="css-ref">.grid-scope</span> instead of the viewport, using the mixins below under the hood. The <a href="./scoped-layout-test.html">scoped layout test page</a> is a live, draggable version of everything on this page.</p>
 </div>
 
 <div class="section is-tight bg-base">
