@@ -49,7 +49,7 @@ $color-role-shades: check-role-map(
   "$color-role-shades"
 );
 
-$link-color: primary !default; // Default family for links, output as css props --link-color-*
+$link-color: primary !default; // Default family for links, output as css props --link-color-default-*
 
 $color-text: get-color(neutral, 1000) !default;
 $color-text-muted-mix: 70% !default; // secondary content: captions, .text-muted

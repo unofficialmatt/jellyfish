@@ -80,16 +80,17 @@
 }
 
 // One declaration for "this element is its own surface". Sets the surface + its
-// paired text (and heading) colour and re-mixes the muted / subtle text tiers
-// against the new surface. Links are left alone — they keep whatever
-// --jf-link-color* is in scope (the :root role aliases, which flip); a consumer
-// sets --jf-link-color in their own rule for a per-surface accent.
+// paired text (and heading) colour, resets the link-on-surface override, and
+// re-mixes the muted / subtle text tiers against the new surface.
 @mixin surface($surface, $on, $headings: null) {
   #{token-name("color-surface")}: #{$surface};
   #{token-name("color-text")}: #{$on};
   @if $headings != null {
     #{token-name("color-headings")}: #{$headings};
   }
+  #{token-name("link-color")}: initial;
+  #{token-name("link-color-active")}: initial;
+  #{token-name("link-color-visited")}: initial;
   @include surface-text-tiers;
 }
 
@@ -128,7 +129,7 @@
     }
   }
 
-  #{token-name("link-color-visited")}: #{token(
+  #{token-name("link-color-default-visited")}: #{token(
       color-#{$link-color}-#{$dark-link-visited-color-shade}
     )};
 

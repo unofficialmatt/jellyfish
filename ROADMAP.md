@@ -95,9 +95,10 @@ What shipped in the v5 modernisation, what's still open, and what was deliberate
 ## Outstanding for 5.0
 
 - **Docs SEO** — per-page canonical and Open Graph meta, JSON-LD (`TechArticle`, `BreadcrumbList`) and an `llms.txt` index. Not started. The head partial also still carries an `x-ua-compatible` meta that can go.
-- **Migration audit against real projects** — JellyPress (WordPress) is done and drove the two fixes above. Hits the migration table did _not_ cover, worth adding to it: `.vw-100` (v4 full-bleed utility → `.bleed`), `.no-border` on cards (→ `--jf-card-border-width`), and `$borders` quietly becoming form-input-scoped, which reads oddly on non-form elements. Also worth a migration note: because `$borders`, `$border-radius` and friends are `token()` references now rather than literals, any consumer doing Sass maths on them (`$border-radius * 0.5`) breaks and needs `calc()`. Drupal themes still to audit.
+- **Migration audit against real projects** — JellyPress (WordPress) is done and drove the two fixes above. Migration-table gaps it surfaced (`.vw-100` → `.bleed`, `.no-border` on cards → `--jf-card-border-width`, `$border-width`/`-color`/`-style` living in `_forms.scss`, and `get-*()`/`token()`-based settings breaking Sass maths) are now rows in `whats-new.html`'s migration table. Drupal themes still to audit.
 - **Scoped layout** (`$scoped-layout`, opt-in, default `false` in `_breakpoints.scss`). `layout-above/-below/-between` measure the nearest `.grid-scope` (default `body`) instead of the viewport; `.grid`, `.row`, order, bleed and `hide-*` route through them, plus a new viewport-only `.vp-hide-*` family and (mirroring `.grid`/`.row`) `.form-row`, embedded-image floats and `table.is-responsive`. Nav stays viewport-based (pairs with `navbar.js`'s `window.innerWidth`). Bundled bug fix, independent of the flag: `.grid > .col.bleed*` only grew inline-end because `.grid.grid > *` reset its margin — fixed in `col-bleed`. `--jf-bleed-space` stays `100vw`-based (a `cqi` alternative can't target a specific named ancestor, so it was rejected). Container name is `#{$token-prefix}-layout`, not hardcoded, so it rebrands with everything else. Docs (`grid.html` §Scoped layout, `variables.html`, plus "see it live" links from `forms.html`, `media.html`, `tables.html`, `utilities.html`, `container-queries.html`) and a cross-browser test harness (`scoped-layout-test.html`, 8 cases) are in. `_breakpoints.scss`'s `!default` is what a real consumer actually inherits (they `@import` the layer manifests directly, never `main.scss`) — so `main.scss` itself sets `$scoped-layout: true` before its own imports, purely to make the internal `dist/css/jellyfish.min.css` build (which the docs site and the repo's own `index.html` both link to) demonstrate the feature. No separate build needed: neither compiled file is ever consumer-facing, so there was nothing to protect by keeping `dist/css` on the real default. Still open: the actual cross-browser pass (Safari/Firefox, the `@supports` fallback path).
 - **Nested `.grid` inside a `.col` doesn't align to the outer 12-column grid** — pre-existing, independent of `$scoped-layout`. `.subgrid-rows` (`grid.html#aligning-cards`) solves row-height, not column-track, alignment. Undecided whether a `subgrid`-column variant belongs here or as a follow-up.
+- **Link colour doesn't reset at nested `.bg-*` boundaries** — `.bg-*` deliberately never auto-picks link colour, so overriding it for one themed surface meant setting the link token directly on that surface's rule, which then leaked into every surface nested inside it (ordinary inheriting property, no reset). Fixed by splitting the token in two and renaming for brevity at the call site: `--jf-link-color-default*` is the ambient, flipping role alias (was plain `--jf-link-color*`); the short `--jf-link-color*` names are now the opt-in per-surface override, reset to `initial` by `surface()` (`abstracts/01-tools/_mixins.scss`) on every `.bg-*` application so a nested surface can't inherit an ancestor's override. `base/_scaffolding.scss`'s `a`/`:visited`/`:hover,:focus` read `var(--jf-link-color*, var(--jf-link-color-default*))`. Docs updated (`theme-colors.html#surfaces`, `variables.html`, `whats-new.html` breaking-changes table). Implemented this session, awaiting compile / baseline diff and review.
 
 ---
 
@@ -105,24 +106,16 @@ What shipped in the v5 modernisation, what's still open, and what was deliberate
 
 Decided against for now, with the reasoning, so each can be picked up cold.
 
-### Bugs found in consumter use
+### `$colors` extension breaks depending on import order — parked
 
-node_modules/jellyfish-ui/src/scss/abstracts/01-tools/\_functions.scss
-Error: "'neutral' / '700' not found in $colors map. Cancelling compile."
-╷
-188 │ @return \_color-token("color", $base, $shade);
+`_03-colors.scss` expands `$colors` from a bare seed colour into a full 25–1000 shade-map exactly once, as a side effect of parsing that file (`abstracts/02-settings/_03-colors.scss:17-31`). Every accessor downstream — `get-color()`, `get-color-role()`, `get-on-color()` (`abstracts/01-tools/_functions.scss`) and `map-to-css-properties()` (`_mixins.scss`, called from `base/_00-css-props.scss`) — assumes every entry in `$colors` is already a shade-map by then. But `getting-started.html` documents extending `$colors` with `map-merge` in the consumer's own settings file, imported *after* Jellyfish's abstracts — i.e. after that one-shot expansion already ran. Two failure shapes follow, both reproduced:
 
-when doing $color-headings-preferred: get-color(neutral, role-shade(emphasis)); in colors abstracts
+- Merging in a new family (`$colors: map-merge($colors, ("brand": #0b7))`, exactly as documented) leaves it as a raw colour. The first component loop that reaches it (`buttons`/`chips`/`callouts`/`tables`/`accordion`, all `@each` over `$colors` via `_create-ui-elements.scss`) calls `get-on-color()` → `map-has-key()` on a literal colour → Sass's own `$map: <colour> is not a map` error.
+- Replacing `$colors` wholesale and dropping a default family (e.g. `neutral`) breaks anything — Jellyfish's own `$color-headings-preferred` default, or a consumer copy of that line — still referencing it: `_color-token`'s `'#{family}' / '#{shade}' not found in $colors map` guard.
 
-    node_modules/jellyfish-ui/src/scss/abstracts/01-tools/_functions.scss
+Same shape of trap exists for `$type-scale` / `$type-leading` (add a step to one without a matching key in the other → `leading-for()` errors), just less likely to be hit since the docs don't push consumers toward extending it.
 
-Error: $map: rgb(0, 121, 252) is not a map.
-   ╷
-97 │     @if not map-has-key($map, $key)
-│ ^^^^^^^^^^^^^^^^^^^^^^^
-
-$color-headings-preferred: get-color(primary);
-when using in color abstracts
+Currently manageable by commenting the affected defaults out, but confusing — worth fixing properly. Direction, not yet decided: make the accessors (`_color-token`, `get-on-color`, `get-color-role`, `get-color-raw`, `map-to-css-properties`) expand a still-raw family on the fly instead of requiring `$colors` pre-normalised — self-healing regardless of import order, no change to the documented consumer workflow. Alternatives considered: move the one-shot expansion later (into `base/_00-css-props.scss`, right before it's consumed) — smaller diff but still order-dependent for anything reading `$colors` before base loads; or expose `expand-color-palette($colors)` publicly and document a second call after merging — smallest change but doesn't remove the footgun, just documents it.
 
 ### Navbar structural rewrite (5.1)
 

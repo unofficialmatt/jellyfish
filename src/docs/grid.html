@@ -221,6 +221,32 @@
     <p class="callout-heading">.grid-scope needs a size to measure</p>
     <p><span class="code-ref">container-type: inline-size</span> gives an element inline-size containment, which stops it sizing to its own content. Adding <span class="css-ref">.grid-scope</span> to an element that has no explicit width and would otherwise size from its content &mdash; an auto-sized flex item, an <span class="code-ref">inline-block</span> &mdash; can collapse it. Give it an explicit width (or a sizing context like <span class="code-ref">flex: 1</span>) before adding <span class="css-ref">.grid-scope</span>.</p>
   </div>
+  <div class="callout has-icon warning">
+    <p class="callout-heading">A container is also a containing block for position: fixed</p>
+    <p>Layout containment (part of what <span class="code-ref">container-type: inline-size</span> gives an element) makes it the containing block for any <span class="code-ref">position: fixed</span> or <span class="code-ref">absolute</span> descendant &mdash; the same effect as <span class="code-ref">transform</span> or <span class="code-ref">filter</span>. Since <span class="code-ref">&lt;body&gt;</span> is the container by default, a genuinely viewport-pinned element anywhere on the page &mdash; a fixed navbar, a parallax <span class="code-ref">background-attachment: fixed</span> section &mdash; stops tracking the viewport and tracks <span class="code-ref">&lt;body&gt;</span> instead. There's no property the fixed element itself can set to undo an ancestor's containment, so the fix has to change one of the two ends:</p>
+    <ul>
+      <li>An overlay that's conceptually above the whole page &mdash; an off-canvas drawer, a toast, a cookie banner &mdash; use <span class="code-ref">&lt;dialog&gt;</span> or <span class="code-ref">popover</span> instead of <span class="code-ref">position: fixed</span>. Both render in the top layer, outside containing-block rules entirely; it's already how <a href="./modals.html">modals</a> stay unaffected.</li>
+      <li>Page furniture that has to sit next to scoped content, like a fixed navbar above a page built from <span class="css-ref">.grid</span>/<span class="css-ref">.row</span> &mdash; move the container boundary instead: reset <span class="code-ref">&lt;body&gt;</span> back to <span class="code-ref">container-type: normal</span>, and put <span class="css-ref">.grid-scope</span> on a wrapper around just the scoped content, excluding the fixed element.</li>
+    </ul>
+    <pre class="language-markup"><code><!--
+      <body>
+        <header class="navbar" style="position: fixed">…</header>
+        <main class="grid-scope">
+          <div class="container">
+            <div class="row">…</div>
+          </div>
+        </main>
+      </body>
+      --></code></pre>
+    <pre class="language-scss"><code>
+      // your theme's own settings/base file, imported after Jellyfish's layers
+      body {
+        container-type: normal;
+        container-name: none;
+      }
+    </code></pre>
+    <p><span class="css-ref">main.grid-scope</span> becomes the nearest <span class="code-ref">jf-layout</span> container, so everything inside it measures the same width <span class="code-ref">&lt;body&gt;</span> would have given it anyway &mdash; the navbar isn't a descendant of that wrapper, so it's never in scope to begin with.</p>
+  </div>
   <p>The <a href="#classic-scrollbar-caveat">classic-scrollbar bleed caveat</a> below applies identically here &mdash; <span class="css-ref">.grid-scope</span> doesn't change it, since <span class="code-ref">--jf-bleed-space</span> stays <span class="code-ref">100vw</span>-based regardless of the flag.</p>
   <p><span class="bold">See it live:</span> the <a href="./scoped-layout-test.html">scoped layout test page</a> is a standalone harness (no sidebar) with a draggable resize box per case &mdash; column count, a live <span class="css-ref">.grid-scope</span> toggle, order/bleed inside a scope, nested scopes, and the collapse gotcha above.</p>
 </div>

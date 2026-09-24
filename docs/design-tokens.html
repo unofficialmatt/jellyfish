@@ -3,10 +3,9 @@
 
   <head>
     <meta charset="utf-8">
-    <title>Design Tokens ~ 🎐 Jellyfish UI</title>
+    <title>Design Tokens ~ 🪼 Jellyfish UI</title>
     <meta name="description" content="The non-colour design token axes — spacing, line height, radius, border, elevation, motion — shown rendered.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="color-scheme" content="light dark">
     <script>
       // Pre-paint: apply stored theme + text-size preferences before the first
@@ -317,6 +316,36 @@
   }
   jfDebounce("resize", debounceExample, 100, ["changeCase"]);
   jfDebounce("scroll", debounceExample, ["changeColor"]);
+</script>
+<script type="text/javascript">
+  // Tab-away easter egg: the jellyfish swims across the tab title while you're not looking.
+  (function () {
+    var originalTitle = document.title;
+    var track = ["~", "≈", "-", "~", "≈", "~", "-", "≈"];
+    var pos = 0;
+    var dir = 1;
+    var timer = null;
+
+    function frame() {
+      var chars = track.slice();
+      chars[pos] = "🪼";
+      document.title = chars.join("");
+      if (pos === track.length - 1) dir = -1;
+      else if (pos === 0) dir = 1;
+      pos += dir;
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        pos = 0;
+        dir = 1;
+        timer = setInterval(frame, 350);
+      } else {
+        clearInterval(timer);
+        document.title = originalTitle;
+      }
+    });
+  })();
 </script>
 </body>
 

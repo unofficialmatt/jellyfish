@@ -109,11 +109,13 @@
     </div>
   </div>
   <div class="callout has-icon warning">
-    <p class="callout-heading">Links don't change with the surface</p>
-    <p><span class="css-ref">.bg-*</span> deliberately leaves <span class="code-ref">--jf-link-color</span> alone &mdash; a link keeps whatever colour is already in scope (the <code class="code-ref">:root</code> role aliases, which flip with the theme) rather than something re-picked for the new background. On a colour surface where that default doesn't read well, override <span class="code-ref">--jf-link-color</span> yourself, scoped to the surface, and run it through the same <a href="./mixins.html">contrast linter</a> the framework itself uses so it's WCAG-checked at build time too:</p>
+    <p class="callout-heading">Links don't change with the surface &mdash; unless you opt one in</p>
+    <p><span class="css-ref">.bg-*</span> deliberately doesn't re-pick link colour for the new background &mdash; a link keeps whatever <span class="code-ref">--jf-link-color-default</span> role alias is already in scope (flips with the theme) by default. On a colour surface where that default doesn't read well, set <span class="code-ref">--jf-link-color</span> (plus <span class="code-ref">-active</span> / <span class="code-ref">-visited</span> for the hover and visited states) scoped to that surface, and run it through the same <a href="./mixins.html">contrast linter</a> the framework itself uses so it's WCAG-checked at build time too. Every <span class="css-ref">.bg-*</span> rule resets these three to <span class="code-ref">initial</span> on itself, so the override can't leak into a surface nested inside it &mdash; in the example above, <span class="code-ref">.bg-base</span> and <span class="code-ref">.bg-secondary</span> would fall straight back to the default link colour without needing their own override too:</p>
     <pre class="language-scss"><code>
       .bg-primary {
         --jf-link-color: #{get-color-raw(primary, 900)};
+        --jf-link-color-active: #{get-color-raw(primary, 1000)};
+        --jf-link-color-visited: #{get-color-raw(primary, 700)};
         @include contrast-lint(
           ("link on .bg-primary" get-color-raw(primary, 900) get-color-raw(primary, 500)),
           ".bg-primary link override"

@@ -6,7 +6,7 @@ $force-color-contrast-ratio: true !default;
 
 $accessibility-button-font-weight: get-weight(bold) !default;
 $accessibility-button-color: get-color(neutral) !default;
-$accessibility-button-hover-color: token(link-color-active) !default;
+$accessibility-button-hover-color: token(link-color-default-active) !default;
 $accessibility-button-active-color: inherit !default;
 
 $accessibility-button-border-bottom: 2px !default;

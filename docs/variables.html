@@ -3,10 +3,9 @@
 
   <head>
     <meta charset="utf-8">
-    <title>Variables ~ 🎐 Jellyfish UI</title>
+    <title>Variables ~ 🪼 Jellyfish UI</title>
     <meta name="description" content="Helpful SASS variables for customising Jellyfish projects.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="color-scheme" content="light dark">
     <script>
       // Pre-paint: apply stored theme + text-size preferences before the first
@@ -588,7 +587,7 @@
       <tr>
         <td><span class="variable-ref">$link-color</span></td>
         <td><span class="code-ref">primary</span></td>
-        <td>The palette <span class="bold">family</span> for links (not a colour). All three link tokens are step-role aliases of it so they flip in dark mode: <span class="code-ref">--jf-link-color</span> = <span class="italic">emphasis</span>, <span class="code-ref">--jf-link-color-active</span> = <span class="italic">strong</span>, <span class="code-ref">--jf-link-color-visited</span> = <span class="italic">muted</span>. Change the treatments globally with <span class="variable-ref">$color-role-shades</span> (the <span class="italic">emphasis</span> / <span class="italic">strong</span> / <span class="italic">muted</span> entries), or per site by overriding the custom properties. <br><br><span class="bold">Breaking change in v5:</span> <span class="variable-ref">$link-active</span> and <span class="variable-ref">$link-visited</span> have been removed &mdash; set the custom properties, or <span class="variable-ref">$link-color</span> to a different family.</td>
+        <td>The palette <span class="bold">family</span> for links (not a colour). All three default link tokens are step-role aliases of it so they flip in dark mode: <span class="code-ref">--jf-link-color-default</span> = <span class="italic">emphasis</span>, <span class="code-ref">--jf-link-color-default-active</span> = <span class="italic">strong</span>, <span class="code-ref">--jf-link-color-default-visited</span> = <span class="italic">muted</span>. Change the treatments globally with <span class="variable-ref">$color-role-shades</span> (the <span class="italic">emphasis</span> / <span class="italic">strong</span> / <span class="italic">muted</span> entries), or per site by overriding the custom properties. For a single <span class="css-ref">.bg-*</span> surface instead, set <span class="code-ref">--jf-link-color</span> / <span class="code-ref">-active</span> / <span class="code-ref">-visited</span> scoped to that surface &mdash; see <a href="./theme-colors.html#surfaces">Theme colours</a>; every surface resets these three to <span class="code-ref">initial</span> on itself, so the override doesn't leak into surfaces nested inside it. <br><br><span class="bold">Breaking change in v5:</span> <span class="variable-ref">$link-active</span> and <span class="variable-ref">$link-visited</span> have been removed &mdash; set the custom properties, or <span class="variable-ref">$link-color</span> to a different family. <span class="bold">Renamed:</span> the ambient tokens moved to <span class="code-ref">--jf-link-color-default*</span>; the short <span class="code-ref">--jf-link-color*</span> names are now the per-surface override.</td>
       </tr>
     </tbody>
   </table>
@@ -712,8 +711,8 @@
       </tr>
       <tr>
         <td><span class="variable-ref">$accessibility-button-hover-color</span></td>
-        <td><span class="code-ref">token(link-color-active)</span></td>
-        <td>The color to use for <a href="./accessibility.html">font size control buttons</a> when they are hovered &mdash; reuses the emitted link hover token (<span class="code-ref">--jf-link-color-active</span>, itself the link family's <span class="italic">strong</span> role).</td>
+        <td><span class="code-ref">token(link-color-default-active)</span></td>
+        <td>The color to use for <a href="./accessibility.html">font size control buttons</a> when they are hovered &mdash; reuses the emitted link hover token (<span class="code-ref">--jf-link-color-default-active</span>, itself the link family's <span class="italic">strong</span> role).</td>
       </tr>
       <tr>
         <td><span class="variable-ref">$accessibility-button-active-color</span></td>
@@ -805,6 +804,36 @@
   }
   jfDebounce("resize", debounceExample, 100, ["changeCase"]);
   jfDebounce("scroll", debounceExample, ["changeColor"]);
+</script>
+<script type="text/javascript">
+  // Tab-away easter egg: the jellyfish swims across the tab title while you're not looking.
+  (function () {
+    var originalTitle = document.title;
+    var track = ["~", "≈", "-", "~", "≈", "~", "-", "≈"];
+    var pos = 0;
+    var dir = 1;
+    var timer = null;
+
+    function frame() {
+      var chars = track.slice();
+      chars[pos] = "🪼";
+      document.title = chars.join("");
+      if (pos === track.length - 1) dir = -1;
+      else if (pos === 0) dir = 1;
+      pos += dir;
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        pos = 0;
+        dir = 1;
+        timer = setInterval(frame, 350);
+      } else {
+        clearInterval(timer);
+        document.title = originalTitle;
+      }
+    });
+  })();
 </script>
 </body>
 

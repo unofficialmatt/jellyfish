@@ -87,9 +87,15 @@
   #{token-name("transition")}: #{token(duration-base)} #{token(ease-in-out)};
 
   /* Links — role aliases so they flip with the dark remap */
-  #{token-name("link-color")}: #{get-color-role($link-color, emphasis)};
-  #{token-name("link-color-active")}: #{get-color-role($link-color, strong)};
-  #{token-name("link-color-visited")}: #{get-color-role($link-color, muted)};
+  #{token-name("link-color-default")}: #{get-color-role($link-color, emphasis)};
+  #{token-name("link-color-default-active")}: #{get-color-role(
+      $link-color,
+      strong
+    )};
+  #{token-name("link-color-default-visited")}: #{get-color-role(
+      $link-color,
+      muted
+    )};
 
   /* Components - to do move to elements */
   #{token-name("mark-background")}: #{$mark-background-color};

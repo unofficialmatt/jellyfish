@@ -1,4 +1,7 @@
 body.home {
+  // Undoes .grid-scope's container-type — keeps the bubble canvas's position:fixed pinned to the viewport
+  container-type: normal;
+  container-name: none;
   background: linear-gradient(
     135deg,
     var(--jf-color-primary),

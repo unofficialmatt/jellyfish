@@ -1,4 +1,4 @@
-# 🎐 Jellyfish UI Framework
+# 🪼 Jellyfish UI Framework
 
 <p>
 <img src="https://img.shields.io/github/stars/unofficialmatt/jellyfish.svg?style=flat-square&logo=github"/>

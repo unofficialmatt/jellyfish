@@ -3,10 +3,9 @@
 
   <head>
     <meta charset="utf-8">
-    <title>Theme Colours ~ 🎐 Jellyfish UI</title>
+    <title>Theme Colours ~ 🪼 Jellyfish UI</title>
     <meta name="description" content="The $colors map, semantic role aliases, .bg-* surfaces and dark mode.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="color-scheme" content="light dark">
     <script>
       // Pre-paint: apply stored theme + text-size preferences before the first
@@ -255,11 +254,13 @@
     </div>
   </div>
   <div class="callout has-icon warning">
-    <p class="callout-heading">Links don't change with the surface</p>
-    <p><span class="css-ref">.bg-*</span> deliberately leaves <span class="code-ref">--jf-link-color</span> alone &mdash; a link keeps whatever colour is already in scope (the <code class="code-ref">:root</code> role aliases, which flip with the theme) rather than something re-picked for the new background. On a colour surface where that default doesn't read well, override <span class="code-ref">--jf-link-color</span> yourself, scoped to the surface, and run it through the same <a href="./mixins.html">contrast linter</a> the framework itself uses so it's WCAG-checked at build time too:</p>
+    <p class="callout-heading">Links don't change with the surface &mdash; unless you opt one in</p>
+    <p><span class="css-ref">.bg-*</span> deliberately doesn't re-pick link colour for the new background &mdash; a link keeps whatever <span class="code-ref">--jf-link-color-default</span> role alias is already in scope (flips with the theme) by default. On a colour surface where that default doesn't read well, set <span class="code-ref">--jf-link-color</span> (plus <span class="code-ref">-active</span> / <span class="code-ref">-visited</span> for the hover and visited states) scoped to that surface, and run it through the same <a href="./mixins.html">contrast linter</a> the framework itself uses so it's WCAG-checked at build time too. Every <span class="css-ref">.bg-*</span> rule resets these three to <span class="code-ref">initial</span> on itself, so the override can't leak into a surface nested inside it &mdash; in the example above, <span class="code-ref">.bg-base</span> and <span class="code-ref">.bg-secondary</span> would fall straight back to the default link colour without needing their own override too:</p>
     <pre class="language-scss"><code>
       .bg-primary {
         --jf-link-color: #{get-color-raw(primary, 900)};
+        --jf-link-color-active: #{get-color-raw(primary, 1000)};
+        --jf-link-color-visited: #{get-color-raw(primary, 700)};
         @include contrast-lint(
           ("link on .bg-primary" get-color-raw(primary, 900) get-color-raw(primary, 500)),
           ".bg-primary link override"
@@ -405,6 +406,36 @@
   }
   jfDebounce("resize", debounceExample, 100, ["changeCase"]);
   jfDebounce("scroll", debounceExample, ["changeColor"]);
+</script>
+<script type="text/javascript">
+  // Tab-away easter egg: the jellyfish swims across the tab title while you're not looking.
+  (function () {
+    var originalTitle = document.title;
+    var track = ["~", "≈", "-", "~", "≈", "~", "-", "≈"];
+    var pos = 0;
+    var dir = 1;
+    var timer = null;
+
+    function frame() {
+      var chars = track.slice();
+      chars[pos] = "🪼";
+      document.title = chars.join("");
+      if (pos === track.length - 1) dir = -1;
+      else if (pos === 0) dir = 1;
+      pos += dir;
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        pos = 0;
+        dir = 1;
+        timer = setInterval(frame, 350);
+      } else {
+        clearInterval(timer);
+        document.title = originalTitle;
+      }
+    });
+  })();
 </script>
 </body>
 

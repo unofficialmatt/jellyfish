@@ -31,21 +31,27 @@ body {
   accent-color: $form-accent-color;
 }
 
-// Links
+// Links - allows override with custom colors on different surfaces (eg. .bg-primary > .bg-soft > .bg-secondary)
 a {
   @include motion(color);
   text-decoration: underline;
   &,
   &:link {
-    color: token(link-color);
+    color: var(#{token-name("link-color")}, #{token(link-color-default)});
   }
   &:visited {
-    color: token(link-color-visited);
+    color: var(
+      #{token-name("link-color-visited")},
+      #{token(link-color-default-visited)}
+    );
     text-decoration: none;
   }
   &:hover,
   &:focus {
-    color: token(link-color-active);
+    color: var(
+      #{token-name("link-color-active")},
+      #{token(link-color-default-active)}
+    );
   }
 }
 
