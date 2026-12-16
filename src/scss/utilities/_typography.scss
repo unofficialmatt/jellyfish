@@ -53,6 +53,14 @@
   @include type(sm, $important: true);
 }
 
+// Not uppercase: it would change the meaning of code in an eyebrow.
+.eyebrow {
+  @include type(sm);
+  font-weight: get-weight(semibold);
+  color: token(color-text-muted);
+  margin-block-end: get-space(2xs);
+}
+
 .standfirst {
   @include type(lg);
   font-weight: get-weight(medium);

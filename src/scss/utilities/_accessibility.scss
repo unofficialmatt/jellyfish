@@ -99,12 +99,6 @@ a[href^="mailto:"] {
 
 // Forced colours (Windows High Contrast, etc.)
 @media (forced-colors: active) {
-  .modal-close,
-  .modal-navigation-button {
-    #{token-name("button-color-theme")}: CanvasText;
-    #{token-name("button-hover-color-theme")}: CanvasText;
-  }
-
   .progress {
     background-color: Canvas;
     border: 1px solid CanvasText;

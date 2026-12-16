@@ -35,6 +35,8 @@ const opts = {
     ", <%= pkg.author.name %> (<%= pkg.author.url %>)\n" +
     " * Released under the <%= pkg.license %> license.\n" +
     " */\n\n",
+  bannerLibs:
+    "/* Includes interestfor, Copyright (c) 2025 Mason Freed, BSD-3-Clause. See interestfor.LICENSE.txt */\n\n",
 };
 
 // Task to initialize browserSync client
@@ -93,16 +95,26 @@ function copyLibs(done) {
   done();
 }
 
+// BSD licence has to travel with the bundled polyfill
+function copyLicences() {
+  return src("node_modules/interestfor/LICENSE")
+    .pipe(rename("interestfor.LICENSE.txt"))
+    .pipe(dest(opts.dist_dir + "/js"));
+}
+
 // Tasks which process the core javascript files
 function javascriptProcess() {
-  return src([opts.src_dir + "/js/**/*.js"])
+  return src([
+    "node_modules/interestfor/src/interestfor.js",
+    opts.src_dir + "/js/**/*.js",
+  ])
     .pipe(sourcemaps.init())
     .pipe(eslint())
     .pipe(eslint.format())
     .pipe(concat("jellyfish.min.js"))
     .pipe(terser({ mangle: true }))
     .pipe(
-      banner(opts.bannerText, {
+      banner(opts.bannerText + opts.bannerLibs, {
         pkg: pkg,
       }),
     )
@@ -219,7 +231,7 @@ function fileIncludePages() {
 const buildScripts = parallel(
   fileIncludePages,
   series(
-    copyLibs,
+    parallel(copyLibs, copyLicences),
     parallel(series(sassAutomaticImports, sassProcess), javascriptProcess),
   ),
 );

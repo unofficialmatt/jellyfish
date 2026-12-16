@@ -234,7 +234,7 @@
       <caption class="screen-reader-text">Form variables &mdash; Controls &amp; typography</caption>
       <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
       <tbody>
-        <tr><td><span class="variable-ref">$form-items</span></td><td>the text-ish input types + <span class="code-ref">select</span> + <span class="code-ref">textarea</span></td><td>The selector stack every form rule targets. <span class="bold">Fixed</span> &mdash; no <span class="code-ref">!default</span>, so it can't be overridden; write your own rule for anything outside the stack.</td></tr>
+        <tr><td><span class="variable-ref">$form-items</span></td><td>the text-ish input types + <span class="code-ref">select</span> + <span class="code-ref">textarea</span></td><td>The selector stack every form rule targets. Override it to add or drop an input type.</td></tr>
         <tr><td><span class="variable-ref">$form-accent-color</span></td><td><span class="code-ref">get-color(primary)</span></td><td><span class="code-ref">accent-color</span> for checkboxes, radios, range and progress &mdash; the browser draws the control, this tints it.</td></tr>
         <tr><td><span class="variable-ref">$form-font</span></td><td><span class="code-ref">token(font-primary)</span></td><td><span class="code-ref">font-family</span> on every control in the stack.</td></tr>
         <tr><td><span class="variable-ref">$input-background</span></td><td><span class="code-ref">token(color-bg)</span></td><td>&rarr; <span class="css-ref">--jf-form-input-background</span>.</td></tr>

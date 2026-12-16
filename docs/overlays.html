@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+  <head>
+    <meta charset="utf-8">
+    <title>Overlays ~ 🪼 Jellyfish UI</title>
+    <meta name="description" content="Tooltips, toggletips, panels and modals built on the native popover attribute and dialog element.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      // Pre-paint: apply stored theme + text-size preferences before the first
+      // paint so there's no flash. theme.js / accessibility.js keep these in
+      // sync afterwards.
+      (function () {
+        var el = document.documentElement;
+        try {
+          var t = localStorage.getItem("jf-theme");
+          if (t === "dark" || t === "light") el.classList.add("jf-" + t);
+        } catch (e) {}
+        try {
+          var f = localStorage.getItem("jf-font-size");
+          if (f === "smaller" || f === "larger" || f === "largest") {
+            el.classList.add("font-size-" + f);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../dist/css/jellyfish.min.css" media="all">
+    <link href="./prism.css" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+  </head>
+
+  <body>
+    <a href="#content" class="skip-link">Skip to content</a>
+
+<div class="container is-wide">
+  <div class="grid">
+    <aside class="col xs-12 md-3">
+      <div class="sidebar">
+        <div class="sidebar-top">
+          <a href="../index.html" class="navbar-brand">
+            <img src="/img/jellyfish.svg" alt="Jellyfish Logo" class="navbar-logo">
+          </a>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false"
+            aria-label="Toggle dark mode">
+            <span class="theme-toggle-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+        <nav aria-label="Documentation">
+        <ul>
+          <li class="li-title mt-0">
+            Latest
+          </li>
+          <li>
+            <a href="./whats-new.html">What's new in 5.0</a>
+          </li>
+          <li class="li-title mt-0">
+            HTML
+          </li>
+          <li>
+            <a href="./getting-started.html">Getting Started</a>
+          </li>
+          <li>
+            <a href="./grid.html">Grid</a>
+          </li>
+          <li>
+            <a href="./navbar.html">Navbar</a>
+          </li>
+          <li>
+            <a href="./typography.html">Typography</a>
+          </li>
+          <li>
+            <a href="./media.html">Images and Media</a>
+          </li>
+          <li>
+            <a href="./tables.html">Tables</a>
+          </li>
+          <li>
+            <a href="./forms.html">Forms</a>
+          </li>
+          <li>
+            <a href="./progress.html">Progress Bars</a>
+          </li>
+          <li>
+            <a href="./buttons.html">Buttons</a>
+          </li>
+          <li>
+            <a href="./chips.html">Chips</a>
+          </li>
+          <li>
+            <a href="./callouts.html">Callouts</a>
+          </li>
+          <li>
+            <a href="./cards.html">Cards</a>
+          </li>
+          <li>
+            <a href="./accordions.html">Accordions</a>
+          </li>
+          <li>
+            <a href="./overlays.html">Overlays</a>
+          </li>
+          <li class="li-title">
+            SCSS
+          </li>
+          <li>
+            <a href="./breakpoints.html">Breakpoints</a>
+          </li>
+          <li>
+            <a href="./container-queries.html">Container Queries</a>
+          </li>
+          <li>
+            <a href="./mixins.html">Mixins</a>
+          </li>
+          <li>
+            <a href="./variables.html">Variables</a>
+          </li>
+          <li>
+            <a href="./design-tokens.html">Design Tokens</a>
+          </li>
+          <li class="li-title">
+            Javascript
+          </li>
+          <li>
+            <a href="./javascript.html">Javascript Functions</a>
+          </li>
+          <li class="li-title">
+            Utilities
+          </li>
+          <li>
+            <a href="./theme-colors.html">Theme Colors</a>
+          </li>
+          <li>
+            <a href="./palette-generator.html">Palette Generator</a>
+          </li>
+          <li>
+            <a href="./accessibility.html">Accessibility</a>
+          </li>
+          <li>
+            <a href="./printing.html">Printing</a>
+          </li>
+          <li>
+            <a href="./utilities.html">Utility Classes</a>
+          </li>
+        </ul>
+        </nav>
+      </div>
+    </aside>
+    <main class="col xs-12 md-9 content" id="content">
+      <section class="docs-section">
+
+<h1 class="section-heading h2">Overlays</h1>
+<div class="section is-tight bg-base">
+  <p class="standfirst">Anything that sits on top of the page: <a href="#tooltips">tooltips</a>, <a href="#rich-cards">rich cards</a>, <a href="#toggletips">toggletips</a>, <a href="#panels">panels</a> and <a href="#modals">modals</a>. All of them are native &mdash; the <span class="code-ref">popover</span> attribute or a <span class="code-ref">&lt;dialog&gt;</span> &mdash; so the top layer, <kbd>Esc</kbd> and focus are the browser's job. No <span class="code-ref">z-index</span>, no library.</p>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="which">Which to use</h2>
+  <ul>
+    <li><strong>Names a button or shows its shortcut?</strong> <a href="#tooltips">Tooltip</a>.</li>
+    <li><strong>Previews the page behind a link?</strong> <a href="#rich-cards">Rich card</a>.</li>
+    <li><strong>Something people need to read?</strong> <a href="#toggletips">Toggletip</a>. It opens on a tap, so it works on touch.</li>
+    <li><strong>Extra content, with the page still usable?</strong> <a href="#popover-panels">Popover panel</a>.</li>
+    <li><strong>A task to finish or dismiss first?</strong> <a href="#modals">Modal</a>, or a <a href="#dialog-panels">dialog panel</a> if it belongs at the edge of the screen.</li>
+  </ul>
+  <table class="is-responsive has-border">
+    <caption class="screen-reader-text">How each kind of overlay behaves</caption>
+    <thead><tr><th scope="col">Behaviour</th><th scope="col"><span class="code-ref">popover="hint"</span></th><th scope="col"><span class="code-ref">popover</span></th><th scope="col"><span class="code-ref">popover="manual"</span></th><th scope="col">Modal <span class="code-ref">&lt;dialog&gt;</span></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Used for</th><td>Tooltips, rich cards</td><td>Toggletips, menus, panels</td><td>Panels that stay put</td><td>Modals, panels</td></tr>
+      <tr><th scope="row">Opens with</th><td><span class="code-ref">interestfor</span></td><td><span class="code-ref">popovertarget</span></td><td><span class="code-ref">data-modal-target</span></td><td><span class="code-ref">data-modal-target</span></td></tr>
+      <tr><th scope="row">Page behind</th><td>Usable</td><td>Usable</td><td>Usable from 900px; below that it's a <a href="#stays-open">modal dialog</a></td><td>Inert</td></tr>
+      <tr><th scope="row">Opening it closes</th><td>Other hints</td><td>Other popovers and hints</td><td>Nothing</td><td>Popovers and hints, not manual ones</td></tr>
+      <tr><th scope="row"><kbd>Esc</kbd></th><td>Closes</td><td>Closes</td><td>Closes</td><td>Closes</td></tr>
+      <tr><th scope="row">Click outside</th><td>Closes</td><td>Closes</td><td>Stays open</td><td>Closes, with <span class="code-ref">closedby="any"</span></td></tr>
+      <tr><th scope="row">Focus</th><td>Stays on the trigger</td><td>Next in tab order</td><td>Next in tab order</td><td>Trapped inside</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="keyboard">Keyboard</h2>
+  <table class="has-border">
+    <caption class="screen-reader-text">Overlay keyboard interaction</caption>
+    <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><kbd>Tab</kbd></th><td>Focusing an <span class="code-ref">interestfor</span> trigger opens its tooltip; moving on closes it. In a modal, focus stays trapped inside (native).</td></tr>
+      <tr><th scope="row"><kbd>Enter</kbd> / <kbd>Space</kbd></th><td>Open or close from a <span class="code-ref">popovertarget</span> button, or activate the focused control.</td></tr>
+      <tr><th scope="row"><kbd>Esc</kbd></th><td>Close the overlay. Focus returns to the trigger for modals and dialog panels.</td></tr>
+      <tr><th scope="row"><kbd>&larr;</kbd> / <kbd>&rarr;</kbd></th><td>In a <a href="#groups">modal group</a>, step to the previous / next modal. Ignored while a form field is focused.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section is-tight bg-base">
+  <hgroup id="tooltips">
+    <p class="eyebrow"><span class="code-ref">.tooltip[popover="hint"]</span> + <span class="code-ref">interestfor</span></p>
+    <h2 class="h3">Tooltips</h2>
+  </hgroup>
+  <p>A short label that opens on hover or keyboard focus. Put <span class="code-ref">interestfor="id"</span> on a <span class="code-ref">&lt;button&gt;</span> or <span class="code-ref">&lt;a href&gt;</span>, and <span class="css-ref">.tooltip</span> on a <span class="code-ref">popover="hint"</span> with that <span class="code-ref">id</span>. The browser, or the <a href="./javascript.html#interestfor">bundled polyfill</a>, ties the two together for screen readers.</p>
+  <pre class="language-markup"><code><!--
+    <button type="button" class="button muted" interestfor="tip-bold" aria-label="Bold">B</button>
+
+    <div popover="hint" id="tip-bold" class="tooltip">Bold <kbd>⌘B</kbd></div>
+    --></code></pre>
+  <div class="button-group" role="group" aria-label="Formatting">
+    <button type="button" class="button muted" interestfor="tip-bold" aria-label="Bold">B</button>
+    <button type="button" class="button muted" interestfor="tip-italic" aria-label="Italic">I</button>
+    <button type="button" class="button muted" interestfor="tip-underline" aria-label="Underline">U</button>
+  </div>
+  <div popover="hint" id="tip-bold" class="tooltip">Bold <kbd>⌘B</kbd></div>
+  <div popover="hint" id="tip-italic" class="tooltip">Italic <kbd>⌘I</kbd></div>
+  <div popover="hint" id="tip-underline" class="tooltip">Underline <kbd>⌘U</kbd></div>
+  <ul>
+    <li>Plain text only, nothing to click. An icon-only button still needs its own <span class="code-ref">aria-label</span>.</li>
+    <li>Never put anything essential in one. On touch it takes a long press, so most people won't see it &mdash; use a <a href="#toggletips">toggletip</a>.</li>
+    <li>It opens above the trigger and flips below when there's no room. Set <span class="code-ref">position-area</span> on the tooltip to start somewhere else.</li>
+    <li>Once one tooltip is showing, the next opens instantly, so a toolbar is quick to scan.</li>
+  </ul>
+
+  <h3 class="h4" id="tooltips-in-a-menu">Tooltips in a menu</h3>
+  <p>A plain <span class="code-ref">popover</span> with <span class="css-ref">.card</span> makes a simple menu. Opening a hint doesn't close it, so the items can have tooltips of their own.</p>
+  <pre class="language-markup"><code><!--
+    <button type="button" popovertarget="export-menu">Export</button>
+
+    <div popover id="export-menu" class="card">
+      <button type="button" class="button muted" interestfor="tip-pdf">PDF</button>
+      <button type="button" class="button muted" interestfor="tip-csv">CSV</button>
+    </div>
+
+    <div popover="hint" id="tip-pdf" class="tooltip">A4, with page numbers</div>
+    <div popover="hint" id="tip-csv" class="tooltip">UTF-8, comma separated</div>
+    --></code></pre>
+  <button type="button" popovertarget="export-menu">Export</button>
+  <div popover id="export-menu" class="card">
+    <button type="button" class="button muted" interestfor="tip-pdf">PDF</button>
+    <button type="button" class="button muted" interestfor="tip-csv">CSV</button>
+    <button type="button" class="button muted" interestfor="tip-md">Markdown</button>
+  </div>
+  <div popover="hint" id="tip-pdf" class="tooltip">A4, with page numbers</div>
+  <div popover="hint" id="tip-csv" class="tooltip">UTF-8, comma separated</div>
+  <div popover="hint" id="tip-md" class="tooltip">GitHub-flavoured</div>
+</div>
+
+<div class="section is-tight bg-base">
+  <hgroup id="rich-cards">
+    <p class="eyebrow"><span class="code-ref">.card[popover="hint"]</span> + <span class="code-ref">interestfor</span></p>
+    <h2 class="h3">Rich cards</h2>
+  </hgroup>
+  <p>The same mechanism with more in it: swap <span class="css-ref">.tooltip</span> for <span class="css-ref">.card</span> and use any <a href="./cards.html">card</a> markup. Good for previewing people, articles and glossary terms.</p>
+  <pre class="language-markup"><code><!--
+    <a href="/box-jellyfish" interestfor="card-vision">Box jellyfish vision</a>
+
+    <div popover="hint" id="card-vision" class="card">
+      <p class="h5">Box jellyfish vision</p>
+      <p>Box jellies have 24 eyes, some of which can form an image.</p>
+    </div>
+    --></code></pre>
+  <p>Find out more about <a href="https://en.wikipedia.org/wiki/Box_jellyfish" interestfor="card-vision">box jellyfish vision</a>.</p>
+  <div popover="hint" id="card-vision" class="card">
+    <p class="h5">Box jellyfish vision</p>
+    <p>Box jellies have 24 eyes, some of which can form an image &mdash; a nearly 360-degree view as they swim.</p>
+  </div>
+
+  <h3 class="h4">With a link inside</h3>
+  <p>Move the pointer onto a card and it stays open, so anything inside can be clicked. A card with a link, button or form control also waits longer before closing (<span class="variable-ref">$tooltip-card-delay-end</span>, <span class="code-ref">0.75s</span>), which makes it easier to reach.</p>
+  <pre class="language-markup"><code><!--
+    <a href="/people/marina-bell" interestfor="card-marina">Marina Bell</a>
+
+    <div popover="hint" id="card-marina" class="card">
+      <p class="h5 mbe-0">Marina Bell</p>
+      <p class="text-muted">Head of Tentacles</p>
+      <p>Looks after the moon jelly tank. Ask about feeding times.</p>
+      <a href="/people/marina-bell">View profile</a>
+    </div>
+    --></code></pre>
+  <p>This page was reviewed by <a href="#rich-cards" interestfor="card-marina">Marina Bell</a>, who has never been stung.</p>
+  <div popover="hint" id="card-marina" class="card">
+    <p class="h5 mbe-0">Marina Bell</p>
+    <p class="text-muted">Head of Tentacles</p>
+    <p>Looks after the moon jelly tank. Ask about feeding times.</p>
+    <a href="#rich-cards">View profile</a>
+  </div>
+
+  <h3 class="h4">With an image</h3>
+  <p>Add <span class="css-ref">.card-image</span> and <span class="css-ref">.card-section</span> as you would on any card. The image runs to the edge.</p>
+  <pre class="language-markup"><code><!--
+    <a href="/articles/immortal-jellyfish" interestfor="card-immortal">the immortal jellyfish</a>
+
+    <article popover="hint" id="card-immortal" class="card">
+      <img class="card-image" src="immortal.jpg" alt="">
+      <div class="card-section">
+        <p class="h5">The immortal jellyfish</p>
+        <p>When life gets hard, it turns back into a polyp and starts again.</p>
+        <a class="button secondary small" href="/articles/immortal-jellyfish">Read on</a>
+      </div>
+    </article>
+    --></code></pre>
+  <p>Next up: <a href="https://en.wikipedia.org/wiki/Turritopsis_dohrnii" interestfor="card-immortal">the immortal jellyfish</a>.</p>
+  <article popover="hint" id="card-immortal" class="card">
+    <img class="card-image" src="https://picsum.photos/384/144" width="384" height="144" alt="">
+    <div class="card-section">
+      <p class="h5">The immortal jellyfish</p>
+      <p>When life gets hard, it turns back into a polyp and starts again.</p>
+      <a class="button secondary small" href="https://en.wikipedia.org/wiki/Turritopsis_dohrnii">Read on</a>
+    </div>
+  </article>
+  <ul>
+    <li>The trigger needs a real <span class="code-ref">href</span> and has to work as a normal link. The card is a preview, not the only way to the content.</li>
+    <li>Keep it short. A tall card may not fit above or below its link.</li>
+    <li>The polyfill doesn't open cards from links on touch, because a long press already opens the browser's own link menu.</li>
+  </ul>
+</div>
+
+<div class="section is-tight bg-base">
+  <hgroup id="toggletips">
+    <p class="eyebrow"><span class="code-ref">.tooltip[popover]</span> + <span class="code-ref">popovertarget</span></p>
+    <h2 class="h3">Toggletips</h2>
+  </hgroup>
+  <p>A tooltip that opens on a click or tap, from a visible <span class="css-ref">.toggletip</span> button. It works for everyone, so use it for anything people need to read: form help, definitions, "why do we ask this?".</p>
+  <pre class="language-markup"><code><!--
+    <div class="flex align-middle">
+      <label for="temperature">Tank temperature (°C)</label>
+      <button type="button" class="toggletip" popovertarget="tip-temperature" aria-label="About tank temperature"></button>
+    </div>
+    <input id="temperature" type="number">
+
+    <div popover id="tip-temperature" class="tooltip">Moon jellies like it cool, at around 15°C.</div>
+    --></code></pre>
+  <div class="boxed bg-soft">
+    <div class="flex align-middle">
+      <label for="temperature">Tank temperature (&deg;C)</label>
+      <button type="button" class="toggletip" popovertarget="tip-temperature" aria-label="About tank temperature"></button>
+    </div>
+    <input id="temperature" type="number">
+    <div popover id="tip-temperature" class="tooltip">Moon jellies like it cool, at around 15&deg;C.</div>
+  </div>
+  <p>It sits inline in a sentence too:</p>
+  <pre class="language-markup"><code><!--
+    <p>An adult is called a medusa <button type="button" class="toggletip" popovertarget="tip-medusa" aria-label="What is a medusa?"></button></p>
+
+    <div popover id="tip-medusa" class="tooltip">The free-swimming stage: a bell, with tentacles underneath.</div>
+    --></code></pre>
+  <p>An adult is called a medusa <button type="button" class="toggletip" popovertarget="tip-medusa" aria-label="What is a medusa?"></button></p>
+  <div popover id="tip-medusa" class="tooltip">The free-swimming stage: a bell, with tentacles underneath.</div>
+  <ul>
+    <li><span class="code-ref">popovertarget</span> only works on a <span class="code-ref">&lt;button&gt;</span>. It's native, so there's no script or polyfill involved.</li>
+    <li>Use a plain <span class="code-ref">popover</span>, not <span class="code-ref">popover="hint"</span>. Browsers without <span class="code-ref">hint</span> wouldn't close it on a tap elsewhere.</li>
+    <li>Keep the button outside the <span class="code-ref">&lt;label&gt;</span>, and write an <span class="code-ref">aria-label</span> that says what it explains. The icon comes from the CSS, so leave the button empty.</li>
+  </ul>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="panels">Panels</h2>
+  <p>A <span class="css-ref">.panel</span> is a <span class="code-ref">&lt;dialog&gt;</span> that slides in from an edge of the screen, at the same width and speed as the off-canvas <a href="./navbar.html">menu</a>. The markup is much the same each time; how you open it decides whether the page behind stays usable. The page only dims when it isn't.</p>
+  <table class="is-responsive has-border">
+    <caption class="screen-reader-text">Panel classes</caption>
+    <thead><tr><th scope="col">Class</th><th scope="col">What it is</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="css-ref">.panel</span></th><td>The <span class="code-ref">&lt;dialog&gt;</span>. Sits on the end edge (the right, in English).</td></tr>
+      <tr><th scope="row"><span class="css-ref">.panel.is-start</span></th><td>On the start edge instead.</td></tr>
+      <tr><th scope="row"><span class="css-ref">.panel.is-sheet</span></th><td>A bottom sheet. Full width on a small screen, centred on a large one.</td></tr>
+      <tr><th scope="row"><span class="css-ref">.panel-header</span> / <span class="css-ref">.panel-content</span> / <span class="css-ref">.panel-footer</span></th><td>Pinned header, scrolling body, pinned footer &mdash; the same split as a <a href="#modals">modal</a>.</td></tr>
+      <tr><th scope="row"><span class="css-ref">.panel-close</span></th><td>The close button. Add it yourself; only modals get one from the script. The icon comes from the CSS, so leave it empty and give it an <span class="code-ref">aria-label</span>.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section is-tight bg-base">
+  <hgroup id="popover-panels">
+    <p class="eyebrow"><span class="code-ref">dialog.panel[popover]</span> + <span class="code-ref">popovertarget</span></p>
+    <h2 class="h3">Popover panels</h2>
+  </hgroup>
+  <p>The page stays usable behind it. Putting <span class="code-ref">popover</span> on a <span class="code-ref">&lt;dialog&gt;</span> keeps the dialog role for screen readers, and <span class="code-ref">popovertarget</span> opens and closes it without a script.</p>
+
+  <h3 class="h4">Closes on a click outside</h3>
+  <p>A plain <span class="code-ref">popover</span> closes on <kbd>Esc</kbd> or a click anywhere else. Good for a mini basket.</p>
+  <pre class="language-markup"><code><!--
+    <button type="button" popovertarget="basket">Basket (2)</button>
+
+    <dialog popover id="basket" class="panel" aria-labelledby="basket-title">
+      <div class="panel-header">
+        <h2 id="basket-title" class="h4">Basket</h2>
+        <button type="button" class="panel-close" popovertarget="basket" popovertargetaction="hide" aria-label="Close basket"></button>
+      </div>
+      <div class="panel-content">
+        <ul>
+          <li>Moon jelly plushie, £18.00</li>
+          <li>Tentacle tea towel, £9.50</li>
+        </ul>
+        <p><strong>Total £27.50</strong></p>
+      </div>
+      <div class="panel-footer">
+        <a class="button primary" href="/checkout">Checkout</a>
+      </div>
+    </dialog>
+    --></code></pre>
+  <button type="button" popovertarget="basket">Basket <span class="chip">2</span></button>
+  <dialog popover id="basket" class="panel" aria-labelledby="basket-title">
+    <div class="panel-header">
+      <h2 id="basket-title" class="h4">Basket</h2>
+      <button type="button" class="panel-close" popovertarget="basket" popovertargetaction="hide" aria-label="Close basket"></button>
+    </div>
+    <div class="panel-content">
+      <ul>
+        <li>Moon jelly plushie, &pound;18.00</li>
+        <li>Tentacle tea towel, &pound;9.50</li>
+      </ul>
+      <p><strong>Total &pound;27.50</strong></p>
+    </div>
+    <div class="panel-footer">
+      <a class="button primary" href="#popover-panels">Checkout</a>
+    </div>
+  </dialog>
+
+  <h3 class="h4" id="stays-open">Beside the page</h3>
+  <p>For something people use alongside the page, like help with a form or a set of filters. Open the panel with <span class="code-ref">data-modal-target</span> instead of <span class="code-ref">popovertarget</span>, and it adapts to the screen:</p>
+  <ul>
+    <li><strong>From <span class="code-ref">breakPoints.md</span> (900px) up</strong>, it opens beside the page, with no backdrop. <kbd>Esc</kbd> or a click outside closes it.</li>
+    <li><strong>Below that</strong>, it would cover most of the page, so it opens as a <a href="#dialog-panels">dialog panel</a> instead: the page dims and is inert until it's closed.</li>
+    <li><strong>If the window shrinks past that</strong> while it's open, it closes. Anything filled in is kept.</li>
+  </ul>
+  <p>Use <span class="code-ref">popover="manual"</span> when a click on the page shouldn't close it, like help that people read while they fill in a form. <kbd>Esc</kbd> still closes it, but always include a close button.</p>
+  <pre class="language-markup"><code><!--
+    <button type="button" data-modal-target="booking-help">Help with this form</button>
+
+    <dialog popover="manual" id="booking-help" class="panel" closedby="any" aria-labelledby="booking-help-title">
+      <div class="panel-header">
+        <h2 id="booking-help-title" class="h4">Booking help</h2>
+        <button type="button" class="panel-close" data-modal-close aria-label="Close booking help"></button>
+      </div>
+      <div class="panel-content"> … </div>
+    </dialog>
+    --></code></pre>
+  <form class="boxed bg-soft">
+    <label for="visit">Visit</label>
+    <select id="visit"><option>Moon jelly feeding</option><option>After-dark aquarium</option></select>
+    <label for="tickets">Tickets</label>
+    <input id="tickets" type="number" min="1" value="1">
+    <label for="membership">Membership number</label>
+    <input id="membership" type="text" placeholder="MJ-20417">
+    <div class="button-list">
+      <button type="button" class="button primary">Continue</button>
+      <button type="button" class="button soft" data-modal-target="booking-help">Help with this form</button>
+    </div>
+  </form>
+  <dialog popover="manual" id="booking-help" class="panel" closedby="any" aria-labelledby="booking-help-title">
+    <div class="panel-header">
+      <h2 id="booking-help-title" class="h4">Booking help</h2>
+      <button type="button" class="panel-close" data-modal-close aria-label="Close booking help"></button>
+    </div>
+    <div class="panel-content">
+      <p><strong>Membership number</strong><br>It's on your welcome email and starts with MJ. Members get 20% off.</p>
+      <p><strong>Feeding time</strong><br>Moon jellies at 11am, box jellies at 2pm. Bring nothing edible.</p>
+      <p><strong>Groups</strong><br>For more than 10 tickets, ask us for a group rate.</p>
+    </div>
+  </dialog>
+
+  <h3 class="h4" id="filters-panel">Filters</h3>
+  <p>A plain <span class="code-ref">popover</span> on the start edge, with <span class="css-ref">.is-start</span>. Update the results as people tick, so it works at both sizes: they watch the list change on a large screen, and close the panel to see it on a small one.</p>
+  <pre class="language-markup"><code><!--
+    <button type="button" data-modal-target="filters">Filter results</button>
+
+    <dialog popover id="filters" class="panel is-start" closedby="any" aria-labelledby="filters-title">
+      <div class="panel-header">
+        <h2 id="filters-title" class="h4">Filters</h2>
+        <button type="button" class="panel-close" data-modal-close aria-label="Close filters"></button>
+      </div>
+      <form id="filters-form" class="panel-content">
+        <fieldset class="is-plain">
+          <legend>Type</legend>
+          <div class="form-group"><label><input type="checkbox" name="type" value="moon"> Moon</label></div>
+          <div class="form-group"><label><input type="checkbox" name="type" value="box"> Box</label></div>
+        </fieldset>
+      </form>
+      <div class="panel-footer">
+        <button type="button" class="button primary" data-modal-close>Show results</button>
+      </div>
+    </dialog>
+    --></code></pre>
+  <button type="button" data-modal-target="filters">Filter results</button>
+  <dialog popover id="filters" class="panel is-start" closedby="any" aria-labelledby="filters-title">
+    <div class="panel-header">
+      <h2 id="filters-title" class="h4">Filters</h2>
+      <button type="button" class="panel-close" data-modal-close aria-label="Close filters"></button>
+    </div>
+    <form id="filters-form" class="panel-content">
+      <fieldset class="is-plain">
+        <legend>Type</legend>
+        <div class="form-group"><label><input type="checkbox" name="type" value="moon" checked> Moon</label></div>
+        <div class="form-group"><label><input type="checkbox" name="type" value="box"> Box</label></div>
+        <div class="form-group"><label><input type="checkbox" name="type" value="lions-mane"> Lion's mane</label></div>
+      </fieldset>
+    </form>
+    <div class="panel-footer">
+      <button type="button" class="button primary" data-modal-close>Show results</button>
+    </div>
+  </dialog>
+  <pre class="language-javascript"><code>
+    const form = document.getElementById("filters-form");
+    form.addEventListener("change", () => {
+      const types = new FormData(form).getAll("type"); // → ["moon", "box"]
+    });
+  </code></pre>
+</div>
+
+<div class="section is-tight bg-base">
+  <hgroup id="dialog-panels">
+    <p class="eyebrow"><span class="code-ref">dialog.panel</span> + <span class="code-ref">data-modal-target</span></p>
+    <h2 class="h3">Dialog panels</h2>
+  </hgroup>
+  <p>Focus is trapped inside and the page behind is inert, like a <a href="#modals">modal</a>. <span class="code-ref">data-modal-target="id"</span> on a button opens it and <span class="code-ref">data-modal-close</span> on anything inside closes it, the same as a modal.</p>
+  <ul>
+    <li>Add <span class="code-ref">closedby="any"</span> to close on a backdrop click as well as <kbd>Esc</kbd>.</li>
+    <li>Name it with <span class="code-ref">aria-labelledby</span>, pointing at the heading.</li>
+  </ul>
+
+  <h3 class="h4">Side panel</h3>
+  <p>On the end edge by default. A <span class="code-ref">&lt;nav&gt;</span> inside keeps its own landmark. For the site's main menu use the <a href="./navbar.html">navbar</a>, which has an off-canvas menu built in.</p>
+  <pre class="language-markup"><code><!--
+    <button type="button" data-modal-target="menu">Menu</button>
+
+    <dialog id="menu" class="panel" closedby="any" aria-labelledby="menu-title">
+      <div class="panel-header">
+        <h2 id="menu-title" class="h4">Menu</h2>
+        <button type="button" class="panel-close" data-modal-close aria-label="Close menu"></button>
+      </div>
+      <nav class="panel-content" aria-label="Main">
+        <ul>
+          <li><a href="/species">Species</a></li>
+          <li><a href="/visit">Visit</a></li>
+          <li><a href="/adopt">Adopt a jellyfish</a></li>
+        </ul>
+      </nav>
+    </dialog>
+    --></code></pre>
+  <button type="button" data-modal-target="menu">Menu</button>
+  <dialog id="menu" class="panel" closedby="any" aria-labelledby="menu-title">
+    <div class="panel-header">
+      <h2 id="menu-title" class="h4">Menu</h2>
+      <button type="button" class="panel-close" data-modal-close aria-label="Close menu"></button>
+    </div>
+    <nav class="panel-content" aria-label="Example">
+      <ul>
+        <li><a href="#dialog-panels">Species</a></li>
+        <li><a href="#dialog-panels">Visit</a></li>
+        <li><a href="#dialog-panels">Adopt a jellyfish</a></li>
+      </ul>
+    </nav>
+  </dialog>
+
+  <h3 class="h4">Bottom sheet</h3>
+  <p><span class="css-ref">.is-sheet</span> brings it up from the bottom, for a few quick actions within reach of a thumb.</p>
+  <pre class="language-markup"><code><!--
+    <button type="button" data-modal-target="share">Share</button>
+
+    <dialog id="share" class="panel is-sheet" closedby="any" aria-labelledby="share-title">
+      <div class="panel-header">
+        <h2 id="share-title" class="h4">Share this page</h2>
+        <button type="button" class="panel-close" data-modal-close aria-label="Close"></button>
+      </div>
+      <div class="panel-content">
+        <div class="button-list">
+          <button type="button" class="button muted" data-modal-close>Copy link</button>
+          <button type="button" class="button muted" data-modal-close>Email</button>
+        </div>
+      </div>
+    </dialog>
+    --></code></pre>
+  <button type="button" data-modal-target="share">Share</button>
+  <dialog id="share" class="panel is-sheet" closedby="any" aria-labelledby="share-title">
+    <div class="panel-header">
+      <h2 id="share-title" class="h4">Share this page</h2>
+      <button type="button" class="panel-close" data-modal-close aria-label="Close"></button>
+    </div>
+    <div class="panel-content">
+      <div class="button-list">
+        <button type="button" class="button muted" data-modal-close>Copy link</button>
+        <button type="button" class="button muted" data-modal-close>Email</button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<div class="section is-tight bg-base">
+  <hgroup id="modals">
+    <p class="eyebrow"><span class="code-ref">dialog.modal</span> + <span class="code-ref">data-modal-target</span></p>
+    <h2 class="h3">Modals</h2>
+  </hgroup>
+  <p>A centred dialog that blocks the page until it's dealt with. The browser handles the focus trap, the top layer and <kbd>Esc</kbd>; the bundled script adds a close button, backdrop-click, <a href="#groups">groups</a> and <a href="#events">events</a>. No library, no inline handlers.</p>
+  <pre class="language-markup"><code><!--
+    <button data-modal-target="demo">Open modal</button>
+
+    <dialog id="demo" class="modal" closedby="any">
+      <div class="modal-header"><h2>Modal title</h2></div>
+      <div class="modal-content"> … scrolls if it overflows … </div>
+      <div class="modal-footer"> … always visible … </div>
+    </dialog>
+    --></code></pre>
+  <ul>
+    <li><span class="code-ref">data-modal-target="id"</span> on any button opens that dialog; <span class="code-ref">data-modal-close</span> on anything inside closes it. Both work under a CSP. From your own code, <span class="code-ref">toggleModal('id')</span> is global.</li>
+    <li><span class="css-ref">.modal-content</span> is the scrolling body; <span class="css-ref">.modal-header</span> / <span class="css-ref">.modal-footer</span> stay pinned and visible (the dialog is a flex column).</li>
+    <li><span class="code-ref">closedby="any"</span> gives native click-outside-to-close where supported; the script covers the rest.</li>
+    <li>The dialog is its own <a href="./theme-colors.html">surface</a> at the <span class="css-ref">.bg-soft</span> level &mdash; don't add a <span class="css-ref">.bg-*</span> class. Override <span class="code-ref">--jf-color-surface</span> on <span class="css-ref">.modal</span> for a different fill.</li>
+  </ul>
+  <button data-modal-target="demo">Open modal</button>
+  <dialog id="demo" class="modal" closedby="any">
+    <div class="modal-header"><h2>Modal title</h2></div>
+    <div class="modal-content">
+      <img src="https://placehold.co/870x1400" alt="" class="mb full-width">
+      <p>The body scrolls when it's taller than the viewport; the header and footer stay put. Press <kbd>Esc</kbd>, click the backdrop, or use the close button.</p>
+      <p>Jellyfish have no brain, heart, bones or eyes &mdash; a decentralised nerve net is enough to hunt, flee and mate. This paragraph, the image above and the next few are here purely to make the panel tall enough to demonstrate the scroll.</p>
+      <p>Almost entirely water by mass, which is part of why they fossilise so rarely despite being older than trees.</p>
+      <p>A lion's mane jellyfish can trail tentacles longer than a blue whale is long.</p>
+    </div>
+    <div class="modal-footer">
+      <div class="button-list">
+        <button type="button" class="button soft small" data-modal-close>Cancel</button>
+        <button type="button" class="button primary small">Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <h3 class="h4" id="confirm">Asking for a decision</h3>
+  <p><span class="code-ref">&lt;form method="dialog"&gt;</span> closes the modal on submit, and the button's <span class="code-ref">value</span> says which one was pressed. Keep the buttons in <span class="css-ref">.modal-footer</span> and point them at the form with <span class="code-ref">form="id"</span>.</p>
+  <pre class="language-markup"><code><!--
+    <button type="button" data-modal-target="release">Release jellyfish</button>
+
+    <dialog id="release" class="modal" closedby="any" aria-labelledby="release-title">
+      <div class="modal-header"><h2 id="release-title">Release this jellyfish?</h2></div>
+      <form method="dialog" id="release-form" class="modal-content">
+        <p>It goes back to the ocean. You can't undo this.</p>
+      </form>
+      <div class="modal-footer">
+        <div class="button-list">
+          <button type="submit" form="release-form" value="cancel" class="button soft small">Keep it</button>
+          <button type="submit" form="release-form" value="release" class="button error small">Release</button>
+        </div>
+      </div>
+    </dialog>
+    --></code></pre>
+  <button type="button" data-modal-target="release">Release jellyfish</button>
+  <dialog id="release" class="modal" closedby="any" aria-labelledby="release-title">
+    <div class="modal-header"><h2 id="release-title">Release this jellyfish?</h2></div>
+    <form method="dialog" id="release-form" class="modal-content">
+      <p>It goes back to the ocean. You can't undo this.</p>
+    </form>
+    <div class="modal-footer">
+      <div class="button-list">
+        <button type="submit" form="release-form" value="cancel" class="button soft small">Keep it</button>
+        <button type="submit" form="release-form" value="release" class="button error small">Release</button>
+      </div>
+    </div>
+  </dialog>
+  <pre class="language-javascript"><code>
+    document.getElementById("release-form").addEventListener("submit", (e) => {
+      if (e.submitter.value === "release") {
+        // …
+      }
+    });
+  </code></pre>
+
+  <h3 class="h4" id="groups">Groups</h3>
+  <p>Give modals a shared <span class="code-ref">data-modalgroup="name"</span> and the script adds prev / next arrows and wires the arrow keys. Stepping between grouped modals is a hard cut &mdash; the open / close animation only runs for a standalone modal. A nested modal (opened from inside another, outside a group) isn't supported: close one first.</p>
+  <pre class="language-markup"><code><!--
+    <button data-modal-target="g1">Modal 1</button>
+    <button data-modal-target="g2">Modal 2</button>
+    <button data-modal-target="g3">Modal 3</button>
+
+    <dialog id="g1" class="modal" data-modalgroup="demo">
+      <div class="modal-content"> … </div>
+    </dialog>
+    <dialog id="g2" class="modal" data-modalgroup="demo">
+      <div class="modal-content"> … </div>
+    </dialog>
+    <dialog id="g3" class="modal" data-modalgroup="demo" data-title="The Third One">
+      <div class="modal-content"> … </div>
+    </dialog>
+    --></code></pre>
+  <div class="button-list">
+    <button class="button small" data-modal-target="g1">Modal 1</button>
+    <button class="button small" data-modal-target="g2">Modal 2</button>
+    <button class="button small" data-modal-target="g3">Modal 3</button>
+  </div>
+  <dialog id="g1" class="modal" data-modalgroup="demo">
+    <div class="modal-content">
+      <p class="h4">First modal in the group</p>
+      <p>Jellyfish have drifted through Earth's oceans for over 500 million years &mdash; older than trees, older than dinosaurs, older than bones.</p>
+    </div>
+  </dialog>
+  <dialog id="g2" class="modal" data-modalgroup="demo">
+    <div class="modal-content">
+      <p class="h4">Second modal in the group</p>
+      <p>Not actually fish &mdash; invertebrate medusae in the phylum Cnidaria, related to corals and sea anemones.</p>
+    </div>
+  </dialog>
+  <dialog id="g3" class="modal" data-modalgroup="demo" data-title="The Third One">
+    <div class="modal-content">
+      <p class="h4">Third modal &mdash; this one has a <span class="code-ref">data-title</span></p>
+      <p>Used wherever the modal's own heading isn't a reliable label &mdash; the <a href="#events">events / dataLayer</a> below read <span class="code-ref">data-title</span> first, falling back to the first heading, then the first non-empty text.</p>
+    </div>
+  </dialog>
+
+  <h3 class="h4" id="events">Events</h3>
+  <p>Modals only. Panels, tooltips, rich cards and toggletips don't fire any.</p>
+  <p><span class="code-ref">jfModalOpened</span> and <span class="code-ref">jfModalClosed</span> fire on <span class="code-ref">document</span> however the modal opened or closed.</p>
+  <pre class="language-javascript"><code>
+    document.addEventListener("jfModalOpened", (e) => {
+      e.detail; // { newModalId, prevModalId, nextModalId }
+    });
+    document.addEventListener("jfModalClosed", (e) => {
+      e.detail; // { closedModalId }
+    });
+  </code></pre>
+  <p>Every open and close also pushes to <span class="code-ref">window.dataLayer</span> (GTM), if it exists &mdash; a <em>different</em>, richer shape than the event <span class="code-ref">detail</span> above, not a copy of it:</p>
+  <pre class="language-javascript"><code>
+    // on open
+    { event: "modalOpened", modalId: "#demo", modalTitle: "Modal title" }
+    // on close
+    { event: "modalClosed", modalId: "#demo", modalTitle: "Modal title", timeOpen: 12.4 }
+  </code></pre>
+  <p><span class="code-ref">modalId</span> is <span class="code-ref">#</span>-prefixed; <span class="code-ref">modalTitle</span> resolves to a <span class="code-ref">data-title</span> on the <span class="code-ref">&lt;dialog&gt;</span>, then its first heading, then its first non-empty text. <span class="code-ref">timeOpen</span> (seconds, close only) has no equivalent on the <span class="code-ref">jfModalClosed</span> event above &mdash; it's dataLayer-only.</p>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="animation">Animation</h2>
+  <p><strong>Tooltips and cards</strong> fade in with a small slide over <span class="code-ref">--jf-transition</span>. They fade out where <span class="code-ref">interestfor</span> is native and close instantly everywhere else.</p>
+  <p><strong>Panels</strong> slide in and out over <span class="code-ref">--jf-duration-slow</span>, and the backdrop fades with them. In Firefox the backdrop disappears straight away on close, while the panel slides out.</p>
+  <p><strong>Modals:</strong> opening slides up + scales in over <span class="code-ref">--jf-transition</span> (<span class="code-ref">@starting-style</span>); closing is a slower opacity dissolve (<span class="code-ref">--jf-duration-slow</span>) held with <span class="code-ref">allow-discrete</span> &mdash; the fade-out needs the <span class="code-ref">overlay</span> property, so Firefox cuts straight to closed while Chromium and Safari fade. <span class="code-ref">prefers-reduced-motion</span> makes both instant. Retune by redeclaring <span class="code-ref">--jf-transition</span> / <span class="code-ref">--jf-duration-slow</span> on <span class="css-ref">.modal</span>.</p>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="support">Browser support</h2>
+  <p>What happens where a browser is missing something:</p>
+  <table class="is-responsive has-border">
+    <caption class="screen-reader-text">Fallbacks for newer browser features</caption>
+    <thead><tr><th scope="col">Feature</th><th scope="col">Without it</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="code-ref">interestfor</span></th><td>The <a href="./javascript.html#interestfor">polyfill</a> in the bundle takes over.</td></tr>
+      <tr><th scope="row"><span class="code-ref">popover="hint"</span></th><td>Treated as <span class="code-ref">popover="manual"</span>. Tooltips still open and close with their trigger.</td></tr>
+      <tr><th scope="row">Anchor positioning</th><td>Tooltips, cards and toggletips still open, but not next to their trigger.</td></tr>
+      <tr><th scope="row"><span class="code-ref">closedby="any"</span></th><td>The script closes modals and dialog panels on a backdrop click instead.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section is-tight bg-soft">
+  <h2 class="h3" id="overriding">Overriding</h2>
+  <ul>
+    <li><strong>One overlay</strong> &mdash; set the custom properties below on the element itself. For a modal, set <span class="code-ref">--jf-color-surface</span> for a different fill.</li>
+    <li><strong>Everywhere</strong> &mdash; the Sass variables below, before import.</li>
+  </ul>
+
+  <h3 class="h4">Tooltips, cards and toggletips</h3>
+  <div class="variables-reference">
+    <h4 class="h6">Sass variables</h4>
+    <table class="is-responsive has-border">
+      <caption class="screen-reader-text">Tooltip Sass variables</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="variable-ref">$tooltip-position</span></td><td><span class="code-ref">top</span></td><td>Where tooltips, cards and toggletips open. Any <span class="code-ref">position-area</span> value; they still flip when there's no room. For one tooltip, set <span class="code-ref">position-area</span> on it instead.</td></tr>
+        <tr><td><span class="variable-ref">$tooltip-gap</span></td><td><span class="code-ref">get-space(xs)</span> (12px)</td><td>Space between the trigger and the tooltip or card.</td></tr>
+        <tr><td><span class="variable-ref">$tooltip-slide</span></td><td><span class="code-ref">get-size(0.25)</span> (4px)</td><td>How far tooltips and cards slide as they fade in. Use a negative value if <span class="variable-ref">$tooltip-position</span> is below the trigger, or <span class="code-ref">0px</span> for a plain fade.</td></tr>
+        <tr><td><span class="variable-ref">$tooltip-padding-y</span> / <span class="variable-ref">-x</span></td><td><span class="code-ref">0.2em</span> / <span class="code-ref">0.6em</span></td><td>&rarr; <span class="css-ref">--jf-popover-padding-y</span> / <span class="css-ref">-x</span>. Tooltips only; cards use <span class="css-ref">--jf-card-padding-*</span>.</td></tr>
+        <tr><td><span class="variable-ref">$tooltip-max-width</span></td><td><span class="code-ref">30ch</span></td><td>&rarr; <span class="css-ref">--jf-popover-max-width</span>. Tooltips only.</td></tr>
+        <tr><td><span class="variable-ref">$tooltip-border-radius</span></td><td><span class="code-ref">token(radius-sm)</span></td><td>Tooltip corner radius. Cards keep their own.</td></tr>
+        <tr><td><span class="variable-ref">$tooltip-card-delay-end</span></td><td><span class="code-ref">0.75s</span></td><td>How long a card with something to click waits before it closes.</td></tr>
+        <tr><td><span class="variable-ref">$toggletip-size</span></td><td><span class="code-ref">1.25rem</span></td><td>The toggletip icon. The tap area is larger.</td></tr>
+        <tr><td><span class="variable-ref">$toggletip-icon-svg</span></td><td>An info icon</td><td>An SVG data URI. To change one button, set <span class="code-ref">--jf-icon</span> on it.</td></tr>
+      </tbody>
+    </table>
+    <h4 class="h6">Custom properties</h4>
+    <table class="is-responsive has-border">
+      <caption class="screen-reader-text">Tooltip custom properties</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="css-ref">--jf-popover-padding-y</span> / <span class="css-ref">-x</span></td><td><span class="variable-ref">$tooltip-padding-*</span></td><td>Declared on <span class="css-ref">.tooltip</span> and <span class="css-ref">.card</span> popovers &mdash; override on the element, not <span class="code-ref">:root</span>.</td></tr>
+        <tr><td><span class="css-ref">--jf-popover-max-width</span></td><td><span class="variable-ref">$tooltip-max-width</span>, or <span class="code-ref">24rem</span> on a card</td><td>As above.</td></tr>
+        <tr><td><span class="css-ref">--interest-delay-start</span> / <span class="css-ref">-end</span></td><td>Browser default</td><td>Set on the trigger, not the tooltip. The polyfill reads this; native browsers read <span class="code-ref">interest-delay-start</span> / <span class="code-ref">-end</span>, so set both.</td></tr>
+        <tr><td><span class="css-ref">--jf-button-color-text</span> / <span class="css-ref">--jf-button-hover-color-text</span></td><td><span class="code-ref">token(color-text-muted)</span> / <span class="code-ref">token(color-text)</span></td><td>The toggletip icon. Set on <span class="css-ref">.toggletip</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="h4">Panels</h3>
+  <p>Most of these default to the navbar's off-canvas settings, so a panel matches the menu until you change it.</p>
+  <div class="variables-reference">
+    <h4 class="h6">Sass variables</h4>
+    <table class="is-responsive has-border">
+      <caption class="screen-reader-text">Panel Sass variables</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="variable-ref">$panel-width</span></td><td><span class="variable-ref">$navbar-offcanvas-width</span> (80%)</td><td>Width on a small screen.</td></tr>
+        <tr><td><span class="variable-ref">$panel-max-width</span></td><td><span class="variable-ref">$navbar-offcanvas-maxwidth</span> (480px)</td><td>&rarr; <span class="css-ref">--jf-panel-max-width</span>.</td></tr>
+        <tr><td><span class="variable-ref">$panel-padding</span></td><td><span class="code-ref">token(space-md)</span></td><td>&rarr; <span class="css-ref">--jf-panel-padding</span>. Applied to the header, content and footer.</td></tr>
+        <tr><td><span class="variable-ref">$panel-backdrop-color</span></td><td><span class="variable-ref">$navbar-offcanvas-body-overlay</span></td><td>Only shows when the page behind is inert.</td></tr>
+        <tr><td><span class="variable-ref">$panel-transition-speed</span></td><td><span class="variable-ref">$navbar-offcanvas-transition-speed</span></td><td>The slide and the backdrop fade. Use a <span class="code-ref">token(duration-*)</span> value; a plain <span class="code-ref">0.4s</span> ignores <span class="code-ref">prefers-reduced-motion</span>.</td></tr>
+        <tr><td><span class="variable-ref">$panel-transition-ease</span></td><td><span class="code-ref">cubic-bezier(0.07, 0.23, 0.34, 1)</span></td><td>The same easing as the menu.</td></tr>
+        <tr><td><span class="variable-ref">$panel-sheet-max-height</span></td><td><span class="code-ref">80dvh</span></td><td>How tall a sheet gets before its content scrolls.</td></tr>
+        <tr><td><span class="variable-ref">$panel-sheet-border-radius</span></td><td><span class="code-ref">token(radius-lg)</span></td><td>The sheet's top corners.</td></tr>
+        <tr><td><span class="variable-ref">$panel-close-icon-svg</span></td><td><span class="variable-ref">$modal-close-icon-svg</span></td><td>An SVG data URI for the close button.</td></tr>
+        <tr><td><span class="variable-ref">$panel-close-size</span></td><td><span class="code-ref">get-size(1.5)</span> (24px)</td><td>The close icon. The tap area is larger.</td></tr>
+      </tbody>
+    </table>
+    <h4 class="h6">Custom properties</h4>
+    <table class="is-responsive has-border">
+      <caption class="screen-reader-text">Panel custom properties</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="css-ref">--jf-panel-max-width</span></td><td><span class="variable-ref">$panel-max-width</span></td><td>Declared on <span class="code-ref">dialog.panel</span> &mdash; override it there or on a class of your own, not <span class="code-ref">:root</span>.</td></tr>
+        <tr><td><span class="css-ref">--jf-panel-padding</span></td><td><span class="variable-ref">$panel-padding</span></td><td>As above.</td></tr>
+        <tr><td><span class="css-ref">--jf-color-surface</span></td><td><span class="code-ref">var(--jf-color-bg-soft)</span></td><td>The panel is its own surface at the <span class="css-ref">.bg-soft</span> level, the same as a modal. If you change it, set <span class="css-ref">--jf-color-text</span> and <span class="css-ref">--jf-color-headings</span> to match.</td></tr>
+        <tr><td><span class="css-ref">--jf-button-color-text</span> / <span class="css-ref">--jf-button-hover-color-text</span></td><td><span class="code-ref">token(color-text-muted)</span> / <span class="code-ref">token(color-text)</span></td><td>The close icon. Set on <span class="css-ref">.panel-close</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="h4">Modals</h3>
+  <div class="variables-reference">
+    <h4 class="h6">Sass variables</h4>
+    <table class="is-responsive has-border">
+      <caption class="screen-reader-text">Modal Sass variables</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="variable-ref">$modal-max-width</span></td><td><span class="code-ref">900px</span></td><td>&rarr; <span class="css-ref">--jf-modal-max-width</span>. Actual width is <span class="code-ref">min(that, 100vw &minus; 2 &times; outer-margin)</span>.</td></tr>
+        <tr><td><span class="variable-ref">$modal-padding</span></td><td><span class="code-ref">token(space-md)</span></td><td>&rarr; <span class="css-ref">--jf-modal-padding</span>. Applied to <span class="css-ref">.modal-header</span> / <span class="css-ref">.modal-content</span> / <span class="css-ref">.modal-footer</span>.</td></tr>
+        <tr><td><span class="variable-ref">$modal-outer-margin</span></td><td><span class="code-ref">get-size(3)</span> (48px)</td><td>Minimum gap between the dialog and the viewport edge.</td></tr>
+        <tr><td><span class="variable-ref">$modal-border</span></td><td><span class="code-ref">none</span></td><td>Border on the dialog panel.</td></tr>
+        <tr><td><span class="variable-ref">$modal-border-radius</span></td><td><span class="code-ref">token(radius-md)</span></td><td>Panel corner radius.</td></tr>
+        <tr><td><span class="variable-ref">$modal-backdrop-color</span></td><td><span class="code-ref">token(color-black)</span></td><td>The <span class="code-ref">::backdrop</span> fill. Baked at build &mdash; <span class="code-ref">::backdrop</span> reads no custom properties, so this is a Sass value only.</td></tr>
+        <tr><td><span class="variable-ref">$modal-backdrop-opacity</span></td><td><span class="code-ref">0.9</span></td><td>Opacity of that backdrop. Also build-time.</td></tr>
+        <tr><td><span class="variable-ref">$modal-close-icon-svg</span></td><td>an &times; glyph</td><td>Data-URI for the injected close button. Uses <span class="code-ref">currentColor</span>, so it follows the button text colour.</td></tr>
+        <tr><td><span class="variable-ref">$modal-arrow-icon-svg</span></td><td>a chevron</td><td>Data-URI for the group prev / next arrows.</td></tr>
+        <tr><td><span class="variable-ref">$modal-navigation-arrow-size</span></td><td><span class="code-ref">get-size(2)</span> (32px)</td><td>Size of the group prev / next buttons.</td></tr>
+      </tbody>
+    </table>
+    <h4 class="h6">Custom properties</h4>
+    <table class="is-responsive has-border">
+      <caption class="screen-reader-text">Modal custom properties</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="css-ref">--jf-modal-max-width</span></td><td><span class="variable-ref">$modal-max-width</span></td><td>Declared on <span class="code-ref">dialog.modal</span> &mdash; override it there or on a modal-specific class, not <span class="code-ref">:root</span>.</td></tr>
+        <tr><td><span class="css-ref">--jf-modal-padding</span></td><td><span class="variable-ref">$modal-padding</span></td><td>As above.</td></tr>
+        <tr><td><span class="css-ref">--jf-color-surface</span></td><td><span class="code-ref">var(--jf-color-bg-soft)</span></td><td>The dialog is its own surface at the <span class="css-ref">.bg-soft</span> level. Repoint this for a different fill rather than adding a <span class="css-ref">.bg-*</span> class.</td></tr>
+        <tr><td><span class="css-ref">--jf-button-color-text</span> / <span class="css-ref">--jf-button-hover-color-text</span></td><td>As a panel; the arrows use white</td><td>The icons. Set on <span class="css-ref">.modal-close</span> or <span class="css-ref">.modal-navigation-button</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+</main>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.6/dist/clipboard.min.js"></script>
+<script type="text/javascript" src="../dist/js/jellyfish.min.js"></script>
+<script src="./prism.js"></script>
+<script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    var sidebarLinks = document.querySelectorAll('.sidebar a');
+    if (sidebarLinks.length > 0) {
+      sidebarLinks.forEach(function (linkElement) {
+        var link = linkElement.getAttribute('href');
+        link = link.replace('./', '');
+        var currentPage = window.location.pathname.split('/').pop();
+        if (link == currentPage) {
+          linkElement.classList.add('is-active');
+          linkElement.setAttribute('aria-current', 'page');
+        }
+      });
+    }
+  });
+
+  // On document ready, set up the letters inside the element to be split into spans
+  document.addEventListener("DOMContentLoaded", function () {
+    let itemToChange = document.querySelector("#debounce-example");
+    if (!itemToChange) return;
+
+    if (!itemToChange.classList.contains("is-split")) {
+      // Add the is-split class to the element
+      itemToChange.classList.add("is-split");
+
+      let letters = itemToChange.innerHTML.split("");
+
+      // Wrap each letter inside the element with a span
+      itemToChange.innerHTML = letters
+        .map(
+          (letter) =>
+            `<span class="debounce-letter" style="transition-delay: ${Math.random() * 1
+            }s">${letter}</span>`
+        )
+        .join("");
+    }
+  });
+
+  function debounceExample(eventType) {
+    let itemToChange = document.querySelector("#debounce-example");
+    if (!itemToChange) return;
+
+    if (eventType === "changeCase") {
+      // Get all the letters inside the element and randomly set size between 0.8em and 1.2em
+      let lettersToChange = document.querySelectorAll(".debounce-letter");
+      lettersToChange.forEach((letter) => {
+        letter.style.fontSize = `${Math.random() * 0.4 + 0.8}em`;
+      });
+    } else if (eventType === "changeColor") {
+      let lettersToChange = document.querySelectorAll(".debounce-letter");
+      lettersToChange.forEach((letter) => {
+        let randomColor = Math.floor(Math.random() * 16777215).toString(16);
+        letter.style.color = `#${randomColor}`;
+      });
+    }
+  }
+  jfDebounce("resize", debounceExample, 100, ["changeCase"]);
+  jfDebounce("scroll", debounceExample, ["changeColor"]);
+</script>
+<script type="text/javascript">
+  // Tab-away easter egg: the jellyfish swims across the tab title while you're not looking.
+  (function () {
+    var originalTitle = document.title;
+    var track = ["~", "≈", "-", "~", "≈", "~", "-", "≈"];
+    var pos = 0;
+    var dir = 1;
+    var timer = null;
+
+    function frame() {
+      var chars = track.slice();
+      chars[pos] = "🪼";
+      document.title = chars.join("");
+      if (pos === track.length - 1) dir = -1;
+      else if (pos === 0) dir = 1;
+      pos += dir;
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        pos = 0;
+        dir = 1;
+        timer = setInterval(frame, 350);
+      } else {
+        clearInterval(timer);
+        document.title = originalTitle;
+      }
+    });
+  })();
+</script>
+</body>
+
+</html>
+

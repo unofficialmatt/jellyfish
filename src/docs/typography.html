@@ -70,6 +70,29 @@
 </div>
 
 <div class="section is-tight bg-base">
+  <h2 class="h3" id="eyebrow-standfirst">Eyebrow &amp; standfirst</h2>
+  <p>Two lines that go with a heading: <span class="css-ref">.eyebrow</span> before it, for a category, date or step, and <span class="css-ref">.standfirst</span> after it, for the intro. Both are optional.</p>
+  <pre class="language-markup"><code><!--
+    <hgroup>
+      <p class="eyebrow">Marine life</p>
+      <h2>The immortal jellyfish</h2>
+      <p class="standfirst">When life gets hard, it turns back into a polyp and starts again.</p>
+    </hgroup>
+    --></code></pre>
+  <div class="boxed bg-soft">
+    <hgroup>
+      <p class="eyebrow">Marine life</p>
+      <p class="h2">The immortal jellyfish</p>
+      <p class="standfirst">When life gets hard, it turns back into a polyp and starts again.</p>
+    </hgroup>
+  </div>
+  <ul>
+    <li>Keep both as a <span class="code-ref">&lt;p&gt;</span>, not a heading, so they stay out of the page outline. <span class="code-ref">&lt;hgroup&gt;</span> ties them to the heading, and is optional.</li>
+    <li>The eyebrow uses <span class="code-ref">--jf-color-text-muted</span>, so it adapts to any <span class="css-ref">.bg-*</span> surface.</li>
+  </ul>
+</div>
+
+<div class="section is-tight bg-base">
   <h2 class="h3">Lists</h2>
   <div class="grid">
     <div class="col sm-6 lg-4">

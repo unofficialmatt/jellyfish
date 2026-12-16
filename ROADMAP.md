@@ -40,6 +40,8 @@ What shipped in the v5 modernisation, what's still open, and what was deliberate
 
 - Accordion converted to native `<details>` / `<summary>`; JS cut from a 154-line controller to a ~55-line enhancement layer for tracking events and fragment deep-linking (`bf8f0c1`)
 - Modal: `@starting-style` open/close animation, `closedby="any"`, CSP-safe `data-modal-target`, scroll-lock via `body:has(dialog.modal[open])`, forced-colors fixups (`74c0a06`)
+- Overlays: native tooltips, rich cards and toggletips (`.tooltip` / `.card` on the popover API, `interestfor`, anchor positioning) and `.panel` on `<dialog>` — side, `.is-start`, `.is-sheet`. Panels default to the navbar's off-canvas settings. A `popover` panel opened with `data-modal-target` sits beside the page from `breakPoints.md` and is modal below it. One docs page, `overlays.html`, replaces `modals.html`
+- Modal and panel close buttons share a `close-button` mixin. Icons are drawn on `::before` rather than by masking the button, which clipped the focus ring
 - Forms: `:user-invalid` / `[aria-invalid]` styling, `.form-hint` / `.form-error`, `fieldset.is-plain`, `field-sizing: content` (`3d7f2ff`, `83cb6ec`, `69cf98f`, `04088f6`)
 - Card padding is per-axis at runtime — `--jf-card-padding-x` / `-y`, both taking `$card-padding` at build
 - Chip text no longer shrinks below its own size inside a heading or paragraph; the optical lift applies to headings only
@@ -88,6 +90,7 @@ What shipped in the v5 modernisation, what's still open, and what was deliberate
 
 - `stickybits` and `es6-promise` dropped — native `position: sticky`, no polyfill needed. `lazyload-bg.js` kept, as there's no native equivalent for its LQIP pattern (`f100d74`)
 - `gulp-uglify` → `gulp-terser` for ES2020+ safety
+- `interestfor` polyfill added as a dependency and bundled into `dist/js` for tooltips — an agreed exception to the no-polyfills rule. Remove it once Safari and Firefox ship `interestfor` natively
 - Lightning CSS evaluated as a replacement for autoprefixer + cssnano + pxtorem, and not adopted — revisit alongside any future Sass entry-point change
 
 ---
@@ -125,7 +128,8 @@ Considerable work, parked to hit the 5.0 deadline. The navbar keeps its bug fixe
 - A ~15-line toggle script: toggle `aria-expanded`, close sibling submenus, Esc closes and restores focus to the trigger. Deletes the current width-sniffing logic, `.clicked` and `.drop-active`.
 - Submenu panels become `popover`, for native light-dismiss and top-layer escape from overflow and stacking contexts; plain absolute positioning as the fallback; anchor positioning with `position-try-fallbacks` as progressive enhancement, replacing the JS dropdown-flip logic.
 - Below the nav breakpoint the same panels render inline, accordion-style, rather than a second markup and behaviour path.
-- The off-canvas drawer becomes a real `<dialog>` with `showModal()`, deleting `has-active-nav`, the body-overlay pseudo-element, the click-outside handler, the z-index stack, and the `.closing` dance currently driven by a hardcoded `setTimeout(…, 550)` loosely coupled to a CSS transition. Add `env(safe-area-inset-*)` padding and `overscroll-behavior: contain`.
+- The off-canvas drawer becomes a real `<dialog>` with `showModal()`, deleting `has-active-nav`, the body-overlay pseudo-element, the click-outside handler, the z-index stack, and the `.closing` dance currently driven by a hardcoded `setTimeout(…, 550)` loosely coupled to a CSS transition. Reuse `.panel`, which already has the slide, backdrop, safe-area padding and `overscroll-behavior`.
+- Remove `$navbar-offcanvas-bg-color`: like `.panel`, the drawer is always a `soft` surface through `surface()`, and a theme that needs another colour overrides the custom properties. As the other `$navbar-offcanvas-*` settings go, move their values into the `$panel-*` defaults, which currently read from them.
 - Replace the `hamburgers` vendor library with one native icon: a `<span>` inside the toggle button whose middle line is its own background, with `::before` and `::after` as the outer lines. Active state rotates them ±45° and fades the middle, in `currentColor` so it survives forced-colors. One animation instead of 25 variants.
 - Drop the `hamburgers` dependency, its ~30 vendored files, the `copyLibs` gulp task, and `$hamburger-types` / `$primary-hamburger-type`; keep the size and colour settings as custom properties.
 - Mega menu: the same disclosure component plus `.is-mega` — a full-width panel positioned against the navbar, a grid interior, a container query for column count.
@@ -156,7 +160,7 @@ Each behind its own `$generate-*` flag, semantic-token-driven, logical propertie
 - **Breadcrumb** — `<nav aria-label="Breadcrumb">` plus an ordered list, separators via `::before`, last crumb `aria-current="page"`. CSS only.
 - **Tabs** — the WAI-ARIA APG pattern: `<button>` tablist and panels, roving tabindex, Arrow/Home/End, Tab moves focus into the panel.
 - **Dismissible callouts** — a close button plus session-scoped state keyed by the callout's `id`, so it stays gone across in-session navigation and returns next visit.
-- **Tooltip** — on the popover API, with anchor positioning where available. Supplementary content only, hover and focus parity, dismissible.
+- **Toast (maybe)** — short confirmations like "Added to basket", for actions that don't reload the page. `.callout` colours in a `popover="manual"`, plus a small script to add, time out and stack them. Announced through a `role="status"` area already on the page, without moving focus; timer pauses on hover and focus; always a close button, no other actions inside. Errors stay as callouts. Open question: a toast outside an open modal is inert, so it would have to go inside the dialog.
 - **Runtime-customisable responsive-table breakpoint** — `table.is-responsive` now routes through `layout-below`, so under `$scoped-layout` it follows the nearest `.grid-scope`/`#{$token-prefix}-layout` container like the rest of the grid (see the scoped-layout entry above) — but `$table-responsive-breakpoint` is still a Sass value baked in at build, not a runtime property. That part stays blocked regardless of container vs. media queries: no browser lets a custom property resolve inside an `@container`/`@media` condition today, so there's no route to "consumer overrides the breakpoint via a custom property, no recompile" until that lands in CSS itself.
 
 ### `em` vs `rem` for component sizing — parked

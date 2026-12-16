@@ -1,0 +1,144 @@
+dialog.panel {
+  #{token-name("panel-max-width")}: #{$panel-max-width};
+  #{token-name("panel-padding")}: #{$panel-padding};
+  #{token-name("panel-from")}: 100% 0;
+
+  @include surface(
+    token(color-bg-soft),
+    token(color-text-soft),
+    token(color-headings-soft)
+  );
+  color: token(color-text);
+  background-color: token(color-surface);
+  position: fixed;
+  inset-block: 0;
+  inset-inline: auto 0;
+  flex-direction: column;
+  inline-size: $panel-width;
+  max-inline-size: token(panel-max-width);
+  block-size: 100dvh;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  padding-block-end: env(safe-area-inset-bottom);
+  border: 0;
+  overflow: hidden;
+  box-shadow: get-shadow(lg);
+
+  translate: token(panel-from);
+  transition:
+    translate $panel-transition-speed $panel-transition-ease,
+    overlay $panel-transition-speed allow-discrete,
+    display $panel-transition-speed allow-discrete;
+
+  &:dir(rtl) {
+    #{token-name("panel-from")}: -100% 0;
+  }
+
+  &.is-start {
+    #{token-name("panel-from")}: -100% 0;
+    inset-inline: 0 auto;
+
+    &:dir(rtl) {
+      #{token-name("panel-from")}: 100% 0;
+    }
+  }
+
+  &.is-sheet {
+    #{token-name("panel-from")}: 0 100%;
+    inset-block: auto 0;
+    inset-inline: 0;
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: $panel-sheet-max-height;
+    margin-inline: auto;
+    border-start-start-radius: $panel-sheet-border-radius;
+    border-start-end-radius: $panel-sheet-border-radius;
+  }
+
+  &:is([open], :popover-open) {
+    display: flex;
+    translate: 0 0;
+
+    @starting-style {
+      translate: token(panel-from);
+    }
+  }
+
+  // Firefox can't transition display, so hide closed panels with visibility
+  // instead, or they vanish without sliding out.
+  @supports (-moz-appearance: none) {
+    &:not([open], :popover-open) {
+      display: flex;
+      visibility: hidden;
+      z-index: 50000;
+      transition:
+        translate $panel-transition-speed $panel-transition-ease,
+        visibility $panel-transition-speed;
+    }
+    // Buttons transition `all`; including visibility would block initial focus.
+    button,
+    .button {
+      transition-property: color, background-color, border-color;
+    }
+  }
+
+  // Only when the page behind is inert.
+  &::backdrop {
+    background-color: transparent;
+    transition:
+      background-color $panel-transition-speed,
+      overlay $panel-transition-speed allow-discrete,
+      display $panel-transition-speed allow-discrete;
+  }
+  &:modal::backdrop {
+    background-color: $panel-backdrop-color;
+
+    @starting-style {
+      background-color: transparent;
+    }
+  }
+}
+
+body:has(dialog.panel:modal) {
+  overflow: hidden;
+}
+
+.panel-header,
+.panel-footer {
+  flex: none;
+  padding: token(panel-padding);
+  > * {
+    margin-block-end: 0;
+  }
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: get-space(sm);
+}
+
+.panel-content {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline: token(panel-padding);
+  padding-block: get-space(3xs);
+  &:first-child {
+    padding-block-start: token(panel-padding);
+  }
+  &:last-child {
+    padding-block-end: token(panel-padding);
+  }
+  > *:last-child {
+    margin-block-end: 0;
+  }
+}
+
+button.panel-close {
+  position: relative;
+  @include close-button($panel-close-icon-svg, $panel-close-size);
+}

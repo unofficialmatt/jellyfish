@@ -119,19 +119,10 @@ body:has(dialog.modal[open]) {
 }
 
 .modal-close {
-  #{token-name("button-color-theme")}: #{get-color-role(neutral, muted)};
-  #{token-name("button-hover-color-theme")}: #{get-color(neutral)};
   position: absolute;
   inset-block-start: get-space(2xs);
   inset-inline-end: get-space(2xs);
-  padding: 0;
-  width: get-size(1.5);
-  height: get-size(1.5);
-  border-radius: 0;
-  mask: url($modal-close-icon-svg);
-  mask-size: cover;
-  border: 0;
-  margin: 0;
+  @include close-button($modal-close-icon-svg, get-size(1.5));
 }
 
 .modal-navigation {
@@ -146,18 +137,25 @@ body:has(dialog.modal[open]) {
 }
 
 .modal-navigation-button {
-  #{token-name("button-color-theme")}: #{get-color-role(neutral, muted)};
-  #{token-name("button-hover-color-theme")}: #{get-color(neutral)};
+  #{token-name("icon")}: url("#{$modal-arrow-icon-svg}");
+  #{token-name("button-color-theme")}: transparent;
+  #{token-name("button-color-text")}: #{color-mix(
+      in srgb,
+      token(color-white) 75%,
+      transparent
+    )};
+  #{token-name("button-hover-color-theme")}: transparent;
+  #{token-name("button-hover-color-text")}: #{token(color-white)};
   padding: 0;
   width: $modal-navigation-arrow-size;
   height: $modal-navigation-arrow-size * 3; // Increase the hit area
-  border-radius: 0;
-  mask: url($modal-arrow-icon-svg);
-  mask-repeat: no-repeat;
-  mask-size: contain;
-  mask-position: center;
   border: 0;
   margin: 0;
+
+  &::before {
+    content: "";
+    @include icon($modal-navigation-arrow-size);
+  }
 }
 
 .modal-navigation--prev {

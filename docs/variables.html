@@ -97,7 +97,7 @@
             <a href="./accordions.html">Accordions</a>
           </li>
           <li>
-            <a href="./modals.html">Modals</a>
+            <a href="./overlays.html">Overlays</a>
           </li>
           <li class="li-title">
             SCSS
@@ -453,7 +453,7 @@
       <tr>
         <td><span class="variable-ref">$color-black</span></td>
         <td>#000000</td>
-        <td>Pure black, emitted as <span class="code-ref">--jf-color-black</span> and used by several SCSS functions (and the <a href="./modals.html#overriding">modal backdrop</a>). Shouldn't be changed.</td>
+        <td>Pure black, emitted as <span class="code-ref">--jf-color-black</span> and used by several SCSS functions (and the <a href="./overlays.html#overriding">modal backdrop</a>). Shouldn't be changed.</td>
       </tr>
       <tr>
         <td><span class="variable-ref">$body-background-color</span></td>
@@ -626,7 +626,9 @@
       <tr><th scope="row"><a href="./callouts.html#overriding">Callouts</a></th><td><span class="variable-ref">$generate-callouts</span>, <span class="variable-ref">$callout-padding</span> / <span class="variable-ref">-border-*</span>, <span class="code-ref">--jf-callout-bg-color</span> / <span class="code-ref">-color</span> / <span class="code-ref">-border-color</span> / <span class="code-ref">-heading-color</span> / <span class="code-ref">-link-color</span></td></tr>
       <tr><th scope="row"><a href="./cards.html#overriding">Cards</a></th><td><span class="variable-ref">$card-padding</span>, <span class="code-ref">--jf-card-padding-x</span> / <span class="code-ref">-y</span>, <span class="variable-ref">$card-border-radius</span> / <span class="variable-ref">-width</span> / <span class="variable-ref">-style</span>, <span class="code-ref">--jf-card-*</span> (on <span class="css-ref">.card</span>)</td></tr>
       <tr><th scope="row"><a href="./accordions.html#overriding">Accordions</a></th><td><span class="variable-ref">$generate-accordion-modifiers</span>, <span class="variable-ref">$accordion-padding-*</span> / <span class="variable-ref">-heading-*</span> / <span class="variable-ref">-border-radius</span>, <span class="code-ref">--jf-accordion-heading-*</span></td></tr>
-      <tr><th scope="row"><a href="./modals.html#overriding">Modals</a></th><td><span class="variable-ref">$modal-max-width</span> / <span class="variable-ref">-padding</span> / <span class="variable-ref">-outer-margin</span> / <span class="variable-ref">-border-*</span> / <span class="variable-ref">-backdrop-*</span>, <span class="code-ref">--jf-modal-max-width</span> / <span class="code-ref">-padding</span> (on <span class="css-ref">dialog.modal</span>)</td></tr>
+      <tr><th scope="row"><a href="./overlays.html#overriding">Tooltips &amp; toggletips</a></th><td><span class="variable-ref">$tooltip-position</span> / <span class="variable-ref">-gap</span> / <span class="variable-ref">-slide</span> / <span class="variable-ref">-padding-*</span> / <span class="variable-ref">-max-width</span> / <span class="variable-ref">-border-radius</span> / <span class="variable-ref">-card-delay-end</span>, <span class="variable-ref">$toggletip-size</span> / <span class="variable-ref">-icon-svg</span>, <span class="code-ref">--jf-popover-*</span> (on the popover)</td></tr>
+      <tr><th scope="row"><a href="./overlays.html#overriding">Panels</a></th><td><span class="variable-ref">$panel-width</span> / <span class="variable-ref">-max-width</span> / <span class="variable-ref">-padding</span> / <span class="variable-ref">-backdrop-color</span> / <span class="variable-ref">-transition-*</span> / <span class="variable-ref">-sheet-*</span> / <span class="variable-ref">-close-*</span>, <span class="code-ref">--jf-panel-max-width</span> / <span class="code-ref">-padding</span> (on <span class="css-ref">dialog.panel</span>)</td></tr>
+      <tr><th scope="row"><a href="./overlays.html#overriding">Modals</a></th><td><span class="variable-ref">$modal-max-width</span> / <span class="variable-ref">-padding</span> / <span class="variable-ref">-outer-margin</span> / <span class="variable-ref">-border-*</span> / <span class="variable-ref">-backdrop-*</span>, <span class="code-ref">--jf-modal-max-width</span> / <span class="code-ref">-padding</span> (on <span class="css-ref">dialog.modal</span>)</td></tr>
       <tr><th scope="row"><a href="./forms.html#overriding">Forms</a></th><td><span class="variable-ref">$form-items</span>, <span class="variable-ref">$form-accent-color</span>, border primitives (<span class="variable-ref">$border-width</span> / <span class="variable-ref">-style</span> / <span class="variable-ref">-color</span> / <span class="variable-ref">-radius</span>), focus / label / select / range, <span class="code-ref">--jf-form-input-*</span> (global)</td></tr>
       <tr><th scope="row"><a href="./progress.html#overriding">Progress bars</a></th><td><span class="variable-ref">$generate-progressbar</span>, <span class="variable-ref">$progressbar-height</span> / <span class="variable-ref">-border-radius</span> / <span class="variable-ref">-indeterminate-duration</span>, <span class="code-ref">--jf-progress-bar-color</span> / <span class="code-ref">-color-unknown</span> / <span class="code-ref">-bg-color</span></td></tr>
       <tr><th scope="row"><a href="./tables.html#overriding">Tables</a></th><td><span class="variable-ref">$generate-table-modifiers</span>, <span class="variable-ref">$table-cell-padding</span> / <span class="variable-ref">-font-size</span> / <span class="variable-ref">-line-height</span> / <span class="variable-ref">-responsive-breakpoint</span>, <span class="code-ref">--jf-table-*</span> (on <span class="css-ref">table</span>)</td></tr>

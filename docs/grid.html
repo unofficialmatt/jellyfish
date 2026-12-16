@@ -98,7 +98,7 @@
             <a href="./accordions.html">Accordions</a>
           </li>
           <li>
-            <a href="./modals.html">Modals</a>
+            <a href="./overlays.html">Overlays</a>
           </li>
           <li class="li-title">
             SCSS
@@ -360,7 +360,7 @@
         </div>
       </div>
       --></code></pre>
-  <p>Browsers without container-query support fall back to the ordinary viewport media query automatically &mdash; nothing to opt into. Forms, embedded-image floats and responsive tables all route through the same space as the grid. Only the navbar and the <span class="code-ref">:root</span> custom-property breakpoints deliberately stay viewport-based: the navbar's JS reads <span class="code-ref">window.innerWidth</span> directly and has to agree with a device-level query, and root custom properties describe the page as a whole, not a layout region.</p>
+  <p>Forms, embedded-image floats and responsive tables all route through the same space as the grid. Only the navbar and the <span class="code-ref">:root</span> custom-property breakpoints deliberately stay viewport-based: the navbar's JS reads <span class="code-ref">window.innerWidth</span> directly and has to agree with a device-level query, and root custom properties describe the page as a whole, not a layout region.</p>
   <p>Use <span class="css-ref">.hide-{bp}</span> / <span class="css-ref">.hide-above-{bp}</span> / <span class="css-ref">.hide-below-{bp}</span> for "hide when this space is this size" &mdash; they follow <span class="css-ref">.grid-scope</span> the same way columns do. When something should hide by the physical <strong>screen</strong> size regardless of the space it sits in, use the <span class="code-ref">$scoped-layout</span>-only <span class="css-ref">.vp-hide-{bp}</span> / <span class="css-ref">.vp-hide-above-{bp}</span> / <span class="css-ref">.vp-hide-below-{bp}</span> family instead &mdash; same breakpoint names, always viewport.</p>
   <div class="callout has-icon warning">
     <p class="callout-heading">.grid-scope needs a size to measure</p>
@@ -370,7 +370,7 @@
     <p class="callout-heading">A container is also a containing block for position: fixed</p>
     <p>Layout containment (part of what <span class="code-ref">container-type: inline-size</span> gives an element) makes it the containing block for any <span class="code-ref">position: fixed</span> or <span class="code-ref">absolute</span> descendant &mdash; the same effect as <span class="code-ref">transform</span> or <span class="code-ref">filter</span>. Since <span class="code-ref">&lt;body&gt;</span> is the container by default, a genuinely viewport-pinned element anywhere on the page &mdash; a fixed navbar, a parallax <span class="code-ref">background-attachment: fixed</span> section &mdash; stops tracking the viewport and tracks <span class="code-ref">&lt;body&gt;</span> instead. There's no property the fixed element itself can set to undo an ancestor's containment, so the fix has to change one of the two ends:</p>
     <ul>
-      <li>An overlay that's conceptually above the whole page &mdash; an off-canvas drawer, a toast, a cookie banner &mdash; use <span class="code-ref">&lt;dialog&gt;</span> or <span class="code-ref">popover</span> instead of <span class="code-ref">position: fixed</span>. Both render in the top layer, outside containing-block rules entirely; it's already how <a href="./modals.html">modals</a> stay unaffected.</li>
+      <li>An overlay that's conceptually above the whole page &mdash; an off-canvas drawer, a toast, a cookie banner &mdash; use <span class="code-ref">&lt;dialog&gt;</span> or <span class="code-ref">popover</span> instead of <span class="code-ref">position: fixed</span>. Both render in the top layer, outside containing-block rules entirely; it's already how <a href="./overlays.html#modals">modals</a> stay unaffected.</li>
       <li>Page furniture that has to sit next to scoped content, like a fixed navbar above a page built from <span class="css-ref">.grid</span>/<span class="css-ref">.row</span> &mdash; move the container boundary instead: reset <span class="code-ref">&lt;body&gt;</span> back to <span class="code-ref">container-type: normal</span>, and put <span class="css-ref">.grid-scope</span> on a wrapper around just the scoped content, excluding the fixed element.</li>
     </ul>
     <pre class="language-markup"><code><!--

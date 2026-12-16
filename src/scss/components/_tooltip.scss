@@ -1,0 +1,128 @@
+// Already showing a tooltip? Open the next instantly.
+:root:has([popover="hint"].tooltip:popover-open) [interestfor] {
+  --interest-delay-start: 0s;
+  interest-delay-start: var(--interest-delay-start);
+}
+
+[popover]:where(.tooltip, .card) {
+  #{token-name('popover-padding-y')}: #{$tooltip-padding-y};
+  #{token-name('popover-padding-x')}: #{$tooltip-padding-x};
+  #{token-name('popover-max-width')}: #{$tooltip-max-width};
+
+  max-inline-size: token("popover-max-width");
+  padding: token("popover-padding-y") token("popover-padding-x");
+  margin: 0;
+  inset: $tooltip-gap;
+  position-area: $tooltip-position;
+  position-try-fallbacks: flip-block, flip-inline;
+  border: 0;
+
+  opacity: 0;
+  translate: 0 $tooltip-slide;
+  // Does nothing visible, but without it Safari only animates the first open.
+  transition: display 0s allow-discrete;
+
+  // Exit. In Safari the popover loses its anchor on close, so a fade-out would jump.
+  @supports (interest-delay-end: 1s) {
+    transition:
+      opacity token(transition),
+      translate token(transition),
+      overlay token(duration-base) allow-discrete,
+      display token(duration-base) allow-discrete;
+  }
+
+  &:popover-open {
+    opacity: 1;
+    translate: 0 0;
+    @include motion(opacity, translate);
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 $tooltip-slide;
+    }
+  }
+}
+[popover]:not(:popover-open) {
+  display: none;
+}
+
+[popover].tooltip {
+  @include type(sm);
+  border-radius: $tooltip-border-radius;
+
+  @include surface(
+    token(color-bg-inverse),
+    token(color-text-inverse),
+    token(color-headings-inverse)
+  );
+  color: token(color-text);
+  background-color: token(color-surface);
+
+  kbd {
+    color: inherit;
+    background-color: transparent;
+    padding-block: 0;
+    font-weight: get-weight(bold);
+    color: token(color-text-muted);
+  }
+}
+
+[popover].card {
+  #{token-name('popover-max-width')}: #{get-size(24)};
+  box-shadow: get-shadow(md);
+  &:has(.card-section) {
+    padding: 0;
+  }
+  > *:last-child {
+    margin-block-end: 0;
+  }
+}
+
+// Longer to reach a card with something to click. Set on the trigger, as that's
+// where the delay is read; the polyfill reads the custom property.
+:root:has(
+    [popover="hint"].card:popover-open
+      :is(a[href], button, input, select, textarea, summary)
+  )
+  [interestfor] {
+  --interest-delay-end: #{$tooltip-card-delay-end};
+  interest-delay-end: var(--interest-delay-end);
+}
+
+// The info button that opens a tooltip on click.
+button.toggletip {
+  #{token-name("icon")}: url("#{$toggletip-icon-svg}");
+  #{token-name("button-color-theme")}: transparent;
+  #{token-name("button-color-text")}: #{token(color-text-muted)};
+  #{token-name("button-hover-color-theme")}: transparent;
+  #{token-name("button-hover-color-text")}: #{token(color-text)};
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  inline-size: $toggletip-size;
+  block-size: $toggletip-size;
+  padding: 0;
+  margin: 0;
+  margin-inline-start: get-space(3xs);
+  vertical-align: middle;
+  border: 0;
+  border-radius: token(radius-full);
+
+  &::before {
+    content: "";
+    @include icon($toggletip-size);
+  }
+
+  // Bigger tap area than the visible icon.
+  &::after {
+    @include pseudo;
+    inset: -0.6rem;
+  }
+}
+
+a[interestfor] {
+  text-decoration-style: dotted;
+  text-decoration-line: underline;
+  cursor: help;
+}

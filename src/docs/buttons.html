@@ -19,10 +19,10 @@
 
 <div class="section is-tight bg-base">
   <h2 class="h3">Colours</h2>
-  <p>A palette-family class recolours the button: <span class="css-ref">.primary</span>, <span class="css-ref">.secondary</span>, <span class="css-ref">.success</span>, <span class="css-ref">.warning</span>, <span class="css-ref">.error</span>, plus <span class="css-ref">.soft</span> (neutral). Add a family to <a href="./theme-colors.html"><span class="variable-ref">$colors</span></a> and its button variant is generated for free.</p>
+  <p>A palette-family class recolours the button: <span class="css-ref">.primary</span>, <span class="css-ref">.secondary</span>, <span class="css-ref">.success</span>, <span class="css-ref">.warning</span>, <span class="css-ref">.error</span>, plus two neutrals, <span class="css-ref">.soft</span> and the quieter <span class="css-ref">.muted</span>. Add a family to <a href="./theme-colors.html"><span class="variable-ref">$colors</span></a> and its button variant is generated for free.</p>
   <div class="callout has-icon warning">
     <p class="callout-heading">Modifiers need .button</p>
-    <p>The base look targets a bare <span class="code-ref">&lt;button&gt;</span> directly, so it needs no class. Every modifier below &mdash; colour, <span class="css-ref">.outline</span> / <span class="css-ref">.ghost</span> / <span class="css-ref">.soft</span>, the size classes, <span class="css-ref">.expanded</span> &mdash; targets <span class="code-ref">.button</span> / <span class="code-ref">a.button</span> specifically. Add <span class="css-ref">.button</span> alongside them even on a <span class="code-ref">&lt;button&gt;</span> element, or the modifier silently does nothing.</p>
+    <p>The base look targets a bare <span class="code-ref">&lt;button&gt;</span> directly, so it needs no class. Every modifier below &mdash; colour, <span class="css-ref">.outline</span> / <span class="css-ref">.ghost</span> / <span class="css-ref">.soft</span> / <span class="css-ref">.muted</span>, the size classes, <span class="css-ref">.expanded</span> &mdash; targets <span class="code-ref">.button</span> / <span class="code-ref">a.button</span> specifically. Add <span class="css-ref">.button</span> alongside them even on a <span class="code-ref">&lt;button&gt;</span> element, or the modifier silently does nothing.</p>
   </div>
   <p>
     <button type="button" class="button primary">primary</button>
@@ -31,6 +31,7 @@
     <button type="button" class="button warning">warning</button>
     <button type="button" class="button error">error</button>
     <button type="button" class="button soft">soft</button>
+    <button type="button" class="button muted">muted</button>
   </p>
 </div>
 
@@ -132,7 +133,7 @@
       <caption class="screen-reader-text">Button variables &mdash; Custom properties</caption>
       <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
       <tbody>
-        <tr><td><span class="css-ref">--jf-button-color-theme</span></td><td>the family's 500</td><td>Fill and border colour. Family / <span class="css-ref">.soft</span> modifiers repoint it; <span class="css-ref">.outline</span> and <span class="css-ref">.ghost</span> read it as the <em>text</em> colour instead.</td></tr>
+        <tr><td><span class="css-ref">--jf-button-color-theme</span></td><td>the family's 500</td><td>Fill and border colour. Family / <span class="css-ref">.soft</span> / <span class="css-ref">.muted</span> modifiers repoint it; <span class="css-ref">.outline</span> and <span class="css-ref">.ghost</span> read it as the <em>text</em> colour instead.</td></tr>
         <tr><td><span class="css-ref">--jf-button-color-text</span></td><td>its <span class="code-ref">--jf-color-on-*</span></td><td>Text colour, contrast-picked against the fill.</td></tr>
         <tr><td><span class="css-ref">--jf-button-hover-color-theme</span></td><td>the family at <span class="variable-ref">$button-hover-value</span></td><td>Fill and border on hover / focus. Not emitted when <span class="variable-ref">$button-hover-value</span> is <span class="code-ref">500</span>.</td></tr>
         <tr><td><span class="css-ref">--jf-button-hover-color-text</span></td><td>its <span class="code-ref">--jf-color-on-*</span></td><td>Text colour on hover / focus.</td></tr>

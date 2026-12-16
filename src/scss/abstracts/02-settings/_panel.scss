@@ -1,0 +1,11 @@
+// Panels match the off-canvas menu unless overridden.
+$panel-width: $navbar-offcanvas-width !default;
+$panel-max-width: $navbar-offcanvas-maxwidth !default;
+$panel-padding: token(space-md) !default;
+$panel-backdrop-color: $navbar-offcanvas-body-overlay !default;
+$panel-transition-speed: $navbar-offcanvas-transition-speed !default; // Use a duration token, or reduced motion is ignored
+$panel-transition-ease: cubic-bezier(0.07, 0.23, 0.34, 1) !default;
+$panel-sheet-max-height: 80dvh !default;
+$panel-sheet-border-radius: token(radius-lg) !default;
+$panel-close-icon-svg: $modal-close-icon-svg !default;
+$panel-close-size: get-size(1.5) !default;

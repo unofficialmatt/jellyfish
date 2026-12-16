@@ -98,7 +98,7 @@
             <a href="./accordions.html">Accordions</a>
           </li>
           <li>
-            <a href="./modals.html">Modals</a>
+            <a href="./overlays.html">Overlays</a>
           </li>
           <li class="li-title">
             SCSS
@@ -210,7 +210,7 @@
     <div class="col bg-soft demo-pad">.bg-soft</div>
     <div class="col bg-inverse demo-pad">.bg-inverse</div>
   </div>
-  <p>Each surface is a background token plus its paired text / heading tokens: <span class="css-ref">--jf-color-bg</span> + <span class="css-ref">--jf-color-text-base</span> / <span class="css-ref">--jf-color-headings-base</span> for the canvas (the plain <span class="css-ref">--jf-color-text</span> / <span class="css-ref">-headings</span> alias the <span class="code-ref">-base</span> pair); <span class="css-ref">--jf-color-bg-soft</span> + <span class="css-ref">-text-soft</span> / <span class="css-ref">-headings-soft</span>; and the <span class="css-ref">--jf-color-*-inverse</span> set. Set the soft pair per project with <span class="variable-ref">$soft-background-color</span> / <span class="variable-ref">$dark-soft-background-color</span>.</p>
+  <p>Each surface is a background token plus its paired text / heading tokens: <span class="css-ref">--jf-color-bg</span> + <span class="css-ref">--jf-color-text-base</span> / <span class="css-ref">--jf-color-headings-base</span> for the canvas (the plain <span class="css-ref">--jf-color-text</span> / <span class="css-ref">-headings</span> alias the <span class="code-ref">-base</span> pair); <span class="css-ref">--jf-color-bg-soft</span> + <span class="css-ref">-text-soft</span> / <span class="css-ref">-headings-soft</span>; and the <span class="css-ref">--jf-color-*-inverse</span> set. <span class="css-ref">--jf-color-bg-soft-inverse</span>, with <span class="css-ref">-text-soft-inverse</span> and <span class="css-ref">-headings-soft-inverse</span>, is the opposite theme's soft surface; it has no <span class="css-ref">.bg-*</span> class. Set the soft pair per project with <span class="variable-ref">$soft-background-color</span> / <span class="variable-ref">$dark-soft-background-color</span>.</p>
   <p>For a <span class="bold">specific shade</span> or a <span class="bold">one-off colour</span>, add an entry to the <span class="variable-ref">$background-colors</span> map &mdash; key is the class suffix, value is a <code class="code-ref">get-color()</code> reference or a raw CSS colour. Reusing a family name as the key overrides its auto class.</p>
   <pre class="language-scss">
     <code>

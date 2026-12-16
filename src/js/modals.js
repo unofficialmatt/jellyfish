@@ -125,32 +125,35 @@ class jellyfishModals {
     const dialog = event.target;
     const closedModalId = dialog.id;
 
-    // Fall back to this.modalTimer for closes that didn't go through
-    // this.closeModal() (eg. a form method="dialog" submit)
-    const timeOpen = this.modalTimeOpenByDialog.has(dialog)
-      ? this.modalTimeOpenByDialog.get(dialog)
-      : this.modalTimer;
-    this.modalTimeOpenByDialog.delete(dialog);
+    // Only modals are tracked, not panels
+    if (dialog.classList.contains("modal")) {
+      // Fall back to this.modalTimer for closes that didn't go through
+      // this.closeModal() (eg. a form method="dialog" submit)
+      const timeOpen = this.modalTimeOpenByDialog.has(dialog)
+        ? this.modalTimeOpenByDialog.get(dialog)
+        : this.modalTimer;
+      this.modalTimeOpenByDialog.delete(dialog);
 
-    const modalTitle = this.getModalTitle(dialog);
+      const modalTitle = this.getModalTitle(dialog);
 
-    // Fire an event jfModalClosed
-    const closeEvent = new CustomEvent("jfModalClosed", {
-      detail: {
-        closedModalId,
-      },
-    });
-    document.dispatchEvent(closeEvent);
+      // Fire an event jfModalClosed
+      const closeEvent = new CustomEvent("jfModalClosed", {
+        detail: {
+          closedModalId,
+        },
+      });
+      document.dispatchEvent(closeEvent);
 
-    // Dispatch an Event to the DataLayer
-    window.dataLayer = window.dataLayer || [];
+      // Dispatch an Event to the DataLayer
+      window.dataLayer = window.dataLayer || [];
 
-    window.dataLayer.push({
-      event: "modalClosed",
-      modalId: "#" + closedModalId,
-      modalTitle,
-      timeOpen,
-    });
+      window.dataLayer.push({
+        event: "modalClosed",
+        modalId: "#" + closedModalId,
+        modalTitle,
+        timeOpen,
+      });
+    }
 
     // Guard this against group navigation: openModal() for the next modal
     // runs synchronously before this queued "close" event fires, so by the
@@ -215,19 +218,25 @@ class jellyfishModals {
       if (this.modalInterval) {
         clearInterval(this.modalInterval);
       }
-      this.modalInterval = setInterval(this.incrementTimer, 1000);
 
-      const { prevModalId, nextModalId } = this.getModalGroupNeighbours(dialog);
+      // Only modals are tracked, not panels
+      const isModal = dialog.classList.contains("modal");
 
-      // Fire an event jfModalOpened
-      const event = new CustomEvent("jfModalOpened", {
-        detail: {
-          newModalId: id,
-          prevModalId,
-          nextModalId,
-        },
-      });
-      document.dispatchEvent(event);
+      if (isModal) {
+        this.modalInterval = setInterval(this.incrementTimer, 1000);
+
+        const { prevModalId, nextModalId } = this.getModalGroupNeighbours(dialog);
+
+        // Fire an event jfModalOpened
+        const event = new CustomEvent("jfModalOpened", {
+          detail: {
+            newModalId: id,
+            prevModalId,
+            nextModalId,
+          },
+        });
+        document.dispatchEvent(event);
+      }
 
       // Scroll to the top of the .modal-content element if it exists
       if (dialog.querySelector(".modal-content"))
@@ -242,19 +251,19 @@ class jellyfishModals {
       }
 
       // Append navigation arrows and close button if it's a .modal element
-      if (dialog.classList.contains("modal")) {
+      if (isModal) {
         this.initializeModalGroup(dialog);
         this.appendCloseButton(dialog);
+
+        // Dispatch an Event to the DataLayer
+        window.dataLayer = window.dataLayer || [];
+
+        window.dataLayer.push({
+          event: "modalOpened",
+          modalId: "#" + id,
+          modalTitle: this.getModalTitle(dialog),
+        });
       }
-
-      // Dispatch an Event to the DataLayer
-      window.dataLayer = window.dataLayer || [];
-
-      window.dataLayer.push({
-        event: "modalOpened",
-        modalId: "#" + id,
-        modalTitle: this.getModalTitle(dialog),
-      });
     }
   }
 
@@ -432,21 +441,96 @@ const modalManager = new jellyfishModals();
 const toggleModal = (id, closeCurrent) =>
   modalManager.toggleModal(id, closeCurrent);
 
+// A <dialog popover> opened with data-modal-target sits beside the page from
+// breakPoints.md, and opens as a modal below it.
+const jellyfishPanels = (() => {
+  const openers = new WeakMap();
+  let openAtPointerDown = null;
+
+  /**
+   * Opens or closes a panel beside the page.
+   * @param {HTMLElement} opener - The data-modal-target button.
+   * @param {MouseEvent} event - The click event.
+   * @returns {boolean} - False if it should open as a modal instead.
+   */
+  const toggle = (opener, event) => {
+    const dialog = document.getElementById(opener.dataset.modalTarget);
+    if (!dialog?.popover) return false;
+
+    const wasOpen = event.detail > 0 && dialog === openAtPointerDown;
+    openAtPointerDown = null;
+
+    if (wasOpen || dialog.matches(":popover-open")) {
+      dialog.hidePopover();
+      return true;
+    }
+    if (window.innerWidth < breakPoints.md) return false;
+
+    dialog.showPopover({ source: opener });
+    openers.set(dialog, opener);
+    return true;
+  };
+
+  const close = (panel) => {
+    const hadFocus = panel.contains(document.activeElement);
+    panel.hidePopover();
+    // The browser doesn't restore focus for popover="manual"
+    if (hadFocus) openers.get(panel)?.focus({ preventScroll: true });
+  };
+
+  const closeAll = (selector) =>
+    document.querySelectorAll(selector).forEach((panel) => {
+      if (openers.has(panel)) close(panel);
+    });
+
+  // Esc ignores popover="manual", so close those here, after anything on top of them
+  const handleKeyDown = (event) => {
+    if (event.key !== "Escape" || event.defaultPrevented) return;
+    const onTop = 'dialog:modal, :popover-open:not([popover="manual"])';
+    if (!document.querySelector(onTop))
+      closeAll('dialog[popover="manual"]:popover-open');
+  };
+
+  // Too narrow to sit beside the page: close it, so it reopens as a modal
+  window
+    .matchMedia(`(width < ${breakPoints.md}px)`)
+    .addEventListener("change", (event) => {
+      if (event.matches) closeAll("dialog:popover-open");
+    });
+
+  // A plain popover closes itself before its opener's click event, which would reopen it
+  document.addEventListener("pointerdown", (event) => {
+    const opener = event.target.closest("[data-modal-target]");
+    const dialog =
+      opener && document.getElementById(opener.dataset.modalTarget);
+    openAtPointerDown = dialog?.matches(":popover-open") ? dialog : null;
+  });
+
+  return { toggle, close, handleKeyDown };
+})();
+
 // Delegated triggers (no inline onclick, so this works under a CSP):
 //   <button data-modal-target="id">      open / toggle that modal
 //   <... data-modal-close> inside a modal close the current modal
 document.addEventListener("click", (event) => {
   const opener = event.target.closest("[data-modal-target]");
   if (opener) {
-    modalManager.toggleModal(opener.dataset.modalTarget);
+    if (!jellyfishPanels.toggle(opener, event)) {
+      modalManager.toggleModal(opener.dataset.modalTarget);
+    }
     return;
   }
-  if (event.target.closest("[data-modal-close]")) {
-    modalManager.closeModal();
+  const closer = event.target.closest("[data-modal-close]");
+  if (closer) {
+    const panel = closer.closest("dialog:popover-open");
+    if (panel) jellyfishPanels.close(panel);
+    else modalManager.closeModal();
   }
 });
 
 // Add eventListener for keydown
-document.addEventListener("keydown", (event) =>
-  modalManager.handleKeyDown(event),
-);
+document.addEventListener("keydown", (event) => {
+  // Panels first: they stay open while there's a modal on top
+  jellyfishPanels.handleKeyDown(event);
+  modalManager.handleKeyDown(event);
+});

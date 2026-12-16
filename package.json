@@ -41,23 +41,25 @@
     "license.md"
   ],
   "devDependencies": {
-    "autoprefixer": "^10.4.13",
+    "autoprefixer": "^10.6.1",
     "browser-sync": "^2.27.11",
     "cssnano": "^5.1.14",
+    "glob": "^7.2.3",
     "gulp": "^4.0.2",
     "gulp-banner": "^0.1.3",
     "gulp-concat": "^2.6.1",
     "gulp-eslint": "^6.0.0",
     "gulp-file-include": "^2.3.0",
     "gulp-postcss": "^9.0.1",
-    "gulp-rename": "^2.0.0",
+    "gulp-rename": "^2.1.0",
     "gulp-sass": "^5.1.0",
     "gulp-sourcemaps": "^3.0.0",
     "gulp-terser": "^2.1.0",
-    "postcss-pxtorem": "^6.0.0",
-    "sass": "^1.63.4"
+    "postcss-pxtorem": "^6.1.0",
+    "sass": "^1.105.0"
   },
   "dependencies": {
-    "hamburgers": "^1.2.1"
+    "hamburgers": "^1.2.1",
+    "interestfor": "^1.0.14"
   }
 }

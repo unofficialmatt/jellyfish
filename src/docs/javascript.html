@@ -6,7 +6,7 @@
 @@include('./src/docs/partials/navigation.html')
 <h1 class="section-heading h2">JavaScript</h1>
 <div class="section is-tight bg-base">
-  <p class="standfirst">Jellyfish is a CSS framework first. The bundled script (<span class="code-ref">dist/js/jellyfish.min.js</span>) powers the <a href="./navbar.html">navbar</a>, <a href="./modals.html">modals</a>, <a href="./theme-colors.html#dark-mode">theme toggle</a> and <a href="./accessibility.html">font-size control</a>, drives the <a href="./accordions.html#events">accordion</a> and <a href="./tables.html">responsive-table</a> enhancements, and adds these general helpers. No inline handlers &mdash; everything is delegated, so it works under a CSP.</p>
+  <p class="standfirst">Jellyfish is a CSS framework first. The bundled script (<span class="code-ref">dist/js/jellyfish.min.js</span>) powers the <a href="./navbar.html">navbar</a>, <a href="./overlays.html#modals">modals</a>, <a href="./theme-colors.html#dark-mode">theme toggle</a> and <a href="./accessibility.html">font-size control</a>, drives the <a href="./accordions.html#events">accordion</a> and <a href="./tables.html">responsive-table</a> enhancements, and adds these general helpers. No inline handlers &mdash; everything is delegated, so it works under a CSP.</p>
 </div>
 
 <div class="section is-tight bg-base">
@@ -56,7 +56,16 @@
 
 <div class="section is-tight bg-base">
   <h2 class="h3" id="accordions">Accordions &amp; modals</h2>
-  <p>Both are native and need no script to work. The bundled JS only adds events and conveniences &mdash; see <a href="./accordions.html#events">Accordions</a> and <a href="./modals.html#events">Modals</a>. All four events (<span class="code-ref">jfAccordionOpened</span> / <span class="code-ref">Closed</span>, <span class="code-ref">jfModalOpened</span> / <span class="code-ref">Closed</span>) also push to <span class="code-ref">window.dataLayer</span> when GTM is present.</p>
+  <p>Both are native and need no script to work. The bundled JS only adds events and conveniences &mdash; see <a href="./accordions.html#events">Accordions</a> and <a href="./overlays.html#events">Modals</a>. All four events (<span class="code-ref">jfAccordionOpened</span> / <span class="code-ref">Closed</span>, <span class="code-ref">jfModalOpened</span> / <span class="code-ref">Closed</span>) also push to <span class="code-ref">window.dataLayer</span> when GTM is present.</p>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="interestfor">Tooltips (<span class="code-ref">interestfor</span>)</h2>
+  <p><a href="./overlays.html#tooltips">Tooltips</a> use the native <span class="code-ref">interestfor</span> attribute. The bundle includes the <a href="https://github.com/mfreed7/interestfor"><span class="code-ref">interestfor</span> polyfill</a> for browsers without it, and does nothing where support is native. If you build from <span class="code-ref">src/js/</span>, import it yourself:</p>
+  <pre class="language-javascript"><code>
+    import "interestfor";
+  </code></pre>
+  <p>On touchscreens the polyfill opens tooltips by long-press on a <span class="code-ref">&lt;button&gt;</span>, but not on a link. Don't put anything essential in a link's tooltip.</p>
 </div>
 
 <div class="section is-tight bg-base">

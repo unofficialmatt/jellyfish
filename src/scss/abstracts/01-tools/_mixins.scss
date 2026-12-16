@@ -268,6 +268,33 @@
   }
 }
 
+// Close button for modals and panels. Leave the button empty: the icon is drawn here.
+@mixin close-button($icon, $size) {
+  #{token-name("icon")}: url("#{$icon}");
+  #{token-name("button-color-theme")}: transparent;
+  #{token-name("button-color-text")}: #{token(color-text-muted)};
+  #{token-name("button-hover-color-theme")}: transparent;
+  #{token-name("button-hover-color-text")}: #{token(color-text)};
+
+  flex: none;
+  inline-size: $size;
+  block-size: $size;
+  padding: 0;
+  margin: 0;
+  border: 0;
+
+  &::before {
+    content: "";
+    @include icon($size);
+  }
+
+  // Bigger tap area than the visible icon.
+  &::after {
+    @include pseudo;
+    inset: -0.6rem;
+  }
+}
+
 // DRY mixin for Pseudo elements. Pass optional args or leave as default
 @mixin pseudo($content: "", $display: block, $pos: absolute) {
   content: $content;
