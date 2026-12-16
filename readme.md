@@ -18,7 +18,7 @@ Jellyfish is an SCSS + vanilla-JS front-end framework for responsive, themeable 
 - **Dark mode**, on by default. Follows `prefers-color-scheme`, with a class on `<html>` to force a choice and a small JS API to persist it.
 - **Design tokens** for every axis — spacing, type, line-height, radius, border, elevation, motion — as CSS custom properties, so a project can retheme at runtime without recompiling.
 - **Two layout engines** sharing one class API: a 12-column CSS Grid (`.grid`) and a flex row (`.row`), plus a fluid container, full-bleed helpers and section bands.
-- **Native components.** Accordions are `<details>`, modals are `<dialog>` — the browser handles focus, keyboard and Esc, and the bundled JS only adds conveniences.
+- **Native components.** Accordions are `<details>`, modals and side panels are `<dialog>`, tooltips and the mobile menu are `popover` — the browser handles focus, keyboard and Esc, and the bundled JS only adds conveniences.
 - **Accessible by default.** Visible focus states, `prefers-reduced-motion` honoured throughout, forced-colors support, and a build-time linter that fails loudly on any colour pair below WCAG AA.
 
 Modern evergreen browsers only. IE is not supported.
@@ -29,13 +29,14 @@ Modern evergreen browsers only. IE is not supported.
 npm install jellyfish-ui
 ```
 
-Import the framework's layers in order, each followed by your own matching layer, so your rules land after the framework's:
+Import the framework's layers in order, each followed by your own matching layer, so your rules land after the framework's. The abstracts are the exception: yours go between Jellyfish's tools and its settings.
 
 ```scss
 @charset "UTF-8";
 
-@import "jellyfish-ui/src/scss/abstracts/__all";
+@import "jellyfish-ui/src/scss/abstracts/01-tools/__all";
 @import "my-theme/abstracts/__all";
+@import "jellyfish-ui/src/scss/abstracts/02-settings/__all";
 
 @import "jellyfish-ui/src/scss/base/__all";
 @import "my-theme/base/__all";
@@ -53,7 +54,7 @@ Import the framework's layers in order, each followed by your own matching layer
 @import "my-theme/utilities/__all";
 ```
 
-Settings are Sass `!default` variables — override them in your own `abstracts/` layer, before the framework consumes them:
+Settings are Sass `!default` variables. Set yours in your own `abstracts/` layer, where Jellyfish's functions are available and its defaults haven't loaded yet:
 
 ```scss
 $colors: ("brand": #0b7);
@@ -64,10 +65,10 @@ $radius-scale: ("md": 12px);
 Many settings are also emitted as `--jf-*` custom properties, so a lot can be retuned at runtime instead:
 
 ```css
-:root { --jf-container-max: 1280px; --jf-link-color: var(--jf-color-brand-emphasis); }
+:root { --jf-container-max: 1280px; --jf-link-color-default: var(--jf-color-brand-emphasis); }
 ```
 
-For the JS (navbar, modals, theme toggle, text-size control), include `dist/js/jellyfish.min.js` or import from `src/js/` into your own bundle.
+For the JS (navbar, modals, panels, tooltips, theme toggle, text-size control), include `dist/js/jellyfish.min.js` or import from `src/js/` into your own bundle.
 
 See [Getting started](https://jellyfish-ui.com/getting-started.html) for the full setup, including the pre-paint script that restores a visitor's dark-mode choice without a flash.
 

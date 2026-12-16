@@ -52,7 +52,7 @@
             Latest
           </li>
           <li>
-            <a href="./whats-new.html">What's new in 5.0</a>
+            <a href="./whats-new.html">What's new in v5</a>
           </li>
           <li class="li-title mt-0">
             HTML
@@ -650,7 +650,7 @@
       <tr>
         <td><span class="variable-ref">$token-prefix</span></td>
         <td>jf</td>
-        <td>Namespace applied to every CSS custom property Jellyfish emits, via the <span class="code-ref">token-name()</span> helper &mdash; so <span class="variable-ref">$border-color</span> is output as <span class="code-ref">--jf-border-color</span>, the palette as <span class="code-ref">--jf-color-primary-500</span>, and so on. Reference tokens from SCSS with <span class="code-ref">token(border-color)</span> (expands to <span class="code-ref">var(--jf-border-color)</span>); from plain CSS use the full <span class="code-ref">--jf-*</span> name. Set to <span class="code-ref">""</span> (or <span class="code-ref">null</span>) for un-prefixed <span class="code-ref">--border-color</span> names.<br><br><span class="bold">This one must be overridden <span class="italic">before</span> your first <span class="code-ref">@import "jellyfish-ui/&hellip;"</span>, not in your own <span class="code-ref">abstracts/__all</span>.</span> It's defined in <span class="code-ref">abstracts/01-tools/_functions.scss</span> and consumed as the settings layer loads (the same as the <span class="variable-ref">$colors</span> palette map), so a later override lands too late.</td>
+        <td>Namespace applied to every CSS custom property Jellyfish emits, via the <span class="code-ref">token-name()</span> helper &mdash; so <span class="variable-ref">$border-color</span> is output as <span class="code-ref">--jf-border-color</span>, the palette as <span class="code-ref">--jf-color-primary-500</span>, and so on. Reference tokens from SCSS with <span class="code-ref">token(border-color)</span> (expands to <span class="code-ref">var(--jf-border-color)</span>); from plain CSS use the full <span class="code-ref">--jf-*</span> name. Set to <span class="code-ref">""</span> (or <span class="code-ref">null</span>) for un-prefixed <span class="code-ref">--border-color</span> names.<br><br><span class="bold">Set this one at the very top, before your first <span class="code-ref">@import "jellyfish-ui/&hellip;"</span>.</span> Every <span class="code-ref">token()</span> call reads it, including the ones in your own <span class="code-ref">abstracts/</span>.</td>
       </tr>
     </tbody>
   </table>
@@ -733,7 +733,7 @@
       </tr>
       <tr>
         <td><span class="variable-ref">$accessibility-button-active-border-color</span></td>
-        <td>inherit</td>
+        <td><span class="code-ref">get-color(primary)</span></td>
         <td>The border-color to use to denote the active setting when using <a href="./accessibility.html">font size control buttons</a></td>
       </tr>
 

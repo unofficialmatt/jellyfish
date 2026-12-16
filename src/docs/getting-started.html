@@ -13,12 +13,15 @@
 
 <div class="section is-tight bg-base">
   <h2 class="h3">SCSS import order</h2>
-  <p>Jellyfish follows the <a href="https://sass-guidelin.es/#the-7-1-pattern" target="_blank" rel="noopener">7-1 pattern</a>. Import each Jellyfish layer, then your matching layer, so your rules land after the framework's:</p>
+  <p>Jellyfish follows the <a href="https://sass-guidelin.es/#the-7-1-pattern" target="_blank" rel="noopener">7-1 pattern</a>. Import each Jellyfish layer, then your matching layer, so your rules land after the framework's. The abstracts are the exception: yours go in the middle.</p>
   <pre class="language-scss"><code>
     @charset "UTF-8";
 
-    @import "jellyfish-ui/src/scss/abstracts/__all";
+    $token-prefix: "myproject"; // Optional: --myproject-* instead of --jf-*
+
+    @import "jellyfish-ui/src/scss/abstracts/01-tools/__all";
     @import "my-theme/abstracts/__all";
+    @import "jellyfish-ui/src/scss/abstracts/02-settings/__all";
 
     @import "jellyfish-ui/src/scss/base/__all";
     @import "my-theme/base/__all";
@@ -39,16 +42,15 @@
     @import "jellyfish-ui/src/scss/utilities/__all";
     @import "my-theme/utilities/__all";
   </code></pre>
-  <p>Most settings can go in your <span class="code-ref">abstracts/__all</span> above (they're consumed later), including the <span class="variable-ref">$colors</span> palette map &mdash; merge into it with the standard <span class="code-ref">map-merge</span> pattern to add your own families. One setting must be set at the very top, before the first Jellyfish <span class="code-ref">@import</span>, because the framework's own settings read it as they load:</p>
-  <ul>
-    <li><span class="variable-ref">$token-prefix</span> &mdash; the custom-property namespace (default <span class="code-ref">jf</span>; <span class="code-ref">""</span> for un-prefixed <span class="code-ref">--border-color</span> names).</li>
-  </ul>
+  <p>Your <span class="code-ref">abstracts/</span> go between Jellyfish's two halves. After <span class="code-ref">01-tools</span>, so you can use its functions and mixins; before <span class="code-ref">02-settings</span>, so your values replace the <span class="code-ref">!default</span> ones. Maps are merged with the defaults, so list only what you're adding or changing:</p>
   <pre class="language-scss"><code>
-    @charset "UTF-8";
-    $token-prefix: "myproject";
-    @import "jellyfish-ui/src/scss/abstracts/__all";
-    /* …rest as above… */
+    // my-theme/abstracts/_settings.scss
+    $colors: ("brand": #0b7);
+    $radius-scale: ("md": 12px);
+    $navbar-family: "brand";
+    $card-padding: token(space-xl);
   </code></pre>
+  <p>Use <span class="code-ref">token()</span> to point a setting at one of Jellyfish's values. <span class="code-ref">get-space()</span>, <span class="code-ref">get-color()</span> and the other <span class="code-ref">get-*()</span> functions read the maps directly, so here they only see maps you've already set yourself.</p>
 </div>
 
 <div class="section is-tight bg-base">
