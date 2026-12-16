@@ -167,7 +167,8 @@
       <tr><th scope="row"><span class="css-ref">.panel-header</span> &rsaquo; <span class="css-ref">.panel-close</span></th><td>The top of the slide-in menu, with its close button. Hidden above the breakpoint.</td></tr>
       <tr><th scope="row"><span class="css-ref">.navbar-start</span> / <span class="css-ref">.navbar-end</span></th><td>Optional wrappers to split the menu left / right on wide screens.</td></tr>
       <tr><th scope="row"><span class="css-ref">.navbar-item</span></th><td>A vertically-centred item (link, text, button&hellip;) placed directly in the bar.</td></tr>
-      <tr><th scope="row"><span class="css-ref">li.has-children</span></th><td>A list item that contains a nested <span class="code-ref">&lt;ul&gt;</span> submenu.</td></tr>
+      <tr><th scope="row"><span class="css-ref">li.has-children</span></th><td>A list item that contains a nested <span class="code-ref">&lt;ul&gt;</span> submenu. Adds the arrow and drop-down on wide screens.</td></tr>
+      <tr><th scope="row"><span class="css-ref">.submenu-toggle</span></th><td>The arrow button beside a parent link in the slide-in menu. <span class="code-ref">navbar.js</span> adds one for every submenu, so don't write it yourself.</td></tr>
       <tr><th scope="row"><span class="css-ref">.hide-above-nav</span> / <span class="css-ref">.hide-below-nav</span></th><td>Show an element only in the collapsed / expanded state.</td></tr>
     </tbody>
   </table>
@@ -180,7 +181,7 @@
     <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
     <tbody>
       <tr><th scope="row"><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></th><td>Move through links. Tabbing out of the slide-in menu closes it. On wide screens a submenu opens while any link inside it has focus (<span class="code-ref">:focus-within</span>).</td></tr>
-      <tr><th scope="row"><kbd>Enter</kbd></th><td>Follow the focused link. In the slide-in menu, the first press on a <span class="css-ref">.has-children</span> link opens its submenu and the second follows it.</td></tr>
+      <tr><th scope="row"><kbd>Enter</kbd></th><td>Follow the focused link, or open or close a submenu from its arrow button. <kbd>Space</kbd> works on the button too.</td></tr>
       <tr><th scope="row"><kbd>Esc</kbd></th><td>Close the slide-in menu and return focus to the hamburger.</td></tr>
     </tbody>
   </table>
@@ -238,7 +239,7 @@
         <div class="navbar-start">
           <ul>
             <li><a href="#" aria-current="page">Home</a></li>
-            <li class="has-children"><a href="#">Species</a>
+            <li class="has-children"><a href="./navbar.html">Species</a>
               <ul>
                 <li><a href="#">Box jellyfish</a></li>
                 <li><a href="#">Moon jellyfish</a></li>
@@ -258,11 +259,12 @@
       </div>
     </div>
   </nav>
-  <p>Submenus nest to any depth &mdash; put <span class="css-ref">.has-children</span> on every parent <span class="code-ref">&lt;li&gt;</span>. On wide screens the first level drops down, deeper levels fly out sideways; in the slide-in menu they open in place.</p>
+  <p>Submenus nest to any depth &mdash; put <span class="css-ref">.has-children</span> on every parent <span class="code-ref">&lt;li&gt;</span>. On wide screens the first level drops down, deeper levels fly out sideways; in the slide-in menu they open in place, from an arrow button beside the link.</p>
   <ul>
     <li><span class="code-ref">popovertarget="id"</span> on the hamburger opens the menu, and the browser handles <span class="code-ref">aria-expanded</span>, <kbd>Esc</kbd>, a tap outside, and returning focus. It works without JavaScript (submenus are then always open), and the hamburger can go anywhere in your header.</li>
     <li><span class="code-ref">autofocus</span> moves focus to the close button when the menu opens, because the menu covers the hamburger.</li>
-    <li><span class="code-ref">navbar.js</span> adds the rest: submenus in the slide-in menu, and closing it when focus leaves, the window gets wider, or someone follows a link to a section of the same page. It also removes <span class="code-ref">popover</span> while the menu is part of the bar, so always write the attribute in your markup.</li>
+    <li><span class="code-ref">navbar.js</span> adds the rest: the submenu buttons, and closing the menu when focus leaves, the window gets wider, or someone follows a link to a section of the same page. It also removes <span class="code-ref">popover</span> while the menu is part of the bar, so always write the attribute in your markup.</li>
+    <li>Every parent link goes to its own page. If it has no page (<span class="code-ref">href</span> is <span class="code-ref">#</span>, empty or missing), tapping it opens the submenu too.</li>
     <li>For a hamburger with visible text, drop the <span class="code-ref">aria-label</span> and put <span class="code-ref">&lt;span class="hamburger-label"&gt;Menu&lt;/span&gt;</span> inside the button.</li>
   </ul>
 </div>
@@ -304,6 +306,7 @@
         <tr><td><span class="variable-ref">$navbar-sublink-font-size-expanded</span></td><td><span class="code-ref">token(font-size-sm)</span></td><td>Submenu link text size above the breakpoint.</td></tr>
         <tr><td><span class="variable-ref">$navbar-dropdown-width</span></td><td><span class="code-ref">get-size(16)</span> (256px)</td><td>Width of an expanded submenu panel &rarr; <span class="css-ref">--jf-navbar-dropdown-width</span>.</td></tr>
         <tr><td><span class="variable-ref">$navbar-dropdown-anchors-right-after</span></td><td><span class="code-ref">3</span></td><td>Submenus on the <em>n</em>th top-level item and beyond open to the inline-start instead of the end, so a menu near the edge of the bar does not run off-screen.</td></tr>
+        <tr><td><span class="variable-ref">$submenu-toggle-icon-svg</span></td><td>a chevron</td><td>An SVG data URI for the submenu arrow, at every size. Draw it pointing down; it turns to face the submenu.</td></tr>
         <tr><td><span class="variable-ref">$hamburger-size</span></td><td><span class="code-ref">get-size(1.5)</span> (24px)</td><td>The hamburger icon. The button fills the height of the bar.</td></tr>
         <tr><td><span class="variable-ref">$hamburger-icon-svg</span></td><td>three lines</td><td>An SVG data URI. Takes the link colour. To change one button, set <span class="css-ref">--jf-icon</span> on it.</td></tr>
       </tbody>

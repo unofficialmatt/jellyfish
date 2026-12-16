@@ -1,4 +1,3 @@
-// TODO: Fix Overflow issue on mobile
 @if ($generate-navbar) == true {
   $nav-fade-offset: 10px;
 
@@ -90,10 +89,8 @@
             border-top: token(navbar-link-border);
           }
 
-          li.has-children a::after {
-            // Nested Nav with Children
-            transform: translate(-10px, -50%) rotate(-45deg); // Flip arrow to denote fly out location
-            transform-origin: center;
+          li.has-children > a::after {
+            rotate: -90deg; // Point at the fly-out
           }
         }
 
@@ -104,14 +101,23 @@
         }
       }
 
+      .submenu-toggle {
+        display: none; // Submenus open on hover or focus
+      }
+
       li.has-children > a {
-        // Menu Items with Children
-        padding-right: calc(
-          token(navbar-link-padding-x) + 30px
-        ); // 20px is approx the width of the rotated pseudo element and 10px is the padding
+        #{token-name("icon")}: url("#{$submenu-toggle-icon-svg}");
+        gap: get-space(2xs);
 
         &::after {
-          transform: translate(-10px, -50%) rotate(45deg);
+          content: "";
+          @include icon(get-size(1));
+          margin-inline-start: auto;
+          opacity: 0.55;
+          @include motion(opacity);
+        }
+        &:is(:hover, :focus)::after {
+          opacity: 1;
         }
       }
 
@@ -126,10 +132,6 @@
             display: block;
           }
         }
-
-        > a::after {
-          opacity: 0.5;
-        }
       }
       li.has-children:focus-within {
         // Show the drop down on inner-focus. This selector is not supported in IE/Edge
@@ -142,10 +144,6 @@
           & > li {
             display: block;
           }
-        }
-
-        > a::after {
-          opacity: 0.5;
         }
       }
 
@@ -168,8 +166,8 @@
             left: -100%;
           }
 
-          li.has-children a::after {
-            transform: translate(-10px, -50%) rotate(135deg); // Flip arrow to denote fly out location
+          li.has-children > a::after {
+            rotate: 90deg;
           }
         }
       }

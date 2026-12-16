@@ -20,20 +20,40 @@
     if (menu && !menu.contains(event.target)) menu.hidePopover();
   });
 
+  // In the drawer each submenu gets a button, so the parent link stays a link
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const link of document.querySelectorAll(
+      ".navbar-menu li:has(> ul) > a",
+    )) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "submenu-toggle";
+      button.setAttribute("aria-label", link.textContent.trim());
+      button.setAttribute("aria-expanded", "false");
+      link.after(button);
+    }
+  });
+
+  const toggleSubmenu = (button) => {
+    const isOpen = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!isOpen));
+  };
+
   document.addEventListener("click", (event) => {
+    const button = event.target.closest(".submenu-toggle");
+    if (button) {
+      toggleSubmenu(button);
+      return;
+    }
+
     const link = event.target.closest(".navbar-menu:popover-open a");
     if (!link) return;
 
-    // The first tap on a parent link opens its submenu and the second follows it
-    if (
-      link.matches(
-        "li.has-children > a:not(.clicked), li.menu-item-has-children > a:not(.clicked)",
-      )
-    ) {
+    // A parent with nowhere to go opens its submenu instead
+    const hasPage = !["", "#", null].includes(link.getAttribute("href"));
+    if (!hasPage && link.nextElementSibling?.matches(".submenu-toggle")) {
       event.preventDefault();
-      link.classList.add("clicked");
-      link.parentElement.classList.add("drop-active");
-      link.setAttribute("aria-expanded", "true");
+      toggleSubmenu(link.nextElementSibling);
       return;
     }
 

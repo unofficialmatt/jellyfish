@@ -1,5 +1,5 @@
 $generate-navbar: true !default;
-$nav-expands: 1200px !default; // Below this the menu is a dialog
+$nav-expands: 1200px !default; // Below this the menu is a popover
 $navbar-family: primary !default;
 $navbar-bg-color: get-color($navbar-family) !default;
 // Parent Level Links
@@ -22,6 +22,11 @@ $navbar-sublink-bg-color: token(color-bg-soft) !default;
 $navbar-sublink-hover-bg-color: get-color-role(neutral, muted) !default;
 $navbar-dropdown-width: get-size(16) !default;
 $navbar-dropdown-anchors-right-after: 3 !default;
+$submenu-toggle-icon-svg: str-replace(
+  $select-chevron-icon-svg,
+  "{{color}}",
+  "%23000"
+) !default;
 // Menu button
 $hamburger-size: get-size(1.5) !default;
 $hamburger-icon-svg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M3 5h18M3 12h18M3 19h18'/%3E%3C/svg%3E" !default;

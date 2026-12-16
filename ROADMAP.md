@@ -123,15 +123,12 @@ Currently manageable by commenting the affected defaults out, but confusing — 
 
 ### Navbar structural rewrite (5.1)
 
-Considerable work, parked to hit the 5.0 deadline. The mobile menu and hamburger are done (see Components); the submenus are unchanged from v4.
+Considerable work, parked to hit the 5.0 deadline. The mobile menu and hamburger are done (see Components); mobile submenus open from a `.submenu-toggle` button that `navbar.js` adds beside each parent link. Desktop submenus still work as they did in v4.
 
-- New markup contract: a link plus a sibling `<button aria-expanded aria-controls>` for every submenu trigger. Disclosure pattern only — no `role="menu"` in site navigation.
-- A ~15-line toggle script: toggle `aria-expanded`, close sibling submenus, Esc closes and restores focus to the trigger. Deletes `.clicked` and `.drop-active`.
+- Desktop submenus open from the same `.submenu-toggle` button, as well as on hover. Disclosure pattern only — no `role="menu"` in site navigation. Close sibling submenus; Esc closes and restores focus to the button.
 - Submenu panels become `popover`, for native light-dismiss and top-layer escape from overflow and stacking contexts; plain absolute positioning as the fallback; anchor positioning with `position-try-fallbacks` as progressive enhancement, replacing the JS dropdown-flip logic.
-- Below the nav breakpoint the same panels render inline, accordion-style, rather than a second markup and behaviour path.
-- Mega menu: the same disclosure component plus `.is-mega` — a full-width panel positioned against the navbar, a grid interior, a container query for column count.
+- Mega menu (a working downstream version is in the Drupal starter theme: drill-down sections with a Back button on mobile, one shared panel on desktop): the same disclosure component plus `.is-mega` — a full-width panel positioned against the navbar, a grid interior, a container query for column count.
 - Retires the dropdown cloning pattern: the top layer escapes overflow and stacking, and navbar-relative positioning gives full width without it.
-- Small UX fix to fold in: on a link with children, only the arrow should open the dropdown, not the whole link.
 
 ### Sass module migration (`@use` / `@forward`) — not doing
 
