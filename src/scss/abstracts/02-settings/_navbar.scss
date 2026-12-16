@@ -21,7 +21,6 @@ $navbar-sublink-font-size-expanded: token(font-size-sm) !default;
 $navbar-sublink-bg-color: token(color-bg-soft) !default;
 $navbar-sublink-hover-bg-color: get-color-role(neutral, muted) !default;
 $navbar-dropdown-width: get-size(16) !default;
-$navbar-dropdown-anchors-right-after: 3 !default;
 $submenu-toggle-icon-svg: str-replace(
   $select-chevron-icon-svg,
   "{{color}}",

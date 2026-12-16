@@ -268,6 +268,94 @@
   }
 }
 
+// For an <li>: a parent link, its button, then the submenu on a row of its own.
+// Shared by the mobile menu and the navbar's drop-downs.
+@mixin submenu-row {
+  &:has(> .submenu-toggle) {
+    display: flex;
+    flex-wrap: wrap;
+    > a {
+      flex: 1;
+    }
+  }
+  > .submenu-toggle {
+    #{token-name("icon")}: url("#{$submenu-toggle-icon-svg}");
+    #{token-name("button-color-theme")}: transparent;
+    #{token-name("button-color-text")}: #{token(navbar-link-color)};
+    #{token-name("button-hover-color-theme")}: #{token(
+        navbar-link-hover-bg-color
+      )};
+    #{token-name("button-hover-color-text")}: #{token(navbar-link-hover-color)};
+    flex: none;
+    inline-size: get-size(3);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    border-block-end: token(navbar-link-border);
+    border-inline-start: token(navbar-link-border);
+
+    &::before {
+      content: "";
+      @include icon(get-size(1));
+      opacity: 0.55;
+      @include motion(opacity, rotate);
+    }
+    &:is(:hover, :focus)::before {
+      opacity: 1;
+    }
+    &[aria-expanded="true"]::before {
+      rotate: 180deg;
+    }
+    &[aria-expanded="true"] ~ :is(ul, .submenu) {
+      display: block;
+    }
+  }
+  // With no page to go to, the link and button do the same thing, so highlight both
+  > a:is(:not([href]), [href=""], [href="#"]) {
+    cursor: pointer;
+
+    + .submenu-toggle {
+      border-inline-start-color: transparent;
+    }
+    &:is(:hover, :focus) + .submenu-toggle,
+    &:has(+ .submenu-toggle:is(:hover, :focus)) {
+      color: token(navbar-link-hover-color);
+      background-color: token(navbar-link-hover-bg-color);
+    }
+    &:is(:hover, :focus) + .submenu-toggle::before {
+      opacity: 1;
+    }
+  }
+  // Rows are edge to edge, so a ring outside them would be cut off
+  > a:focus-visible,
+  > .submenu-toggle:focus-visible {
+    outline-offset: -$accessibility-focus-outline-width;
+  }
+  // The buttons come from navbar.js
+  @media (scripting: none) {
+    > :is(ul, .submenu) {
+      display: block;
+    }
+  }
+}
+
+// Steps in the links of nested menus, starting at a given level.
+@mixin submenu-indent($level) {
+  $parents: "li";
+  @for $i from 2 through $level {
+    $parents: "#{$parents} li";
+  }
+  @for $step from 1 through 3 {
+    #{$parents} > a {
+      padding-inline-start: calc(
+        #{token(navbar-link-padding-x)} + #{get-space(sm)} * #{$step}
+      );
+    }
+    $parents: "#{$parents} li";
+  }
+}
+
 // Slides in from the side. Shared by .panel and the mobile menu.
 // $dim: the state that darkens the page behind.
 @mixin side-panel($dim: ":modal") {

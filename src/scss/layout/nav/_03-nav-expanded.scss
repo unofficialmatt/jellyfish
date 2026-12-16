@@ -48,7 +48,7 @@
         align-items: stretch; // children have 100% height
         width: auto;
 
-        a {
+        > a {
           display: flex;
           align-items: center;
           flex: 1 0 auto; // Grow to fill container
@@ -58,54 +58,11 @@
             z-index: 6;
           }
         }
-
-        & > ul {
-          // Secondary Level Navigation Menu — a neutral soft surface panel.
-          display: block;
-          z-index: 1;
-          position: absolute;
-          top: -999999em;
-          transform: translateY(-$nav-fade-offset);
-          width: token(navbar-dropdown-width);
-          opacity: 0.2;
-          transition:
-            transform 0.1s linear,
-            opacity 0.05s linear;
-          #{token-name("navbar-font-size")}: #{$navbar-sublink-font-size-expanded};
-          #{token-name("navbar-link-color")}: #{token(navbar-sublink-color)};
-          #{token-name("navbar-link-bg-color")}: #{token(
-              navbar-sublink-bg-color
-            )};
-          #{token-name("navbar-link-hover-color")}: #{token(
-              navbar-sublink-hover-color
-            )};
-          #{token-name("navbar-link-hover-bg-color")}: #{token(
-              navbar-sublink-hover-bg-color
-            )};
-          background: token(navbar-link-bg-color);
-          box-shadow: token(shadow-md);
-          a {
-            // Drop down link
-            border-top: token(navbar-link-border);
-          }
-
-          li.has-children > a::after {
-            rotate: -90deg; // Point at the fly-out
-          }
-        }
-
-        ul li ul {
-          // Deep nested nav
-          left: 100%;
-          transform: translate(-$nav-fade-offset, 0);
-        }
       }
 
-      .submenu-toggle {
-        display: none; // Submenus open on hover or focus
-      }
-
-      li.has-children > a {
+      // Where there's a button it has the arrow, except in a mega menu, where it covers the link
+      li.has-children:not(li li)
+        > a:is(.is-mega-menu *, :not(:has(+ .submenu-toggle))) {
         #{token-name("icon")}: url("#{$submenu-toggle-icon-svg}");
         gap: get-space(2xs);
 
@@ -114,69 +71,102 @@
           @include icon(get-size(1));
           margin-inline-start: auto;
           opacity: 0.55;
-          @include motion(opacity);
+          @include motion(opacity, rotate);
         }
         &:is(:hover, :focus)::after {
           opacity: 1;
         }
       }
+    }
 
-      li.has-children:hover {
-        // Show the drop down on hover
+    // Drop-downs
+    .navbar-menu:not(.is-mega-menu *) {
+      li {
+        @include submenu-row;
+      }
+      li:not(li li) {
+        // The arrow sits over the end of the link, so they act as one item
+        &:has(> .submenu-toggle) {
+          display: grid;
+          > a,
+          > .submenu-toggle {
+            grid-area: 1 / 1;
+          }
+          > a {
+            padding-inline-end: calc(
+              #{token(navbar-link-padding-x)} + #{get-size(1)} +
+                #{get-space(2xs)}
+            );
+          }
+        }
+        > .submenu-toggle {
+          position: relative;
+          justify-self: end;
+          inline-size: auto;
+          padding-inline: get-space(2xs) token(navbar-link-padding-x);
+          border: 0;
+          // A mouse opens it by hovering, so only keyboards and touch need the button
+          pointer-events: none;
+          @media (any-pointer: coarse) {
+            pointer-events: auto;
+          }
+        }
+        // A focused link is raised, so raise its arrow too
+        > a:focus-visible + .submenu-toggle {
+          z-index: 6;
+        }
+        &:has(> :is(a, .submenu-toggle):is(:hover, :focus)) {
+          > a,
+          > .submenu-toggle {
+            color: token(navbar-link-hover-color);
+            background-color: token(navbar-link-hover-bg-color);
+          }
+          // The link's background shows through, so its focus ring stays whole
+          > a + .submenu-toggle {
+            background-color: transparent;
+          }
+        }
+
         > ul {
-          opacity: 1;
-          transform: translateY(0px);
-          top: 100%;
+          // Secondary Level Navigation Menu — a neutral soft surface panel.
+          display: block;
           z-index: 5;
-          & > li {
-            display: block;
-          }
+          position: absolute;
+          inset-block-start: 100%;
+          width: token(navbar-dropdown-width);
+          visibility: hidden;
+          opacity: 0;
+          translate: 0 (-$nav-fade-offset);
+          @include motion(opacity, translate, visibility);
+          #{token-name("navbar-font-size")}: #{$navbar-sublink-font-size-expanded};
+          background: token(navbar-link-bg-color);
+          box-shadow: token(shadow-md);
+          outline: token(border-width) solid transparent; // Shows in forced colours, where shadows don't
         }
-      }
-      li.has-children:focus-within {
-        // Show the drop down on inner-focus. This selector is not supported in IE/Edge
-        // so has to be duplicated else the :hover state will be ignored
-        > ul {
+        // navbar.js opens these on hover; without its button, CSS does
+        > .submenu-toggle[aria-expanded="true"] ~ ul,
+        &:is(:hover, :focus-within):not(:has(> .submenu-toggle)) > ul {
+          visibility: visible;
           opacity: 1;
-          transform: translateY(0px);
-          top: 100%;
-
-          & > li {
-            display: block;
-          }
+          translate: none;
+        }
+        // navbar.js adds this where the drop-down would run off the screen
+        > ul.is-end {
+          inset-inline-end: 0;
         }
       }
+      // Deeper levels open in place
+      li li {
+        display: block;
 
-      li ul li.has-children:hover > ul {
-        top: 0;
-      }
-
-      li ul li.has-children:focus-within > ul {
-        top: 0;
-      }
-
-      li:nth-of-type(n + #{$navbar-dropdown-anchors-right-after}) {
-        // Makes all drop downs move left instead of right
-        ul {
-          right: 0;
-
-          ul {
-            // Deeply Nested
-            transform: translate($nav-fade-offset, 0); // Fly out to left
-            left: -100%;
-          }
-
-          li.has-children > a::after {
-            rotate: 90deg;
-          }
+        a {
+          border-block-end: token(navbar-link-border);
+        }
+        > ul {
+          #{token-name("navbar-font-size")}: #{$navbar-sublink-font-size-expanded};
         }
       }
-
-      input,
-      .button,
-      a.button {
-        margin: token(navbar-link-padding-y) token(navbar-link-padding-x);
-      }
+      @include submenu-indent(3);
     }
 
     .navbar-start {
