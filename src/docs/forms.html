@@ -192,10 +192,11 @@
 <div class="section is-tight bg-base">
   <h2 class="h3">Range &amp; select</h2>
   <ul>
-    <li><span class="code-ref">&lt;input type="range"&gt;</span> is styled full-width; the focus ring is on the thumb, not the track.</li>
+    <li><span class="code-ref">&lt;input type="range"&gt;</span> is styled full-width; the focus ring is on the thumb, not the track. <span class="code-ref">disabled</span> fades it to half opacity, like the other inputs.</li>
     <li><span class="code-ref">&lt;select&gt;</span> is <span class="code-ref">width: fit-content; max-width: 100%</span> with a custom chevron. On a dark surface, recolour it with <span class="code-ref">@include select-bg(#fff)</span> or set <span class="code-ref">--jf-form-select-bg-img</span>.</li>
   </ul>
   <input type="range" min="0" max="100" value="40" aria-label="Example range">
+  <input type="range" min="0" max="100" value="40" aria-label="Disabled example range" disabled>
   <select aria-label="Topic"><option>Jellyfish</option><option>CSS</option><option>Coffee</option></select>
 </div>
 

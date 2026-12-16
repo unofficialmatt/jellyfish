@@ -86,15 +86,6 @@ function gulpfileLint() {
   return src("./gulpfile.js").pipe(eslint()).pipe(eslint.format());
 }
 
-// Copy files from node modules
-function copyLibs(done) {
-  return src(["node_modules/hamburgers/_sass/hamburgers/**/*"]).pipe(
-    dest(opts.src_dir + "/scss/vendors/hamburgers/"),
-  );
-
-  done();
-}
-
 // BSD licence has to travel with the bundled polyfill
 function copyLicences() {
   return src("node_modules/interestfor/LICENSE")
@@ -231,7 +222,7 @@ function fileIncludePages() {
 const buildScripts = parallel(
   fileIncludePages,
   series(
-    parallel(copyLibs, copyLicences),
+    copyLicences,
     parallel(series(sassAutomaticImports, sassProcess), javascriptProcess),
   ),
 );

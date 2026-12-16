@@ -1,9 +1,13 @@
-// Panels match the off-canvas menu unless overridden.
-$panel-width: $navbar-offcanvas-width !default;
-$panel-max-width: $navbar-offcanvas-maxwidth !default;
+// Shared by panels and the mobile menu.
+$panel-width: 80% !default;
+$panel-max-width: 480px !default;
 $panel-padding: token(space-md) !default;
-$panel-backdrop-color: $navbar-offcanvas-body-overlay !default;
-$panel-transition-speed: $navbar-offcanvas-transition-speed !default; // Use a duration token, or reduced motion is ignored
+$panel-backdrop-color: color-mix(
+  in srgb,
+  token(color-black) 50%,
+  transparent
+) !default;
+$panel-transition-speed: token(duration-slow) !default; // Use a duration token, or reduced motion is ignored
 $panel-transition-ease: cubic-bezier(0.07, 0.23, 0.34, 1) !default;
 $panel-sheet-max-height: 80dvh !default;
 $panel-sheet-border-radius: token(radius-lg) !default;

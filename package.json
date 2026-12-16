@@ -59,7 +59,6 @@
     "sass": "^1.105.0"
   },
   "dependencies": {
-    "hamburgers": "^1.2.1",
     "interestfor": "^1.0.14"
   }
 }

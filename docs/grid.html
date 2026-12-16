@@ -360,7 +360,7 @@
         </div>
       </div>
       --></code></pre>
-  <p>Forms, embedded-image floats and responsive tables all route through the same space as the grid. Only the navbar and the <span class="code-ref">:root</span> custom-property breakpoints deliberately stay viewport-based: the navbar's JS reads <span class="code-ref">window.innerWidth</span> directly and has to agree with a device-level query, and root custom properties describe the page as a whole, not a layout region.</p>
+  <p>Forms, embedded-image floats and responsive tables all route through the same space as the grid. Only the navbar and the <span class="code-ref">:root</span> custom-property breakpoints deliberately stay viewport-based: the navbar switches between a bar and a full-height drawer, which depends on the device, and root custom properties describe the page as a whole, not a layout region.</p>
   <p>Use <span class="css-ref">.hide-{bp}</span> / <span class="css-ref">.hide-above-{bp}</span> / <span class="css-ref">.hide-below-{bp}</span> for "hide when this space is this size" &mdash; they follow <span class="css-ref">.grid-scope</span> the same way columns do. When something should hide by the physical <strong>screen</strong> size regardless of the space it sits in, use the <span class="code-ref">$scoped-layout</span>-only <span class="css-ref">.vp-hide-{bp}</span> / <span class="css-ref">.vp-hide-above-{bp}</span> / <span class="css-ref">.vp-hide-below-{bp}</span> family instead &mdash; same breakpoint names, always viewport.</p>
   <div class="callout has-icon warning">
     <p class="callout-heading">.grid-scope needs a size to measure</p>
@@ -452,7 +452,7 @@
     <p>Bleeds are <span class="code-ref">100vw</span>-based (a nested element can't measure the viewport otherwise), and <span class="code-ref">100vw</span> includes the scrollbar. With an overlay scrollbar that's exact; with a classic scrollbar a full bleed's far edge sits under it. Put <span class="code-ref">overflow-x: clip</span> on <span class="code-ref">&lt;body&gt;</span> (not <span class="code-ref">hidden</span> &mdash; <span class="code-ref">clip</span> keeps <span class="code-ref">position: sticky</span> working) if a sliver of horizontal scroll shows. For pixel accuracy, a script setting <span class="code-ref">--jf-bleed-space</span> from <span class="code-ref">innerWidth - documentElement.clientWidth</span> is the only fully-reliable route.</p>
   </div>
 
-  <h3 class="h4">Sections</h3>
+  <h3 class="h4" id="sections">Sections</h3>
   <p><span class="css-ref">.section</span> is a full-width band with consistent vertical space above and below (<span class="code-ref">--jf-section-space</span>, fluid 2&ndash;6rem). Compose it with a <a href="./theme-colors.html">surface modifier</a> for colour and an inner <span class="css-ref">.container</span> to keep content on the grid. Stacked sections with the <em>same</em> background collapse their seam to a single gap; a background <em>change</em> keeps both sections' full padding, so the colour edge reads as a deliberate boundary. Add <span class="css-ref">.is-tight</span> / <span class="css-ref">.is-loose</span>, or set <span class="code-ref">--jf-section-space</span> yourself, to change the spacing on one section.</p>
   <p><span class="bold">See it live:</span> the <a href="./container-test.html#section-seams">container &amp; bleed test page</a> has both the seam-collapse behaviour and the <span class="css-ref">.is-tight</span> / <span class="css-ref">.is-loose</span> spacing side by side.</p>
 </div>

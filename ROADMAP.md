@@ -40,7 +40,8 @@ What shipped in the v5 modernisation, what's still open, and what was deliberate
 
 - Accordion converted to native `<details>` / `<summary>`; JS cut from a 154-line controller to a ~55-line enhancement layer for tracking events and fragment deep-linking (`bf8f0c1`)
 - Modal: `@starting-style` open/close animation, `closedby="any"`, CSP-safe `data-modal-target`, scroll-lock via `body:has(dialog.modal[open])`, forced-colors fixups (`74c0a06`)
-- Overlays: native tooltips, rich cards and toggletips (`.tooltip` / `.card` on the popover API, `interestfor`, anchor positioning) and `.panel` on `<dialog>` — side, `.is-start`, `.is-sheet`. Panels default to the navbar's off-canvas settings. A `popover` panel opened with `data-modal-target` sits beside the page from `breakPoints.md` and is modal below it. One docs page, `overlays.html`, replaces `modals.html`
+- Overlays: native tooltips, rich cards and toggletips (`.tooltip` / `.card` on the popover API, `interestfor`, anchor positioning) and `.panel` on `<dialog>` — side, `.is-start`, `.is-sheet`. A `popover` panel opened with `data-modal-target` sits beside the page from `breakPoints.md` and is modal below it. One docs page, `overlays.html`, replaces `modals.html`
+- Navbar: the mobile menu is a `popover` on the same `<div>` as the inline menu, sharing the `side-panel` mixin and `$panel-*` settings with `.panel`. Opens without JS; `navbar.js` removes the attribute above the breakpoint. A `<dialog>` was tried and rejected: HTML doesn't allow showing one without `open`, so it can't double as an always-visible bar. The hamburger is drawn with `icon()`; the `hamburgers` library, `copyLibs` task and 31 navbar settings are gone
 - Modal and panel close buttons share a `close-button` mixin. Icons are drawn on `::before` rather than by masking the button, which clipped the focus ring
 - Forms: `:user-invalid` / `[aria-invalid]` styling, `.form-hint` / `.form-error`, `fieldset.is-plain`, `field-sizing: content` (`3d7f2ff`, `83cb6ec`, `69cf98f`, `04088f6`)
 - Card padding is per-axis at runtime — `--jf-card-padding-x` / `-y`, both taking `$card-padding` at build
@@ -122,16 +123,12 @@ Currently manageable by commenting the affected defaults out, but confusing — 
 
 ### Navbar structural rewrite (5.1)
 
-Considerable work, parked to hit the 5.0 deadline. The navbar keeps its bug fixes and token wiring; the structure is unchanged from v4.
+Considerable work, parked to hit the 5.0 deadline. The mobile menu and hamburger are done (see Components); the submenus are unchanged from v4.
 
 - New markup contract: a link plus a sibling `<button aria-expanded aria-controls>` for every submenu trigger. Disclosure pattern only — no `role="menu"` in site navigation.
-- A ~15-line toggle script: toggle `aria-expanded`, close sibling submenus, Esc closes and restores focus to the trigger. Deletes the current width-sniffing logic, `.clicked` and `.drop-active`.
+- A ~15-line toggle script: toggle `aria-expanded`, close sibling submenus, Esc closes and restores focus to the trigger. Deletes `.clicked` and `.drop-active`.
 - Submenu panels become `popover`, for native light-dismiss and top-layer escape from overflow and stacking contexts; plain absolute positioning as the fallback; anchor positioning with `position-try-fallbacks` as progressive enhancement, replacing the JS dropdown-flip logic.
 - Below the nav breakpoint the same panels render inline, accordion-style, rather than a second markup and behaviour path.
-- The off-canvas drawer becomes a real `<dialog>` with `showModal()`, deleting `has-active-nav`, the body-overlay pseudo-element, the click-outside handler, the z-index stack, and the `.closing` dance currently driven by a hardcoded `setTimeout(…, 550)` loosely coupled to a CSS transition. Reuse `.panel`, which already has the slide, backdrop, safe-area padding and `overscroll-behavior`.
-- Remove `$navbar-offcanvas-bg-color`: like `.panel`, the drawer is always a `soft` surface through `surface()`, and a theme that needs another colour overrides the custom properties. As the other `$navbar-offcanvas-*` settings go, move their values into the `$panel-*` defaults, which currently read from them.
-- Replace the `hamburgers` vendor library with one native icon: a `<span>` inside the toggle button whose middle line is its own background, with `::before` and `::after` as the outer lines. Active state rotates them ±45° and fades the middle, in `currentColor` so it survives forced-colors. One animation instead of 25 variants.
-- Drop the `hamburgers` dependency, its ~30 vendored files, the `copyLibs` gulp task, and `$hamburger-types` / `$primary-hamburger-type`; keep the size and colour settings as custom properties.
 - Mega menu: the same disclosure component plus `.is-mega` — a full-width panel positioned against the navbar, a grid interior, a container query for column count.
 - Retires the dropdown cloning pattern: the top layer escapes overflow and stacking, and navbar-relative positioning gives full width without it.
 - Small UX fix to fold in: on a link with children, only the arrow should open the dropdown, not the whole link.

@@ -268,6 +268,97 @@
   }
 }
 
+// Slides in from the side. Shared by .panel and the mobile menu.
+// $dim: the state that darkens the page behind.
+@mixin side-panel($dim: ":modal") {
+  #{token-name("panel-max-width")}: #{$panel-max-width};
+  #{token-name("panel-padding")}: #{$panel-padding};
+  #{token-name("panel-from")}: 100% 0;
+
+  @include surface(
+    token(color-bg-soft),
+    token(color-text-soft),
+    token(color-headings-soft)
+  );
+  color: token(color-text);
+  background-color: token(color-surface);
+  position: fixed;
+  inset-block: 0;
+  inset-inline: auto 0;
+  flex-direction: column;
+  inline-size: $panel-width;
+  max-inline-size: token(panel-max-width);
+  block-size: 100dvh;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  padding-block-end: env(safe-area-inset-bottom);
+  border: 0;
+  overflow: hidden;
+  box-shadow: get-shadow(lg);
+
+  translate: token(panel-from);
+  transition:
+    translate $panel-transition-speed $panel-transition-ease,
+    overlay $panel-transition-speed allow-discrete,
+    display $panel-transition-speed allow-discrete;
+
+  &:dir(rtl) {
+    #{token-name("panel-from")}: -100% 0;
+  }
+
+  &.is-start {
+    #{token-name("panel-from")}: -100% 0;
+    inset-inline: 0 auto;
+
+    &:dir(rtl) {
+      #{token-name("panel-from")}: 100% 0;
+    }
+  }
+
+  &:is([open], :popover-open) {
+    display: flex;
+    translate: 0 0;
+
+    @starting-style {
+      translate: token(panel-from);
+    }
+  }
+
+  // Firefox can't transition display, so hide closed panels with visibility
+  // instead, or they vanish without sliding out.
+  @supports (-moz-appearance: none) {
+    &:not([open], :popover-open) {
+      display: flex;
+      visibility: hidden;
+      z-index: 50000;
+      transition:
+        translate $panel-transition-speed $panel-transition-ease,
+        visibility $panel-transition-speed;
+    }
+    // Buttons transition `all`; including visibility would block initial focus.
+    button,
+    .button {
+      transition-property: color, background-color, border-color;
+    }
+  }
+
+  &::backdrop {
+    background-color: transparent;
+    transition:
+      background-color $panel-transition-speed,
+      overlay $panel-transition-speed allow-discrete,
+      display $panel-transition-speed allow-discrete;
+  }
+  &#{$dim}::backdrop {
+    background-color: $panel-backdrop-color;
+
+    @starting-style {
+      background-color: transparent;
+    }
+  }
+}
+
 // Close button for modals and panels. Leave the button empty: the icon is drawn here.
 @mixin close-button($icon, $size) {
   #{token-name("icon")}: url("#{$icon}");

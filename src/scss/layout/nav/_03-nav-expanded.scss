@@ -17,10 +17,23 @@
 
     .navbar-menu {
       // Wrapper for the main website navigation
-      display: flex !important;
-      border-top: 0;
+      display: flex;
+      // Undo the browser's popover styles
+      position: static;
+      inline-size: auto;
+      block-size: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      overflow: visible;
       flex: 1 1 auto; // Ensures the menubar takes up all available width
       align-items: stretch; // children have 100% height
+
+      .panel-header {
+        display: none;
+      }
 
       ul {
         // Navigation List
@@ -172,14 +185,14 @@
       justify-content: flex-start; // push to front
       margin-right: auto;
       display: flex;
-      align-items: $navbar-start-flex-align;
+      align-items: stretch;
     }
 
     .navbar-end {
       justify-content: flex-end; // push to end
       margin-left: auto;
       display: flex;
-      align-items: $navbar-end-flex-align;
+      align-items: center;
     }
 
     .navbar-item a:focus-visible {

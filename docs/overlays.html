@@ -352,7 +352,7 @@
 
 <div class="section is-tight bg-base">
   <h2 class="h3" id="panels">Panels</h2>
-  <p>A <span class="css-ref">.panel</span> is a <span class="code-ref">&lt;dialog&gt;</span> that slides in from an edge of the screen, at the same width and speed as the off-canvas <a href="./navbar.html">menu</a>. The markup is much the same each time; how you open it decides whether the page behind stays usable. The page only dims when it isn't.</p>
+  <p>A <span class="css-ref">.panel</span> is a <span class="code-ref">&lt;dialog&gt;</span> that slides in from an edge of the screen, the same way the <a href="./navbar.html">navbar</a>'s mobile menu does. The markup is much the same each time; how you open it decides whether the page behind stays usable. The page only dims when it isn't.</p>
   <table class="is-responsive has-border">
     <caption class="screen-reader-text">Panel classes</caption>
     <thead><tr><th scope="col">Class</th><th scope="col">What it is</th></tr></thead>
@@ -516,7 +516,7 @@
   </ul>
 
   <h3 class="h4">Side panel</h3>
-  <p>On the end edge by default. A <span class="code-ref">&lt;nav&gt;</span> inside keeps its own landmark. For the site's main menu use the <a href="./navbar.html">navbar</a>, which has an off-canvas menu built in.</p>
+  <p>On the end edge by default. A <span class="code-ref">&lt;nav&gt;</span> inside keeps its own landmark. For the site's main menu use the <a href="./navbar.html">navbar</a>, which looks like this on small screens.</p>
   <pre class="language-markup"><code><!--
     <button type="button" data-modal-target="menu">Menu</button>
 
@@ -783,19 +783,19 @@
   </div>
 
   <h3 class="h4">Panels</h3>
-  <p>Most of these default to the navbar's off-canvas settings, so a panel matches the menu until you change it.</p>
+  <p>The <a href="./navbar.html">navbar</a>'s mobile menu uses the width, backdrop and transition settings too.</p>
   <div class="variables-reference">
     <h4 class="h6">Sass variables</h4>
     <table class="is-responsive has-border">
       <caption class="screen-reader-text">Panel Sass variables</caption>
       <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
       <tbody>
-        <tr><td><span class="variable-ref">$panel-width</span></td><td><span class="variable-ref">$navbar-offcanvas-width</span> (80%)</td><td>Width on a small screen.</td></tr>
-        <tr><td><span class="variable-ref">$panel-max-width</span></td><td><span class="variable-ref">$navbar-offcanvas-maxwidth</span> (480px)</td><td>&rarr; <span class="css-ref">--jf-panel-max-width</span>.</td></tr>
+        <tr><td><span class="variable-ref">$panel-width</span></td><td><span class="code-ref">80%</span></td><td>Width on a small screen.</td></tr>
+        <tr><td><span class="variable-ref">$panel-max-width</span></td><td><span class="code-ref">480px</span></td><td>&rarr; <span class="css-ref">--jf-panel-max-width</span>.</td></tr>
         <tr><td><span class="variable-ref">$panel-padding</span></td><td><span class="code-ref">token(space-md)</span></td><td>&rarr; <span class="css-ref">--jf-panel-padding</span>. Applied to the header, content and footer.</td></tr>
-        <tr><td><span class="variable-ref">$panel-backdrop-color</span></td><td><span class="variable-ref">$navbar-offcanvas-body-overlay</span></td><td>Only shows when the page behind is inert.</td></tr>
-        <tr><td><span class="variable-ref">$panel-transition-speed</span></td><td><span class="variable-ref">$navbar-offcanvas-transition-speed</span></td><td>The slide and the backdrop fade. Use a <span class="code-ref">token(duration-*)</span> value; a plain <span class="code-ref">0.4s</span> ignores <span class="code-ref">prefers-reduced-motion</span>.</td></tr>
-        <tr><td><span class="variable-ref">$panel-transition-ease</span></td><td><span class="code-ref">cubic-bezier(0.07, 0.23, 0.34, 1)</span></td><td>The same easing as the menu.</td></tr>
+        <tr><td><span class="variable-ref">$panel-backdrop-color</span></td><td>50% black</td><td>Only shows when the page behind is inert.</td></tr>
+        <tr><td><span class="variable-ref">$panel-transition-speed</span></td><td><span class="code-ref">token(duration-slow)</span></td><td>The slide and the backdrop fade. Use a <span class="code-ref">token(duration-*)</span> value; a plain <span class="code-ref">0.4s</span> ignores <span class="code-ref">prefers-reduced-motion</span>.</td></tr>
+        <tr><td><span class="variable-ref">$panel-transition-ease</span></td><td><span class="code-ref">cubic-bezier(0.07, 0.23, 0.34, 1)</span></td><td>The easing of the slide.</td></tr>
         <tr><td><span class="variable-ref">$panel-sheet-max-height</span></td><td><span class="code-ref">80dvh</span></td><td>How tall a sheet gets before its content scrolls.</td></tr>
         <tr><td><span class="variable-ref">$panel-sheet-border-radius</span></td><td><span class="code-ref">token(radius-lg)</span></td><td>The sheet's top corners.</td></tr>
         <tr><td><span class="variable-ref">$panel-close-icon-svg</span></td><td><span class="variable-ref">$modal-close-icon-svg</span></td><td>An SVG data URI for the close button.</td></tr>

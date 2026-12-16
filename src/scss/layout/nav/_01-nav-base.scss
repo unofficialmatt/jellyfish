@@ -32,8 +32,6 @@
 
   .navbar-menu {
     // Wrapper for the main website navigation
-    display: none; // Hide until toggled
-    border-top: token(navbar-link-border);
     ul {
       // Navigation List
       list-style-type: none;
@@ -60,10 +58,6 @@
       & > ul {
         display: none; // Hide until required
         #{token-name("navbar-font-size")}: #{$navbar-sublink-font-size};
-        #{token-name("navbar-font-family")}: #{$navbar-sublink-font-family};
-        #{token-name("navbar-font-weight")}: #{$navbar-sublink-font-weight};
-        #{token-name("navbar-text-transform")}: #{$navbar-sublink-text-transform};
-        #{token-name("navbar-link-hover-weight")}: #{$navbar-sublink-font-weight-hover};
         #{token-name("navbar-link-color")}: #{token(navbar-sublink-color)};
         #{token-name("navbar-link-bg-color")}: #{token(
             navbar-sublink-bg-color
@@ -88,8 +82,7 @@
         pointer-events: none;
         height: 12px;
         width: 12px;
-        border: $hamburger-layer-height
-          solid
+        border: 3px solid
           color-mix(in srgb, currentColor 40%, transparent);
         border-left: 0;
         border-top: 0;

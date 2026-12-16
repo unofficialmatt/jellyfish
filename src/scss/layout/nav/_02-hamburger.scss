@@ -1,57 +1,36 @@
 @if ($generate-navbar) == true {
   button.hamburger {
-    @include motion(background-color, border, color);
-    @extend .hamburger--#{$primary-hamburger-type}; // extends class from hamburgers.scss to select specified animation
-    @include above($nav-expands) {
-      display: none !important; // Hide on larger screens
-    }
-    margin-left: auto; // Maybe needs to be on the left instead
-    background-color: $hamburger-bg-color;
-    border-radius: $hamburger-border-radius;
-    margin-top: $hamburger-margin-y;
-    margin-bottom: $hamburger-margin-y;
-    border: $hamburger-border;
-    color: $hamburger-color;
-    &.is-active {
-      color: $hamburger-active-layer-color;
-    }
-    &:hover,
-    &:focus {
-      background-color: $hamburger-hover-bg-color;
-      border: $hamburger-hover-border;
-      color: $hamburger-hover-color;
-    }
+    #{token-name("icon")}: url("#{$hamburger-icon-svg}");
+    #{token-name("button-color-theme")}: transparent;
+    #{token-name("button-color-text")}: #{token(navbar-link-color)};
+    #{token-name("button-hover-color-theme")}: #{token(
+        navbar-link-hover-bg-color
+      )};
+    #{token-name("button-hover-color-text")}: #{token(navbar-link-hover-color)};
+
     display: flex;
     align-items: center;
+    align-self: stretch;
+    margin: 0;
+    padding: token(navbar-link-padding-y) token(navbar-link-padding-x);
+    border: 0;
+    border-radius: 0;
+
+    &:not(:first-child) {
+      margin-inline-start: auto;
+    }
+    &::after {
+      content: "";
+      @include icon($hamburger-size);
+    }
+    @include above($nav-expands) {
+      display: none;
+    }
   }
 
   .hamburger-label {
     font-weight: token(navbar-font-weight);
     font-size: token(navbar-font-size);
     text-transform: uppercase;
-    margin: 0 get-size(0.75) 0 0;
-  }
-
-  // The actual hamburger
-  .hamburger-inner,
-  .hamburger-inner:after,
-  .hamburger-inner:before {
-    background-color: $hamburger-color;
-    .hamburger:hover &,
-    .hamburger:focus & {
-      background-color: $hamburger-hover-color;
-    }
-  }
-
-  @if $hamburger-position == "left" {
-    .hamburger {
-      order: 1;
-      margin-left: 0;
-      //margin-right: auto;
-    }
-    .navbar-brand .navbar-item {
-      order: 2;
-      //margin-left: auto;
-    }
   }
 }

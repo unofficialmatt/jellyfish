@@ -1,12 +1,12 @@
 @@include('./src/docs/partials/html-head.html', {
 "title": "Navbar",
-"description": "A responsive horizontal navigation bar with submenus and an optional off-canvas drawer.",
+"description": "A responsive horizontal navigation bar that becomes a slide-in menu on small screens.",
 })
 
 @@include('./src/docs/partials/navigation.html')
 <h1 class="section-heading h2">Navbar</h1>
 <div class="section is-tight bg-base">
-  <p class="standfirst">A responsive <span class="code-ref">&lt;nav class="navbar"&gt;</span>. Below <span class="variable-ref">$nav-expands</span> (1200px) it collapses to a hamburger; above it, the full bar shows.</p>
+  <p class="standfirst">A responsive <span class="code-ref">&lt;nav class="navbar"&gt;</span>. Below <span class="variable-ref">$nav-expands</span> (1200px) the menu slides in when the hamburger is pressed; above it, the full bar shows.</p>
 </div>
 
 <div class="section is-tight bg-base">
@@ -17,7 +17,9 @@
     <tbody>
       <tr><th scope="row"><span class="css-ref">.navbar</span> &rsaquo; <span class="css-ref">.container</span></th><td>The bar and its content width.</td></tr>
       <tr><th scope="row"><span class="css-ref">.navbar-brand</span></th><td>Always-visible left area &mdash; logo, key links, and the <span class="css-ref">.hamburger</span> button.</td></tr>
-      <tr><th scope="row"><span class="css-ref">.navbar-menu</span></th><td>The main menu. Hidden below the breakpoint until the hamburger is pressed. Any <span class="code-ref">&lt;ul&gt;</span> inside is treated as navigation.</td></tr>
+      <tr><th scope="row"><span class="css-ref">.navbar-menu</span></th><td>The main menu, with the <span class="code-ref">popover</span> attribute. Part of the bar above the breakpoint; below it, a popover that looks like a <span class="css-ref">.panel</span>. Add <span class="css-ref">.is-start</span> to slide in from the other side. Any <span class="code-ref">&lt;ul&gt;</span> inside is treated as navigation.</td></tr>
+      <tr><th scope="row"><span class="css-ref">.hamburger</span></th><td>The button that opens the menu. The icon is drawn for you. Leave the button empty and give it an <span class="code-ref">aria-label</span>, or add a visible <span class="css-ref">.hamburger-label</span> instead.</td></tr>
+      <tr><th scope="row"><span class="css-ref">.panel-header</span> &rsaquo; <span class="css-ref">.panel-close</span></th><td>The top of the slide-in menu, with its close button. Hidden above the breakpoint.</td></tr>
       <tr><th scope="row"><span class="css-ref">.navbar-start</span> / <span class="css-ref">.navbar-end</span></th><td>Optional wrappers to split the menu left / right on wide screens.</td></tr>
       <tr><th scope="row"><span class="css-ref">.navbar-item</span></th><td>A vertically-centred item (link, text, button&hellip;) placed directly in the bar.</td></tr>
       <tr><th scope="row"><span class="css-ref">li.has-children</span></th><td>A list item that contains a nested <span class="code-ref">&lt;ul&gt;</span> submenu.</td></tr>
@@ -32,27 +34,27 @@
     <caption class="screen-reader-text">Navbar keyboard interaction</caption>
     <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
     <tbody>
-      <tr><th scope="row"><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></th><td>Move through links. On wide screens a submenu opens while any link inside it has focus (<span class="code-ref">:focus-within</span>).</td></tr>
-      <tr><th scope="row"><kbd>Enter</kbd> / <kbd>Space</kbd></th><td>Follow the focused link. On narrow screens, on a <span class="css-ref">.has-children</span> link, toggles its submenu instead.</td></tr>
-      <tr><th scope="row"><kbd>Esc</kbd></th><td>Close the open mobile menu / drawer.</td></tr>
+      <tr><th scope="row"><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></th><td>Move through links. Tabbing out of the slide-in menu closes it. On wide screens a submenu opens while any link inside it has focus (<span class="code-ref">:focus-within</span>).</td></tr>
+      <tr><th scope="row"><kbd>Enter</kbd></th><td>Follow the focused link. In the slide-in menu, the first press on a <span class="css-ref">.has-children</span> link opens its submenu and the second follows it.</td></tr>
+      <tr><th scope="row"><kbd>Esc</kbd></th><td>Close the slide-in menu and return focus to the hamburger.</td></tr>
     </tbody>
   </table>
 </div>
 
 <div class="section is-tight bg-base">
-  <h2 class="h3">Basic navbar</h2>
+  <h2 class="h3">Example</h2>
   <pre class="language-markup"><code><!--
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main">
       <div class="container">
         <div class="navbar-brand">
           <a class="navbar-item" href="/"><img src="/logo.svg" alt="Home" width="40"></a>
-          <button class="hamburger" type="button" aria-label="Menu"
-                  aria-controls="navbar-menu" aria-expanded="false">
-            <span class="hamburger-label">Menu</span>
-            <span class="hamburger-box"><span class="hamburger-inner"></span></span>
-          </button>
+          <button type="button" class="hamburger" popovertarget="navbar-menu" aria-label="Menu"></button>
         </div>
-        <div id="navbar-menu" class="navbar-menu">
+        <div id="navbar-menu" class="navbar-menu" popover>
+          <div class="panel-header">
+            <a class="navbar-item" href="/"><img src="/logo.svg" alt="Home" width="40"></a>
+            <button type="button" class="panel-close" popovertarget="navbar-menu" popovertargetaction="hide" aria-label="Close menu" autofocus></button>
+          </div>
           <div class="navbar-start">
             <ul>
               <li><a href="/" aria-current="page">Home</a></li>
@@ -77,16 +79,17 @@
       </div>
     </nav>
     --></code></pre>
-  <nav class="navbar mb">
+  <nav class="navbar mb" aria-label="Example">
     <div class="container">
       <div class="navbar-brand">
-        <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" style="width:40px"></a>
-        <button class="hamburger" type="button" aria-label="Menu" aria-controls="nb1" aria-expanded="false">
-          <span class="hamburger-label">Menu</span>
-          <span class="hamburger-box"><span class="hamburger-inner"></span></span>
-        </button>
+        <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" width="40"></a>
+        <button type="button" class="hamburger" popovertarget="nb1" aria-label="Menu"></button>
       </div>
-      <div id="nb1" class="navbar-menu">
+      <div id="nb1" class="navbar-menu" popover>
+        <div class="panel-header">
+          <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" width="40"></a>
+          <button type="button" class="panel-close" popovertarget="nb1" popovertargetaction="hide" aria-label="Close menu" autofocus></button>
+        </div>
         <div class="navbar-start">
           <ul>
             <li><a href="#" aria-current="page">Home</a></li>
@@ -95,7 +98,9 @@
                 <li><a href="#">Box jellyfish</a></li>
                 <li><a href="#">Moon jellyfish</a></li>
                 <li class="has-children"><a href="#">Rhizostomae</a>
-                  <ul><li><a href="#">Cassiopea</a></li></ul>
+                  <ul>
+                    <li><a href="#">Cassiopea</a></li>
+                  </ul>
                 </li>
               </ul>
             </li>
@@ -103,61 +108,29 @@
           </ul>
         </div>
         <div class="navbar-end">
-          <a href="#" class="button primary small">Contact</a>
+          <a class="button primary small" href="#">Contact</a>
         </div>
       </div>
     </div>
   </nav>
-  <p>Submenus nest to any depth &mdash; put <span class="css-ref">.has-children</span> on every parent <span class="code-ref">&lt;li&gt;</span>. On wide screens the first level drops down, deeper levels fly out sideways; on narrow screens they indent.</p>
-</div>
-
-<div class="section is-tight bg-base">
-  <h2 class="h3">Off-canvas drawer</h2>
-  <p>Add <span class="css-ref">.is-off-canvas</span> to <span class="css-ref">.navbar-menu</span> and the collapsed menu slides in from the side instead of pushing the page down. Repeat the brand + hamburger inside a <span class="css-ref">.navbar-top</span> so the drawer has its own close control.</p>
-  <nav class="navbar">
-    <div class="container">
-      <div class="navbar-brand">
-        <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" style="width:40px"></a>
-        <button class="hamburger" type="button" aria-label="Menu" aria-controls="nb2" aria-expanded="false">
-          <span class="hamburger-box"><span class="hamburger-inner"></span></span>
-        </button>
-      </div>
-      <div id="nb2" class="navbar-menu is-off-canvas">
-        <div class="navbar-top">
-          <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" style="width:40px"></a>
-          <button class="hamburger" type="button" aria-label="Close menu" aria-controls="nb2" aria-expanded="false">
-            <span class="hamburger-box"><span class="hamburger-inner"></span></span>
-          </button>
-        </div>
-        <div class="navbar-start">
-          <ul>
-            <li><a href="#">Home</a></li>
-            <li class="has-children"><a href="#">Species</a><ul><li><a href="#">Box jellyfish</a></li></ul></li>
-            <li><a href="#">About</a></li>
-          </ul>
-        </div>
-        <div class="navbar-end"><a href="#" class="button primary small">Contact</a></div>
-      </div>
-    </div>
-  </nav>
+  <p>Submenus nest to any depth &mdash; put <span class="css-ref">.has-children</span> on every parent <span class="code-ref">&lt;li&gt;</span>. On wide screens the first level drops down, deeper levels fly out sideways; in the slide-in menu they open in place.</p>
+  <ul>
+    <li><span class="code-ref">popovertarget="id"</span> on the hamburger opens the menu, and the browser handles <span class="code-ref">aria-expanded</span>, <kbd>Esc</kbd>, a tap outside, and returning focus. It works without JavaScript (submenus are then always open), and the hamburger can go anywhere in your header.</li>
+    <li><span class="code-ref">autofocus</span> moves focus to the close button when the menu opens, because the menu covers the hamburger.</li>
+    <li><span class="code-ref">navbar.js</span> adds the rest: submenus in the slide-in menu, and closing it when focus leaves, the window gets wider, or someone follows a link to a section of the same page. It also removes <span class="code-ref">popover</span> while the menu is part of the bar, so always write the attribute in your markup.</li>
+    <li>For a hamburger with visible text, drop the <span class="code-ref">aria-label</span> and put <span class="code-ref">&lt;span class="hamburger-label"&gt;Menu&lt;/span&gt;</span> inside the button.</li>
+  </ul>
 </div>
 
 <div class="section is-tight bg-soft">
   <h2 class="h3" id="overriding">Overriding</h2>
-  <p>The bar is branded: <span class="variable-ref">$navbar-family</span> (default <span class="code-ref">primary</span>) at its <span class="code-ref">500</span> in both modes, with link and hover colours derived from that family's <span class="code-ref">--jf-color-on-*</span> companions. Submenus and the drawer sit on a neutral <a href="./theme-colors.html">soft surface</a> instead, so the whole navbar reads correctly in light and dark out of the box.</p>
+  <p>The bar is branded: <span class="variable-ref">$navbar-family</span> (default <span class="code-ref">primary</span>) at its <span class="code-ref">500</span> in both modes, with link and hover colours derived from that family's <span class="code-ref">--jf-color-on-*</span> companions. Submenus and the slide-in menu sit on a neutral <a href="./theme-colors.html">soft surface</a> instead, so the whole navbar reads correctly in light and dark out of the box.</p>
   <ul>
     <li><strong>Rebrand</strong> &mdash; set <span class="variable-ref">$navbar-family</span>.</li>
     <li><strong>Retune at runtime</strong> &mdash; the <span class="code-ref">--jf-navbar-*</span> custom properties, tabled below. They stay on <span class="code-ref">:root</span>, so set them there or on a scoped selector.</li>
-    <li><strong>Breakpoint</strong> &mdash; <span class="variable-ref">$nav-expands</span>. Also update <span class="code-ref">breakPoints.navBar</span> in your JS if you change it &mdash; see the caveat below.</li>
+    <li><strong>Breakpoint</strong> &mdash; <span class="variable-ref">$nav-expands</span>. The script follows the CSS, so there's nothing to change in JS.</li>
+    <li><strong>Slide-in menu</strong> &mdash; its width, backdrop and speed are the <a href="./overlays.html#overriding"><span class="variable-ref">$panel-*</span> settings</a>, shared with every <span class="css-ref">.panel</span>. To change only the menu, set <span class="code-ref">--jf-panel-max-width</span> or <span class="code-ref">--jf-color-surface</span> on <span class="code-ref">.navbar-menu</span>.</li>
   </ul>
-  <div class="callout has-icon warning">
-    <p class="callout-heading">Keep the JS breakpoint in sync</p>
-    <p>The hamburger / submenu toggle logic in <span class="code-ref">navbar.js</span> decides mobile vs. desktop from a hardcoded JS global &mdash; <span class="code-ref">breakPoints.navBar</span> (<span class="code-ref">src/js/breakpoints.js</span>, default <span class="code-ref">1200</span>, matching <span class="variable-ref">$nav-expands</span>) &mdash; it doesn't read the CSS breakpoint. Change <span class="variable-ref">$nav-expands</span> without updating <span class="code-ref">breakPoints.navBar</span> to match, and the JS and CSS disagree right at the boundary (a submenu that should hover-open instead needs a tap, or vice versa). This dual source of truth is a known limitation, parked for removal alongside the rest of the navbar's JS in a future navigation rewrite.</p>
-  </div>
-  <div class="callout has-icon">
-    <p class="callout-heading">The hamburger doesn't have to live inside .navbar</p>
-    <p><span class="code-ref">navbar.js</span> links a <span class="css-ref">.hamburger</span> button to its menu by <span class="code-ref">aria-controls</span> pointing at the menu's <span class="code-ref">id</span>, not by DOM nesting. Keep that attribute pair matched and the button can be placed anywhere in the markup &mdash; useful if a consumer theme's header layout needs it outside <span class="css-ref">.navbar-brand</span>.</p>
-  </div>
   <h3 class="h4">Variables</h3>
   <div class="variables-reference">
         <h4 class="h6">Sass variables</h4>
@@ -166,40 +139,28 @@
       <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
       <tbody>
         <tr><td><span class="variable-ref">$generate-navbar</span></td><td><span class="code-ref">true</span></td><td>Emit the navbar CSS at all.</td></tr>
-        <tr><td><span class="variable-ref">$nav-expands</span></td><td><span class="code-ref">1200px</span></td><td>Width at which the bar switches from collapsed to expanded. Keep <span class="code-ref">breakPoints.navBar</span> in your JS in sync &mdash; see the note above.</td></tr>
+        <tr><td><span class="variable-ref">$nav-expands</span></td><td><span class="code-ref">1200px</span></td><td>Width at which the menu becomes part of the bar.</td></tr>
         <tr><td><span class="variable-ref">$navbar-family</span></td><td><span class="code-ref">primary</span></td><td>Palette family the bar is branded from. Everything below defaults off it.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-bg-color</span></td><td><span class="code-ref">get-color($navbar-family)</span></td><td>Bar background &rarr; <span class="css-ref">--jf-navbar-bg-color</span>.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-link-bg-color</span></td><td><span class="variable-ref">$navbar-bg-color</span></td><td>Top-level link background &rarr; <span class="css-ref">--jf-navbar-link-bg-color</span>. Its text colour is contrast-picked from this.</td></tr>
+        <tr><td><span class="variable-ref">$navbar-bg-color</span></td><td><span class="code-ref">get-color($navbar-family)</span></td><td>Bar background &rarr; <span class="css-ref">--jf-navbar-bg-color</span>. Link text is contrast-picked from this.</td></tr>
         <tr><td><span class="variable-ref">$navbar-link-hover-bg-color</span></td><td><span class="code-ref">get-color-role($navbar-family, emphasis)</span></td><td>Top-level link background on hover / focus &rarr; <span class="css-ref">--jf-navbar-link-hover-bg-color</span>.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-link-hover-weight</span></td><td><span class="variable-ref">$navbar-font-weight</span></td><td>Link weight on hover &rarr; <span class="css-ref">--jf-navbar-link-hover-weight</span>. Changing it reflows the bar unless the face is variable.</td></tr>
         <tr><td><span class="variable-ref">$navbar-link-border</span></td><td>a 12% <span class="code-ref">currentColor</span> rule</td><td>Divider between top-level links &rarr; <span class="css-ref">--jf-navbar-link-border</span>.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-font-size</span></td><td><span class="code-ref">token(font-size-lg)</span></td><td>Link text size while collapsed &rarr; <span class="css-ref">--jf-navbar-font-size</span>.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-font-size-expanded</span></td><td><span class="code-ref">token(font-size-base)</span></td><td>Link text size once expanded. Build-time only.</td></tr>
+        <tr><td><span class="variable-ref">$navbar-font-size</span></td><td><span class="code-ref">token(font-size-lg)</span></td><td>Link text size below the breakpoint &rarr; <span class="css-ref">--jf-navbar-font-size</span>.</td></tr>
+        <tr><td><span class="variable-ref">$navbar-font-size-expanded</span></td><td><span class="code-ref">token(font-size-base)</span></td><td>Link text size above the breakpoint. Build-time only.</td></tr>
         <tr><td><span class="variable-ref">$navbar-font-family</span></td><td><span class="code-ref">token(font-primary)</span></td><td>Link typeface &rarr; <span class="css-ref">--jf-navbar-font-family</span>.</td></tr>
         <tr><td><span class="variable-ref">$navbar-font-weight</span></td><td><span class="code-ref">get-weight(bold)</span></td><td>Link weight &rarr; <span class="css-ref">--jf-navbar-font-weight</span>.</td></tr>
         <tr><td><span class="variable-ref">$navbar-text-transform</span></td><td><span class="code-ref">none</span></td><td>Link <span class="code-ref">text-transform</span> &rarr; <span class="css-ref">--jf-navbar-text-transform</span>.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-link-padding-x</span></td><td><span class="code-ref">get-space(xs)</span></td><td>Link inline padding while collapsed &rarr; <span class="css-ref">--jf-navbar-link-padding-x</span>.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-link-padding-y</span></td><td><span class="code-ref">get-space(2xs)</span></td><td>Link block padding while collapsed &rarr; <span class="css-ref">--jf-navbar-link-padding-y</span>.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-link-padding-expanded-x</span></td><td><span class="code-ref">get-space(xs)</span></td><td>Link inline padding once expanded. Build-time only.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-link-padding-expanded-y</span></td><td><span class="code-ref">get-space(xs)</span></td><td>Link block padding once expanded. Build-time only.</td></tr>
+        <tr><td><span class="variable-ref">$navbar-link-padding-x</span></td><td><span class="code-ref">get-space(xs)</span></td><td>Link inline padding below the breakpoint &rarr; <span class="css-ref">--jf-navbar-link-padding-x</span>.</td></tr>
+        <tr><td><span class="variable-ref">$navbar-link-padding-y</span></td><td><span class="code-ref">get-space(2xs)</span></td><td>Link block padding below the breakpoint &rarr; <span class="css-ref">--jf-navbar-link-padding-y</span>.</td></tr>
+        <tr><td><span class="variable-ref">$navbar-link-padding-expanded-x</span></td><td><span class="code-ref">get-space(xs)</span></td><td>Link inline padding above the breakpoint. Build-time only.</td></tr>
+        <tr><td><span class="variable-ref">$navbar-link-padding-expanded-y</span></td><td><span class="code-ref">get-space(xs)</span></td><td>Link block padding above the breakpoint. Build-time only.</td></tr>
         <tr><td><span class="variable-ref">$navbar-sublink-bg-color</span></td><td><span class="code-ref">token(color-bg-soft)</span></td><td>Submenu panel background &rarr; <span class="css-ref">--jf-navbar-sublink-bg-color</span>. A neutral surface, not the brand family, so submenus read correctly in both themes.</td></tr>
         <tr><td><span class="variable-ref">$navbar-sublink-hover-bg-color</span></td><td><span class="code-ref">get-color-role(neutral, muted)</span></td><td>Submenu link background on hover &rarr; <span class="css-ref">--jf-navbar-sublink-hover-bg-color</span>.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-sublink-font-size</span></td><td><span class="code-ref">token(font-size-md)</span></td><td>Submenu link text size while collapsed.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-sublink-font-size-expanded</span></td><td><span class="code-ref">token(font-size-sm)</span></td><td>Submenu link text size once expanded.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-sublink-font-family</span></td><td><span class="code-ref">token(font-primary)</span></td><td>Submenu link typeface.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-sublink-font-weight</span></td><td><span class="variable-ref">$navbar-font-weight</span></td><td>Submenu link weight &mdash; inherits the top-level link's by default.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-sublink-font-weight-hover</span></td><td><span class="variable-ref">$navbar-link-hover-weight</span></td><td>Submenu link weight on hover.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-sublink-text-transform</span></td><td><span class="variable-ref">$navbar-text-transform</span></td><td>Submenu link <span class="code-ref">text-transform</span>.</td></tr>
+        <tr><td><span class="variable-ref">$navbar-sublink-font-size</span></td><td><span class="code-ref">token(font-size-md)</span></td><td>Submenu link text size below the breakpoint.</td></tr>
+        <tr><td><span class="variable-ref">$navbar-sublink-font-size-expanded</span></td><td><span class="code-ref">token(font-size-sm)</span></td><td>Submenu link text size above the breakpoint.</td></tr>
         <tr><td><span class="variable-ref">$navbar-dropdown-width</span></td><td><span class="code-ref">get-size(16)</span> (256px)</td><td>Width of an expanded submenu panel &rarr; <span class="css-ref">--jf-navbar-dropdown-width</span>.</td></tr>
         <tr><td><span class="variable-ref">$navbar-dropdown-anchors-right-after</span></td><td><span class="code-ref">3</span></td><td>Submenus on the <em>n</em>th top-level item and beyond open to the inline-start instead of the end, so a menu near the edge of the bar does not run off-screen.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-start-flex-align</span></td><td><span class="code-ref">stretch</span></td><td><span class="code-ref">align-items</span> on <span class="css-ref">.navbar-start</span> once expanded.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-end-flex-align</span></td><td><span class="code-ref">center</span></td><td><span class="code-ref">align-items</span> on <span class="css-ref">.navbar-end</span> once expanded.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-offcanvas-position</span></td><td><span class="code-ref">right</span></td><td>Side the <span class="css-ref">.is-off-canvas</span> drawer slides in from.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-offcanvas-width</span></td><td><span class="code-ref">80%</span></td><td>Drawer width.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-offcanvas-maxwidth</span></td><td><span class="code-ref">480px</span></td><td>Cap on that width.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-offcanvas-bg-color</span></td><td><span class="code-ref">token(color-bg-soft)</span></td><td>Drawer background.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-offcanvas-body-overlay</span></td><td>50% black</td><td>Scrim painted over the page behind an open drawer.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-offcanvas-transition-speed</span></td><td><span class="code-ref">token(duration-slow)</span></td><td>Drawer slide duration. Zeroed by <span class="code-ref">prefers-reduced-motion</span> along with every other duration token.</td></tr>
+        <tr><td><span class="variable-ref">$hamburger-size</span></td><td><span class="code-ref">get-size(1.5)</span> (24px)</td><td>The hamburger icon. The button fills the height of the bar.</td></tr>
+        <tr><td><span class="variable-ref">$hamburger-icon-svg</span></td><td>three lines</td><td>An SVG data URI. Takes the link colour. To change one button, set <span class="css-ref">--jf-icon</span> on it.</td></tr>
       </tbody>
     </table>
     <h4 class="h6">Custom properties</h4>
@@ -208,11 +169,11 @@
       <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
       <tbody>
         <tr><td><span class="css-ref">--jf-navbar-bg-color</span></td><td><span class="variable-ref">$navbar-bg-color</span></td><td>Bar background.</td></tr>
-        <tr><td><span class="css-ref">--jf-navbar-link-color</span></td><td>contrast-picked</td><td>Top-level link text, chosen against <span class="css-ref">--jf-navbar-link-bg-color</span>.</td></tr>
-        <tr><td><span class="css-ref">--jf-navbar-link-bg-color</span></td><td><span class="variable-ref">$navbar-link-bg-color</span></td><td>Top-level link background.</td></tr>
+        <tr><td><span class="css-ref">--jf-navbar-link-color</span></td><td>contrast-picked</td><td>Top-level link text, chosen against <span class="variable-ref">$navbar-bg-color</span>.</td></tr>
+        <tr><td><span class="css-ref">--jf-navbar-link-bg-color</span></td><td><span class="css-ref">--jf-navbar-bg-color</span></td><td>Top-level link background.</td></tr>
         <tr><td><span class="css-ref">--jf-navbar-link-hover-color</span></td><td>contrast-picked</td><td>Top-level link text on hover / focus.</td></tr>
         <tr><td><span class="css-ref">--jf-navbar-link-hover-bg-color</span></td><td><span class="variable-ref">$navbar-link-hover-bg-color</span></td><td>Top-level link background on hover / focus.</td></tr>
-        <tr><td><span class="css-ref">--jf-navbar-link-hover-weight</span></td><td><span class="variable-ref">$navbar-link-hover-weight</span></td><td>Top-level link weight on hover.</td></tr>
+        <tr><td><span class="css-ref">--jf-navbar-link-hover-weight</span></td><td><span class="css-ref">--jf-navbar-font-weight</span></td><td>Link weight on hover. Changing it reflows the bar unless the face is variable.</td></tr>
         <tr><td><span class="css-ref">--jf-navbar-link-border</span></td><td><span class="variable-ref">$navbar-link-border</span></td><td>Divider between top-level links.</td></tr>
         <tr><td><span class="css-ref">--jf-navbar-sublink-color</span></td><td>contrast-picked</td><td>Submenu link text.</td></tr>
         <tr><td><span class="css-ref">--jf-navbar-sublink-bg-color</span></td><td><span class="variable-ref">$navbar-sublink-bg-color</span></td><td>Submenu panel background.</td></tr>

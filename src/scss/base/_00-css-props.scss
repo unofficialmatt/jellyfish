@@ -122,13 +122,13 @@
   @include select-bg();
 
   #{token-name("navbar-bg-color")}: #{$navbar-bg-color};
-  #{token-name("navbar-link-color")}: #{get-on-color($navbar-link-bg-color)};
-  #{token-name("navbar-link-bg-color")}: #{$navbar-link-bg-color};
+  #{token-name("navbar-link-color")}: #{get-on-color($navbar-bg-color)};
+  #{token-name("navbar-link-bg-color")}: #{token(navbar-bg-color)};
   #{token-name("navbar-link-hover-color")}: #{get-on-color(
       $navbar-link-hover-bg-color
     )};
   #{token-name("navbar-link-hover-bg-color")}: #{$navbar-link-hover-bg-color};
-  #{token-name("navbar-link-hover-weight")}: #{$navbar-link-hover-weight};
+  #{token-name("navbar-link-hover-weight")}: #{token(navbar-font-weight)};
   #{token-name("navbar-link-border")}: #{$navbar-link-border};
   #{token-name("navbar-sublink-color")}: #{get-on-color(
       $navbar-sublink-bg-color

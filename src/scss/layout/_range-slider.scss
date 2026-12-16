@@ -1,8 +1,8 @@
 // Styling Cross-Browser Compatible Range Inputs with Sass
-// Github: https://github.com/darlanrod/input-range-sass
+// Github: https://github.com/darlanrod/input-range-scss
 // Author: Darlan Rod https://github.com/darlanrod
-// Version 1.5.2
-// MIT License
+// Version 1.5.2, modified
+// MIT License, Copyright (c) 2016-2025 Darlan Rod
 
 @mixin input-range-shadow($shadow-size, $shadow-blur, $shadow-color) {
   box-shadow: $shadow-size $shadow-blur $shadow-color;
@@ -95,6 +95,8 @@
   }
 
   &:disabled {
+    opacity: 0.5;
+
     &::-webkit-slider-thumb,
     &::-moz-range-thumb,
     &::-webkit-slider-runnable-track {
