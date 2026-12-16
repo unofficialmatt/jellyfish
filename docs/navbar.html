@@ -168,7 +168,10 @@
       <tr><th scope="row"><span class="css-ref">.navbar-start</span> / <span class="css-ref">.navbar-end</span></th><td>Optional wrappers to split the menu left / right on wide screens.</td></tr>
       <tr><th scope="row"><span class="css-ref">.navbar-item</span></th><td>A vertically-centred item (link, text, button&hellip;) placed directly in the bar.</td></tr>
       <tr><th scope="row"><span class="css-ref">li.has-children</span></th><td>A list item that contains a nested <span class="code-ref">&lt;ul&gt;</span> submenu. Adds the arrow and drop-down on wide screens.</td></tr>
-      <tr><th scope="row"><span class="css-ref">.submenu-toggle</span></th><td>The arrow button beside a parent link in the slide-in menu. <span class="code-ref">navbar.js</span> adds one for every submenu, so don't write it yourself.</td></tr>
+      <tr><th scope="row"><span class="css-ref">.submenu-toggle</span></th><td>The button that opens a submenu, or a panel in a <a href="#mega-menu">mega menu</a>. <span class="code-ref">navbar.js</span> adds one for every submenu, unless your markup already has a button after the link.</td></tr>
+      <tr><th scope="row"><span class="css-ref">.is-mega-menu</span></th><td>On <span class="css-ref">.navbar</span>. Submenus become <a href="#mega-menu">full-width panels</a> on wide screens.</td></tr>
+      <tr><th scope="row"><span class="css-ref">div.submenu</span></th><td>A mega menu panel that holds more than a list. Goes where the submenu's <span class="code-ref">&lt;ul&gt;</span> would.</td></tr>
+      <tr><th scope="row"><span class="css-ref">.has-drill-down</span></th><td>On <span class="css-ref">.navbar-menu</span>. The slide-in menu shows <a href="#drill-down">one section at a time</a>.</td></tr>
       <tr><th scope="row"><span class="css-ref">.hide-above-nav</span> / <span class="css-ref">.hide-below-nav</span></th><td>Show an element only in the collapsed / expanded state.</td></tr>
     </tbody>
   </table>
@@ -180,15 +183,31 @@
     <caption class="screen-reader-text">Navbar keyboard interaction</caption>
     <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
     <tbody>
-      <tr><th scope="row"><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></th><td>Move through links. Tabbing out of the slide-in menu closes it. On wide screens a submenu opens while any link inside it has focus (<span class="code-ref">:focus-within</span>).</td></tr>
+      <tr><th scope="row"><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></th><td>Move through links. Tabbing out of the slide-in menu closes it. Tabbing out of an open drop-down closes it.</td></tr>
       <tr><th scope="row"><kbd>Enter</kbd></th><td>Follow the focused link, or open or close a submenu from its arrow button. <kbd>Space</kbd> works on the button too.</td></tr>
-      <tr><th scope="row"><kbd>Esc</kbd></th><td>Close the slide-in menu and return focus to the hamburger.</td></tr>
+      <tr><th scope="row"><kbd>Esc</kbd></th><td>Close the slide-in menu and return focus to the hamburger, or close the open submenu or mega menu panel and return focus to its button.</td></tr>
     </tbody>
   </table>
 </div>
 
 <div class="section is-tight bg-base">
-  <h2 class="h3">Example</h2>
+  <h2 class="h3" id="menu-types">Menu types</h2>
+  <p>Two classes, used together or apart. One changes wide screens, the other changes the slide-in menu. The examples below all have the same links, so you can compare them; narrow your window to see the slide-in menus.</p>
+  <p>Some parents have a page of their own and some don't, so you can compare those too. <strong>Species</strong>, <strong>Box jellyfish</strong> and <strong>Sea wasp</strong> link to other pages of these docs, so inside a submenu, the word and the arrow do different things. <strong>Habitats</strong> and <strong>True jellyfish</strong> have no page, so both open the submenu.</p>
+  <table class="is-responsive has-border">
+    <caption class="screen-reader-text">Menu types</caption>
+    <thead><tr><th scope="col">Menu</th><th scope="col">Classes</th><th scope="col">Wide screens</th><th scope="col">Slide-in menu</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="#regular">Regular</a></th><td>None</td><td>Drop-downs</td><td>Submenus open in place</td></tr>
+      <tr><th scope="row"><a href="#drill-down">Regular with drill-down</a></th><td><span class="css-ref">.has-drill-down</span></td><td>Drop-downs</td><td>One section at a time</td></tr>
+      <tr><th scope="row"><a href="#mega-menu">Mega menu</a></th><td><span class="css-ref">.is-mega-menu</span></td><td>Full-width panels</td><td>Submenus open in place</td></tr>
+      <tr><th scope="row"><a href="#mega-drill-down">Mega menu with drill-down</a></th><td>Both</td><td>Full-width panels</td><td>One section at a time</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="regular">Regular menu</h2>
   <pre class="language-markup"><code><!--
     <nav class="navbar" aria-label="Main">
       <div class="container">
@@ -225,48 +244,725 @@
       </div>
     </nav>
     --></code></pre>
-  <nav class="navbar mb" aria-label="Example">
-    <div class="container">
-      <div class="navbar-brand">
+<nav class="navbar mb" aria-label="Regular menu example">
+  <div class="container">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" width="40"></a>
+      <button type="button" class="hamburger" popovertarget="nb1" aria-label="Menu"></button>
+    </div>
+    <div id="nb1" class="navbar-menu " popover>
+      <div class="panel-header">
         <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" width="40"></a>
-        <button type="button" class="hamburger" popovertarget="nb1" aria-label="Menu"></button>
+        <button type="button" class="panel-close" popovertarget="nb1" popovertargetaction="hide" aria-label="Close menu" autofocus></button>
       </div>
-      <div id="nb1" class="navbar-menu" popover>
-        <div class="panel-header">
-          <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" width="40"></a>
-          <button type="button" class="panel-close" popovertarget="nb1" popovertargetaction="hide" aria-label="Close menu" autofocus></button>
-        </div>
-        <div class="navbar-start">
-          <ul>
-            <li><a href="#" aria-current="page">Home</a></li>
-            <li class="has-children"><a href="./navbar.html">Species</a>
-              <ul>
-                <li><a href="#">Box jellyfish</a></li>
-                <li><a href="#">Moon jellyfish</a></li>
-                <li class="has-children"><a href="#">Rhizostomae</a>
-                  <ul>
-                    <li><a href="#">Cassiopea</a></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-            <li><a href="#">About</a></li>
-          </ul>
-        </div>
-        <div class="navbar-end">
-          <a class="button primary small" href="#">Contact</a>
-        </div>
+      <div class="navbar-start">
+        <ul>
+          <li><a href="./getting-started.html">Home</a></li>
+          <li class="has-children"><a href="./cards.html">Species</a>
+            <ul>
+              <li><a href="./cards.html">All species</a></li>
+              <li class="has-children"><a href="./buttons.html">Box jellyfish</a>
+                <ul>
+                  <li class="has-children"><a href="./chips.html">Sea wasp</a>
+                    <ul>
+                      <li><a href="./callouts.html">Australian sea wasp</a></li>
+                      <li><a href="./accordions.html">Bonaire banded box</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="./tables.html">Irukandji</a></li>
+                  <li><a href="./forms.html">Four-handed box</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">True jellyfish</a>
+                <ul>
+                  <li><a href="#">Moon</a></li>
+                  <li><a href="#">Compass</a></li>
+                  <li><a href="#">Lion's mane</a></li>
+                  <li class="has-children"><a href="#">Upside-down</a>
+                    <ul>
+                      <li><a href="#">Cassiopea andromeda</a></li>
+                      <li><a href="#">Cassiopea xamachana</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="#">Barrel</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="./typography.html">Stalked jellyfish</a>
+                <ul>
+                  <li><a href="./media.html">Kaleidoscope</a></li>
+                  <li><a href="#">Goblet</a></li>
+                  <li><a href="#">Horned</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Hydrozoans</a>
+                <ul>
+                  <li><a href="#">Portuguese man o' war</a></li>
+                  <li><a href="#">By-the-wind sailor</a></li>
+                  <li><a href="#">Crystal jelly</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="has-children"><a href="#">Habitats</a>
+            <ul>
+              <li class="has-children"><a href="./utilities.html">Coastal waters</a>
+                <ul>
+                  <li><a href="#">Estuaries</a></li>
+                  <li><a href="#">Mangroves</a></li>
+                  <li><a href="#">Coral reefs</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Open ocean</a>
+                <ul>
+                  <li><a href="#">Sunlight zone</a></li>
+                  <li><a href="#">Twilight zone</a></li>
+                  <li><a href="#">Midnight zone</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Polar seas</a>
+                <ul>
+                  <li><a href="#">Arctic</a></li>
+                  <li><a href="#">Antarctic</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="has-children"><a href="./progress.html">Life cycle</a>
+            <ul>
+              <li><a href="./grid.html">Polyp</a></li>
+              <li><a href="#">Strobila</a></li>
+              <li><a href="#">Ephyra</a></li>
+              <li><a href="#">Medusa</a></li>
+            </ul>
+          </li>
+
+
+          <li class="has-children"><a href="#">Visit</a>
+            <ul>
+              <li><a href="./overlays.html">Opening times</a></li>
+              <li><a href="#">Getting here</a></li>
+              <li><a href="#">Group visits</a></li>
+            </ul>
+          </li>
+
+          <li><a href="./whats-new.html">About</a></li>
+        </ul>
+      </div>
+      <div class="navbar-end">
+        <a class="button primary small" href="#">Contact</a>
       </div>
     </div>
-  </nav>
-  <p>Submenus nest to any depth &mdash; put <span class="css-ref">.has-children</span> on every parent <span class="code-ref">&lt;li&gt;</span>. On wide screens the first level drops down, deeper levels fly out sideways; in the slide-in menu they open in place, from an arrow button beside the link.</p>
+  </div>
+</nav>
+
+  <p>Submenus nest to any depth &mdash; put <span class="css-ref">.has-children</span> on every parent <span class="code-ref">&lt;li&gt;</span>. Each gets an arrow button beside its link, which opens the submenu in place; the link still goes to its own page. On wide screens the first level is a drop-down that opens on hover, so a mouse click anywhere on the item follows the link; its arrow is a button for keyboards and touch. Only one submenu is open at a time. A drop-down that would run off the edge of the screen lines up with the end of its item instead.</p>
+  <p>Hovering waits a tenth of a second before opening the first drop-down, so a mouse crossing the bar doesn't open everything it passes. Clicking a parent that has no page keeps its drop-down open after the mouse leaves.</p>
   <ul>
     <li><span class="code-ref">popovertarget="id"</span> on the hamburger opens the menu, and the browser handles <span class="code-ref">aria-expanded</span>, <kbd>Esc</kbd>, a tap outside, and returning focus. It works without JavaScript (submenus are then always open), and the hamburger can go anywhere in your header.</li>
     <li><span class="code-ref">autofocus</span> moves focus to the close button when the menu opens, because the menu covers the hamburger.</li>
     <li><span class="code-ref">navbar.js</span> adds the rest: the submenu buttons, and closing the menu when focus leaves, the window gets wider, or someone follows a link to a section of the same page. It also removes <span class="code-ref">popover</span> while the menu is part of the bar, so always write the attribute in your markup.</li>
-    <li>Every parent link goes to its own page. If it has no page (<span class="code-ref">href</span> is <span class="code-ref">#</span>, empty or missing), tapping it opens the submenu too.</li>
+    <li>Every parent link goes to its own page. If it has no page (<span class="code-ref">href</span> is <span class="code-ref">#</span>, empty or missing), clicking it opens the submenu too.</li>
     <li>For a hamburger with visible text, drop the <span class="code-ref">aria-label</span> and put <span class="code-ref">&lt;span class="hamburger-label"&gt;Menu&lt;/span&gt;</span> inside the button.</li>
   </ul>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="drill-down">Regular menu with drill-down</h2>
+  <p>Add <span class="css-ref">.has-drill-down</span> to <span class="css-ref">.navbar-menu</span>. In the slide-in menu, opening a submenu replaces the list with that section, and its button becomes the way back. Everything below is listed in full, indented from the fourth level. Wide screens don't change.</p>
+  <pre class="language-markup"><code><!--
+    <div id="navbar-menu" class="navbar-menu has-drill-down" popover>
+    --></code></pre>
+<nav class="navbar mb" aria-label="Regular menu with drill-down example">
+  <div class="container">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" width="40"></a>
+      <button type="button" class="hamburger" popovertarget="nb2" aria-label="Menu"></button>
+    </div>
+    <div id="nb2" class="navbar-menu has-drill-down" popover>
+      <div class="panel-header">
+        <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" width="40"></a>
+        <button type="button" class="panel-close" popovertarget="nb2" popovertargetaction="hide" aria-label="Close menu" autofocus></button>
+      </div>
+      <div class="navbar-start">
+        <ul>
+          <li><a href="./getting-started.html">Home</a></li>
+          <li class="has-children"><a href="./cards.html">Species</a>
+            <ul>
+              <li><a href="./cards.html">All species</a></li>
+              <li class="has-children"><a href="./buttons.html">Box jellyfish</a>
+                <ul>
+                  <li class="has-children"><a href="./chips.html">Sea wasp</a>
+                    <ul>
+                      <li><a href="./callouts.html">Australian sea wasp</a></li>
+                      <li><a href="./accordions.html">Bonaire banded box</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="./tables.html">Irukandji</a></li>
+                  <li><a href="./forms.html">Four-handed box</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">True jellyfish</a>
+                <ul>
+                  <li><a href="#">Moon</a></li>
+                  <li><a href="#">Compass</a></li>
+                  <li><a href="#">Lion's mane</a></li>
+                  <li class="has-children"><a href="#">Upside-down</a>
+                    <ul>
+                      <li><a href="#">Cassiopea andromeda</a></li>
+                      <li><a href="#">Cassiopea xamachana</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="#">Barrel</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="./typography.html">Stalked jellyfish</a>
+                <ul>
+                  <li><a href="./media.html">Kaleidoscope</a></li>
+                  <li><a href="#">Goblet</a></li>
+                  <li><a href="#">Horned</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Hydrozoans</a>
+                <ul>
+                  <li><a href="#">Portuguese man o' war</a></li>
+                  <li><a href="#">By-the-wind sailor</a></li>
+                  <li><a href="#">Crystal jelly</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="has-children"><a href="#">Habitats</a>
+            <ul>
+              <li class="has-children"><a href="./utilities.html">Coastal waters</a>
+                <ul>
+                  <li><a href="#">Estuaries</a></li>
+                  <li><a href="#">Mangroves</a></li>
+                  <li><a href="#">Coral reefs</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Open ocean</a>
+                <ul>
+                  <li><a href="#">Sunlight zone</a></li>
+                  <li><a href="#">Twilight zone</a></li>
+                  <li><a href="#">Midnight zone</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Polar seas</a>
+                <ul>
+                  <li><a href="#">Arctic</a></li>
+                  <li><a href="#">Antarctic</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="has-children"><a href="./progress.html">Life cycle</a>
+            <ul>
+              <li><a href="./grid.html">Polyp</a></li>
+              <li><a href="#">Strobila</a></li>
+              <li><a href="#">Ephyra</a></li>
+              <li><a href="#">Medusa</a></li>
+            </ul>
+          </li>
+
+
+          <li class="has-children"><a href="#">Visit</a>
+            <ul>
+              <li><a href="./overlays.html">Opening times</a></li>
+              <li><a href="#">Getting here</a></li>
+              <li><a href="#">Group visits</a></li>
+            </ul>
+          </li>
+
+          <li><a href="./whats-new.html">About</a></li>
+        </ul>
+      </div>
+      <div class="navbar-end">
+        <a class="button primary small" href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <p>The menu starts from the top each time it opens.</p>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="mega-menu">Mega menu</h2>
+  <p>Add <span class="css-ref">.is-mega-menu</span> to the navbar. On wide screens each submenu opens as a panel across the full width of the bar, with one column per second-level item. The slide-in menu doesn't change.</p>
+  <pre class="language-markup"><code><!--
+    <nav class="navbar is-mega-menu" aria-label="Main">
+      …
+      <ul>
+        <li class="has-children"><a href="/species">Species</a>
+          <ul>
+            <li><a href="/species">All species</a></li>
+            <li class="has-children"><a href="/species/box">Box jellyfish</a>
+              <ul>
+                <li><a href="/species/box/sea-wasp">Sea wasp</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li class="has-children"><a href="/visit">Visit</a>
+          <div class="submenu">
+            Anything: lists, a .grid, a card…
+          </div>
+        </li>
+      </ul>
+      …
+    </nav>
+    --></code></pre>
+<nav class="navbar is-mega-menu mb" aria-label="Mega menu example">
+  <div class="container">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" width="40"></a>
+      <button type="button" class="hamburger" popovertarget="nb3" aria-label="Menu"></button>
+    </div>
+    <div id="nb3" class="navbar-menu " popover>
+      <div class="panel-header">
+        <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" width="40"></a>
+        <button type="button" class="panel-close" popovertarget="nb3" popovertargetaction="hide" aria-label="Close menu" autofocus></button>
+      </div>
+      <div class="navbar-start">
+        <ul>
+          <li><a href="./getting-started.html">Home</a></li>
+          <li class="has-children"><a href="./cards.html">Species</a>
+            <ul>
+              <li><a href="./cards.html">All species</a></li>
+              <li class="has-children"><a href="./buttons.html">Box jellyfish</a>
+                <ul>
+                  <li class="has-children"><a href="./chips.html">Sea wasp</a>
+                    <ul>
+                      <li><a href="./callouts.html">Australian sea wasp</a></li>
+                      <li><a href="./accordions.html">Bonaire banded box</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="./tables.html">Irukandji</a></li>
+                  <li><a href="./forms.html">Four-handed box</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">True jellyfish</a>
+                <ul>
+                  <li><a href="#">Moon</a></li>
+                  <li><a href="#">Compass</a></li>
+                  <li><a href="#">Lion's mane</a></li>
+                  <li class="has-children"><a href="#">Upside-down</a>
+                    <ul>
+                      <li><a href="#">Cassiopea andromeda</a></li>
+                      <li><a href="#">Cassiopea xamachana</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="#">Barrel</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="./typography.html">Stalked jellyfish</a>
+                <ul>
+                  <li><a href="./media.html">Kaleidoscope</a></li>
+                  <li><a href="#">Goblet</a></li>
+                  <li><a href="#">Horned</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Hydrozoans</a>
+                <ul>
+                  <li><a href="#">Portuguese man o' war</a></li>
+                  <li><a href="#">By-the-wind sailor</a></li>
+                  <li><a href="#">Crystal jelly</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="has-children"><a href="#">Habitats</a>
+            <ul>
+              <li class="has-children"><a href="./utilities.html">Coastal waters</a>
+                <ul>
+                  <li><a href="#">Estuaries</a></li>
+                  <li><a href="#">Mangroves</a></li>
+                  <li><a href="#">Coral reefs</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Open ocean</a>
+                <ul>
+                  <li><a href="#">Sunlight zone</a></li>
+                  <li><a href="#">Twilight zone</a></li>
+                  <li><a href="#">Midnight zone</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Polar seas</a>
+                <ul>
+                  <li><a href="#">Arctic</a></li>
+                  <li><a href="#">Antarctic</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="has-children"><a href="./progress.html">Life cycle</a>
+            <ul>
+              <li><a href="./grid.html">Polyp</a></li>
+              <li><a href="#">Strobila</a></li>
+              <li><a href="#">Ephyra</a></li>
+              <li><a href="#">Medusa</a></li>
+            </ul>
+          </li>
+
+          <li class="has-children"><a href="#">Visit</a>
+            <div class="submenu">
+              <div class="grid">
+                <ul class="col sm-12 lg-4">
+                  <li><a href="./overlays.html">Opening times</a></li>
+                  <li><a href="#">Getting here</a></li>
+                  <li><a href="#">Group visits</a></li>
+                </ul>
+                <div class="col sm-12 lg-8">
+                  <h3 class="h5">Night at the aquarium</h3>
+                  <p>See the moon jellies glow after dark, every Friday in winter.</p>
+                  <a class="button primary small" href="#">Book tickets</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+
+          <li><a href="./whats-new.html">About</a></li>
+        </ul>
+      </div>
+      <div class="navbar-end">
+        <a class="button primary small" href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <ul>
+    <li><strong>Clicking a parent opens its panel</strong>, on the word or the arrow. Clicking it again, clicking elsewhere, tabbing out or pressing <kbd>Esc</kbd> closes it. One panel is open at a time.</li>
+    <li><strong>Link to the parent page inside the panel</strong>, like &ldquo;All species&rdquo; here. On wide screens the parent itself only opens the panel; in the slide-in menu it still goes to its page.</li>
+    <li>For more than a list, use <span class="code-ref">&lt;div class="submenu"&gt;</span> in place of the <span class="code-ref">&lt;ul&gt;</span>. Only links in lists get the menu's link styles, so cards and buttons look as they do anywhere else.</li>
+    <li>Panels are positioned against the nearest positioned ancestor of the menu, which is <span class="css-ref">.navbar</span>. To line them up with something wider, set <span class="code-ref">position: static</span> on <span class="css-ref">.navbar</span> and <span class="code-ref">position: relative</span> on that element.</li>
+    <li>Without JavaScript, panels open on hover and focus.</li>
+  </ul>
+  <h3 class="h4" id="marker">A moving marker</h3>
+  <p>The menu here sits in a narrow region, but its panels are as wide as the whole header. The marker slides to whichever item is open.</p>
+  <div class="demo-header">
+    <div class="demo-region">This takes up space in the navbar</div>
+<nav class="navbar is-mega-menu" aria-label="Mega menu with a marker example">
+  <div class="container">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" width="40"></a>
+      <button type="button" class="hamburger" popovertarget="nb5" aria-label="Menu"></button>
+    </div>
+    <div id="nb5" class="navbar-menu " popover>
+      <div class="panel-header">
+        <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" width="40"></a>
+        <button type="button" class="panel-close" popovertarget="nb5" popovertargetaction="hide" aria-label="Close menu" autofocus></button>
+      </div>
+      <div class="navbar-start">
+        <ul>
+          <li><a href="./getting-started.html">Home</a></li>
+          <li class="has-children"><a href="./cards.html">Species</a>
+            <ul>
+              <li><a href="./cards.html">All species</a></li>
+              <li class="has-children"><a href="./buttons.html">Box jellyfish</a>
+                <ul>
+                  <li class="has-children"><a href="./chips.html">Sea wasp</a>
+                    <ul>
+                      <li><a href="./callouts.html">Australian sea wasp</a></li>
+                      <li><a href="./accordions.html">Bonaire banded box</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="./tables.html">Irukandji</a></li>
+                  <li><a href="./forms.html">Four-handed box</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">True jellyfish</a>
+                <ul>
+                  <li><a href="#">Moon</a></li>
+                  <li><a href="#">Compass</a></li>
+                  <li><a href="#">Lion's mane</a></li>
+                  <li class="has-children"><a href="#">Upside-down</a>
+                    <ul>
+                      <li><a href="#">Cassiopea andromeda</a></li>
+                      <li><a href="#">Cassiopea xamachana</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="#">Barrel</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="./typography.html">Stalked jellyfish</a>
+                <ul>
+                  <li><a href="./media.html">Kaleidoscope</a></li>
+                  <li><a href="#">Goblet</a></li>
+                  <li><a href="#">Horned</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Hydrozoans</a>
+                <ul>
+                  <li><a href="#">Portuguese man o' war</a></li>
+                  <li><a href="#">By-the-wind sailor</a></li>
+                  <li><a href="#">Crystal jelly</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="has-children"><a href="#">Habitats</a>
+            <ul>
+              <li class="has-children"><a href="./utilities.html">Coastal waters</a>
+                <ul>
+                  <li><a href="#">Estuaries</a></li>
+                  <li><a href="#">Mangroves</a></li>
+                  <li><a href="#">Coral reefs</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Open ocean</a>
+                <ul>
+                  <li><a href="#">Sunlight zone</a></li>
+                  <li><a href="#">Twilight zone</a></li>
+                  <li><a href="#">Midnight zone</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Polar seas</a>
+                <ul>
+                  <li><a href="#">Arctic</a></li>
+                  <li><a href="#">Antarctic</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="has-children"><a href="./progress.html">Life cycle</a>
+            <ul>
+              <li><a href="./grid.html">Polyp</a></li>
+              <li><a href="#">Strobila</a></li>
+              <li><a href="#">Ephyra</a></li>
+              <li><a href="#">Medusa</a></li>
+            </ul>
+          </li>
+
+          <li class="has-children"><a href="#">Visit</a>
+            <div class="submenu">
+              <div class="grid">
+                <ul class="col sm-12 lg-4">
+                  <li><a href="./overlays.html">Opening times</a></li>
+                  <li><a href="#">Getting here</a></li>
+                  <li><a href="#">Group visits</a></li>
+                </ul>
+                <div class="col sm-12 lg-8">
+                  <h3 class="h5">Night at the aquarium</h3>
+                  <p>See the moon jellies glow after dark, every Friday in winter.</p>
+                  <a class="button primary small" href="#">Book tickets</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+
+          <li><a href="./whats-new.html">About</a></li>
+        </ul>
+      </div>
+      <div class="navbar-end">
+        <a class="button primary small" href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  </div>
+  <script>
+    document.addEventListener("jfSubmenuOpened", (e) => {
+      const { button, submenu } = e.detail;
+      const header = submenu.offsetParent;
+      if (!header?.matches(".demo-header")) return;
+      const item = button.getBoundingClientRect();
+      const x = item.left + item.width / 2 - header.getBoundingClientRect().left;
+      header.style.setProperty("--marker-x", `${x}px`);
+    });
+  </script>
+  <p>The script only says where the open item is. The CSS does the rest:</p>
+  <pre class="language-javascript"><code>
+    document.addEventListener("jfSubmenuOpened", (e) => {
+      const { button, submenu } = e.detail;
+      const header = submenu.offsetParent; // Whatever the panel is as wide as
+      if (!header?.matches(".site-header")) return;
+      const item = button.getBoundingClientRect();
+      const x = item.left + item.width / 2 - header.getBoundingClientRect().left;
+      header.style.setProperty("--marker-x", `${x}px`);
+    });
+  </code></pre>
+  <pre class="language-scss"><code>
+    @include above($nav-expands) {
+      .site-header {
+        position: relative; // Panels are as wide as this…
+      }
+      .site-header .navbar {
+        position: static; // …instead of the navbar
+
+        &::after {
+          content: "";
+          position: absolute;
+          inset-block-start: 100%;
+          left: var(--marker-x, 50%);
+          z-index: 6; // Panels are 5
+          inline-size: get-size(1.5);
+          block-size: get-size(0.75);
+          translate: -50% 0;
+          background-color: token(navbar-link-hover-bg-color);
+          clip-path: polygon(0 0, 100% 0, 50% 100%);
+          pointer-events: none;
+          opacity: 0;
+        }
+        &:has(.submenu-toggle[aria-expanded="true"])::after {
+          opacity: 1;
+          // The delay hides the move when the first panel opens
+          transition:
+            left token(transition),
+            opacity token(transition) token(duration-base);
+        }
+      }
+    }
+  </code></pre>
+  <p>If it doesn't need to slide, skip the script and draw the marker on <span class="code-ref">.submenu-toggle[aria-expanded="true"]::after</span>. The button covers its item, so it's already in the right place.</p>
+  <h3 class="h4" id="events">Events</h3>
+  <p><span class="code-ref">jfSubmenuOpened</span> and <span class="code-ref">jfSubmenuClosed</span> fire on <span class="code-ref">document</span> whenever a submenu opens or closes, in every type of menu: by click, keyboard, hover, <kbd>Esc</kbd>, or because another one opened.</p>
+  <pre class="language-javascript"><code>
+    document.addEventListener("jfSubmenuOpened", (e) => {
+      e.detail; // { menu, button, submenu }, all elements
+    });
+  </code></pre>
+  <p>For the slide-in menu itself, listen for the browser's own <span class="code-ref">toggle</span> event on <span class="css-ref">.navbar-menu</span>.</p>
+  <h3 class="h4">Making it your own</h3>
+  <ul>
+    <li><strong>Style the open state</strong> &mdash; <span class="code-ref">.submenu-toggle[aria-expanded="true"]</span> is the only thing that says a panel is open. For its item, use <span class="code-ref">li:has(> .submenu-toggle[aria-expanded="true"])</span>.</li>
+    <li><strong>Handle a click yourself</strong> &mdash; call <span class="code-ref">event.preventDefault()</span> in your own listener on the menu and <span class="code-ref">navbar.js</span> leaves that click alone.</li>
+    <li><strong>Replace a button</strong> &mdash; put your own <span class="code-ref">&lt;button&gt;</span> straight after the link and none is added. Give it <span class="css-ref">.submenu-toggle</span>, <span class="code-ref">aria-expanded="false"</span> and an <span class="code-ref">aria-label</span> to keep the behaviour, or leave the class off to write your own.</li>
+    <li><strong>Leave it out</strong> &mdash; set <span class="variable-ref">$generate-mega-menu</span> to <span class="code-ref">false</span> and build your own from scratch.</li>
+  </ul>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="mega-drill-down">Mega menu with drill-down</h2>
+  <p>Both classes: panels on wide screens, one section at a time in the slide-in menu.</p>
+  <pre class="language-markup"><code><!--
+    <nav class="navbar is-mega-menu" aria-label="Main">
+      …
+      <div id="navbar-menu" class="navbar-menu has-drill-down" popover>
+    --></code></pre>
+<nav class="navbar is-mega-menu mb" aria-label="Mega menu with drill-down example">
+  <div class="container">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" width="40"></a>
+      <button type="button" class="hamburger" popovertarget="nb4" aria-label="Menu"></button>
+    </div>
+    <div id="nb4" class="navbar-menu has-drill-down" popover>
+      <div class="panel-header">
+        <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" width="40"></a>
+        <button type="button" class="panel-close" popovertarget="nb4" popovertargetaction="hide" aria-label="Close menu" autofocus></button>
+      </div>
+      <div class="navbar-start">
+        <ul>
+          <li><a href="./getting-started.html">Home</a></li>
+          <li class="has-children"><a href="./cards.html">Species</a>
+            <ul>
+              <li><a href="./cards.html">All species</a></li>
+              <li class="has-children"><a href="./buttons.html">Box jellyfish</a>
+                <ul>
+                  <li class="has-children"><a href="./chips.html">Sea wasp</a>
+                    <ul>
+                      <li><a href="./callouts.html">Australian sea wasp</a></li>
+                      <li><a href="./accordions.html">Bonaire banded box</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="./tables.html">Irukandji</a></li>
+                  <li><a href="./forms.html">Four-handed box</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">True jellyfish</a>
+                <ul>
+                  <li><a href="#">Moon</a></li>
+                  <li><a href="#">Compass</a></li>
+                  <li><a href="#">Lion's mane</a></li>
+                  <li class="has-children"><a href="#">Upside-down</a>
+                    <ul>
+                      <li><a href="#">Cassiopea andromeda</a></li>
+                      <li><a href="#">Cassiopea xamachana</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="#">Barrel</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="./typography.html">Stalked jellyfish</a>
+                <ul>
+                  <li><a href="./media.html">Kaleidoscope</a></li>
+                  <li><a href="#">Goblet</a></li>
+                  <li><a href="#">Horned</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Hydrozoans</a>
+                <ul>
+                  <li><a href="#">Portuguese man o' war</a></li>
+                  <li><a href="#">By-the-wind sailor</a></li>
+                  <li><a href="#">Crystal jelly</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="has-children"><a href="#">Habitats</a>
+            <ul>
+              <li class="has-children"><a href="./utilities.html">Coastal waters</a>
+                <ul>
+                  <li><a href="#">Estuaries</a></li>
+                  <li><a href="#">Mangroves</a></li>
+                  <li><a href="#">Coral reefs</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Open ocean</a>
+                <ul>
+                  <li><a href="#">Sunlight zone</a></li>
+                  <li><a href="#">Twilight zone</a></li>
+                  <li><a href="#">Midnight zone</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Polar seas</a>
+                <ul>
+                  <li><a href="#">Arctic</a></li>
+                  <li><a href="#">Antarctic</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="has-children"><a href="./progress.html">Life cycle</a>
+            <ul>
+              <li><a href="./grid.html">Polyp</a></li>
+              <li><a href="#">Strobila</a></li>
+              <li><a href="#">Ephyra</a></li>
+              <li><a href="#">Medusa</a></li>
+            </ul>
+          </li>
+
+          <li class="has-children"><a href="#">Visit</a>
+            <div class="submenu">
+              <div class="grid">
+                <ul class="col sm-12 lg-4">
+                  <li><a href="./overlays.html">Opening times</a></li>
+                  <li><a href="#">Getting here</a></li>
+                  <li><a href="#">Group visits</a></li>
+                </ul>
+                <div class="col sm-12 lg-8">
+                  <h3 class="h5">Night at the aquarium</h3>
+                  <p>See the moon jellies glow after dark, every Friday in winter.</p>
+                  <a class="button primary small" href="#">Book tickets</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+
+          <li><a href="./whats-new.html">About</a></li>
+        </ul>
+      </div>
+      <div class="navbar-end">
+        <a class="button primary small" href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
 </div>
 
 <div class="section is-tight bg-soft">
@@ -286,6 +982,8 @@
       <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
       <tbody>
         <tr><td><span class="variable-ref">$generate-navbar</span></td><td><span class="code-ref">true</span></td><td>Emit the navbar CSS at all.</td></tr>
+        <tr><td><span class="variable-ref">$generate-mega-menu</span></td><td><span class="code-ref">true</span></td><td>Emit the <span class="css-ref">.is-mega-menu</span> CSS.</td></tr>
+        <tr><td><span class="variable-ref">$mega-menu-columns</span></td><td><span class="code-ref">4</span></td><td>Columns in a mega menu panel that's a <span class="code-ref">&lt;ul&gt;</span> &rarr; <span class="css-ref">--jf-mega-menu-columns</span>.</td></tr>
         <tr><td><span class="variable-ref">$nav-expands</span></td><td><span class="code-ref">1200px</span></td><td>Width at which the menu becomes part of the bar.</td></tr>
         <tr><td><span class="variable-ref">$navbar-family</span></td><td><span class="code-ref">primary</span></td><td>Palette family the bar is branded from. Everything below defaults off it.</td></tr>
         <tr><td><span class="variable-ref">$navbar-bg-color</span></td><td><span class="code-ref">get-color($navbar-family)</span></td><td>Bar background &rarr; <span class="css-ref">--jf-navbar-bg-color</span>. Link text is contrast-picked from this.</td></tr>
@@ -305,8 +1003,7 @@
         <tr><td><span class="variable-ref">$navbar-sublink-font-size</span></td><td><span class="code-ref">token(font-size-md)</span></td><td>Submenu link text size below the breakpoint.</td></tr>
         <tr><td><span class="variable-ref">$navbar-sublink-font-size-expanded</span></td><td><span class="code-ref">token(font-size-sm)</span></td><td>Submenu link text size above the breakpoint.</td></tr>
         <tr><td><span class="variable-ref">$navbar-dropdown-width</span></td><td><span class="code-ref">get-size(16)</span> (256px)</td><td>Width of an expanded submenu panel &rarr; <span class="css-ref">--jf-navbar-dropdown-width</span>.</td></tr>
-        <tr><td><span class="variable-ref">$navbar-dropdown-anchors-right-after</span></td><td><span class="code-ref">3</span></td><td>Submenus on the <em>n</em>th top-level item and beyond open to the inline-start instead of the end, so a menu near the edge of the bar does not run off-screen.</td></tr>
-        <tr><td><span class="variable-ref">$submenu-toggle-icon-svg</span></td><td>a chevron</td><td>An SVG data URI for the submenu arrow, at every size. Draw it pointing down; it turns to face the submenu.</td></tr>
+        <tr><td><span class="variable-ref">$submenu-toggle-icon-svg</span></td><td>a chevron</td><td>An SVG data URI for the submenu arrow, at every size. Draw it pointing down; it flips when the submenu is open.</td></tr>
         <tr><td><span class="variable-ref">$hamburger-size</span></td><td><span class="code-ref">get-size(1.5)</span> (24px)</td><td>The hamburger icon. The button fills the height of the bar.</td></tr>
         <tr><td><span class="variable-ref">$hamburger-icon-svg</span></td><td>three lines</td><td>An SVG data URI. Takes the link colour. To change one button, set <span class="css-ref">--jf-icon</span> on it.</td></tr>
       </tbody>
@@ -334,6 +1031,7 @@
         <tr><td><span class="css-ref">--jf-navbar-link-padding-x</span></td><td><span class="variable-ref">$navbar-link-padding-x</span></td><td>Link inline padding.</td></tr>
         <tr><td><span class="css-ref">--jf-navbar-link-padding-y</span></td><td><span class="variable-ref">$navbar-link-padding-y</span></td><td>Link block padding.</td></tr>
         <tr><td><span class="css-ref">--jf-navbar-dropdown-width</span></td><td><span class="variable-ref">$navbar-dropdown-width</span></td><td>Expanded submenu panel width.</td></tr>
+        <tr><td><span class="css-ref">--jf-mega-menu-columns</span></td><td><span class="variable-ref">$mega-menu-columns</span></td><td>Mega menu columns. Set it on one <span class="code-ref">&lt;ul&gt;</span> to change just that panel.</td></tr>
       </tbody>
     </table>
   </div>

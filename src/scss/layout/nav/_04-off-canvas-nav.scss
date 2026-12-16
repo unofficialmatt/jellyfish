@@ -37,7 +37,65 @@
       li {
         @include submenu-row;
       }
-      @include submenu-indent(3);
+      &:not(.has-drill-down) {
+        @include submenu-indent(3);
+      }
+      div.submenu {
+        padding: token(navbar-link-padding-x);
+
+        // Lists still run edge to edge, like the rest of the menu
+        ul:not(.submenu li ul) {
+          inline-size: auto;
+          margin-inline: calc(#{token(navbar-link-padding-x)} * -1);
+        }
+        &:has(
+            > ul:first-child,
+            > :first-child > ul:first-child,
+            > :first-child > :first-child > ul:first-child
+          ) {
+          padding-block-start: 0;
+        }
+      }
+    }
+
+    // A top level submenu replaces the list, and its button becomes the way back
+    .navbar-menu.has-drill-down {
+      // The row rearranges in one go, so nothing in it should animate
+      a:has(+ .submenu-toggle),
+      .submenu-toggle,
+      .submenu-toggle::before {
+        transition: none;
+      }
+      .submenu-toggle::before {
+        rotate: -90deg;
+      }
+      .submenu-toggle:dir(rtl)::before {
+        rotate: 90deg;
+      }
+      .submenu-toggle[aria-expanded="true"] {
+        order: -1;
+        border-inline: 0;
+
+        &::before {
+          rotate: 90deg;
+        }
+        &:dir(rtl)::before {
+          rotate: -90deg;
+        }
+      }
+      ul:has(> li > .submenu-toggle[aria-expanded="true"])
+        > li:not(:has(> .submenu-toggle[aria-expanded="true"])) {
+        display: none;
+      }
+      // Deeper levels are listed in full
+      li li > .submenu-toggle {
+        display: none;
+      }
+      li li > ul {
+        #{token-name("navbar-font-weight")}: #{get-weight(normal)};
+        display: block;
+      }
+      @include submenu-indent(4);
     }
 
     // Without pointer-events, the tap that closes the menu would also follow a link under it

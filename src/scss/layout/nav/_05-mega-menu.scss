@@ -1,0 +1,127 @@
+@if ($generate-navbar and $generate-mega-menu) {
+  // Matches .container
+  $gutter: max(
+    #{token(container-gutter)},
+    calc((100% - #{token(container-max)}) / 2)
+  );
+
+  @keyframes mega-menu-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @include above($nav-expands) {
+    .is-mega-menu .navbar-menu {
+      li.has-children:not(li li) {
+        display: grid;
+        position: static; // So the panel is positioned against .navbar
+
+        // The button covers the link, so the whole item opens the panel
+        > a,
+        > .submenu-toggle {
+          grid-area: 1 / 1;
+        }
+        > .submenu-toggle {
+          #{token-name("button-color-theme")}: transparent;
+          #{token-name("button-hover-color-theme")}: transparent;
+          display: block;
+          position: relative;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          border-radius: 0;
+
+          &:focus-visible {
+            z-index: 6;
+          }
+        }
+        > a:has(
+            + .submenu-toggle:is(:hover, :focus, [aria-expanded="true"])
+          ) {
+          color: token(navbar-link-hover-color);
+          background-color: token(navbar-link-hover-bg-color);
+
+          &::after {
+            opacity: 1;
+          }
+        }
+        > a:has(+ .submenu-toggle[aria-expanded="true"])::after {
+          rotate: 180deg;
+        }
+
+        > ul,
+        > .submenu {
+          @include surface(
+            token(navbar-sublink-bg-color),
+            token(navbar-sublink-color)
+          );
+          #{token-name("navbar-font-size")}: #{$navbar-sublink-font-size-expanded};
+          position: absolute;
+          inset-block-start: 100%;
+          inset-inline: 0;
+          z-index: 5;
+          padding-block: get-space(md);
+          padding-inline: $gutter;
+          color: token(color-text);
+          box-shadow: token(shadow-md);
+          outline: token(border-width) solid transparent; // Shows in forced colours, where shadows don't
+          display: block;
+          visibility: hidden;
+          opacity: 0;
+          @include motion(opacity, visibility);
+        }
+        > ul {
+          display: grid;
+          // Line the link text up with the container
+          padding-inline: calc(#{$gutter} - #{token(navbar-link-padding-x)});
+          grid-template-columns: repeat(
+            token(mega-menu-columns),
+            minmax(0, 1fr)
+          );
+          gap: get-space(sm);
+        }
+
+        // Solid straight away, and only what's inside fades in
+        > .submenu-toggle[aria-expanded="true"] ~ :is(ul, .submenu) {
+          visibility: visible;
+          opacity: 1;
+          transition: none;
+
+          > * {
+            animation: mega-menu-fade-in token(transition);
+          }
+        }
+        // The buttons come from navbar.js
+        @media (scripting: none) {
+          &:is(:hover, :focus-within) > :is(ul, .submenu) {
+            visibility: visible;
+            opacity: 1;
+          }
+        }
+      }
+
+      // When switching, the old panel goes at once, so two are never on screen
+      ul:not(li ul):has(> li > .submenu-toggle[aria-expanded="true"])
+        > li
+        > .submenu-toggle[aria-expanded="false"]
+        ~ :is(ul, .submenu) {
+        transition: none;
+      }
+
+      // Inside a panel, every level is listed in full
+      li :is(ul, li) {
+        display: block;
+      }
+      li li > ul {
+        #{token-name("navbar-font-size")}: #{$navbar-sublink-font-size-expanded};
+        #{token-name("navbar-font-weight")}: #{get-weight(normal)};
+        #{token-name("navbar-link-padding-y")}: #{get-space(2xs)};
+      }
+      li li > .submenu-toggle {
+        display: none;
+      }
+      @include submenu-indent(4);
+    }
+  }
+}

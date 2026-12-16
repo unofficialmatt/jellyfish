@@ -1,4 +1,5 @@
 $generate-navbar: true !default;
+$generate-mega-menu: true !default;
 $nav-expands: 1200px !default; // Below this the menu is a popover
 $navbar-family: primary !default;
 $navbar-bg-color: get-color($navbar-family) !default;
@@ -21,6 +22,7 @@ $navbar-sublink-font-size-expanded: token(font-size-sm) !default;
 $navbar-sublink-bg-color: token(color-bg-soft) !default;
 $navbar-sublink-hover-bg-color: get-color-role(neutral, muted) !default;
 $navbar-dropdown-width: get-size(16) !default;
+$mega-menu-columns: 4 !default;
 $submenu-toggle-icon-svg: str-replace(
   $select-chevron-icon-svg,
   "{{color}}",

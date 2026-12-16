@@ -123,11 +123,10 @@ Currently manageable by commenting the affected defaults out, but confusing — 
 
 ### Navbar structural rewrite (5.1)
 
-Considerable work, parked to hit the 5.0 deadline. The mobile menu and hamburger are done (see Components); mobile submenus open from a `.submenu-toggle` button that `navbar.js` adds beside each parent link. Desktop submenus still work as they did in v4.
+Considerable work, parked to hit the 5.0 deadline. The mobile menu and hamburger are done (see Components); mobile submenus open from a `.submenu-toggle` button that `navbar.js` adds beside each parent link. Desktop drop-downs open from the same button or on hover (`navbar.js` sets the same `aria-expanded`, so Esc closes them too; CSS hover is only for items without a button), and deeper levels open in place (fly-outs are gone); `.is-mega-menu` opens full-width panels from the same button, stretched over the link. `.has-drill-down` shows one section at a time in the mobile menu. `navbar.js` skips links that already have a button and clicks a theme has handled, so themes can replace either. `jfSubmenuOpened` / `jfSubmenuClosed` fire whenever a button's state changes.
 
-- Desktop submenus open from the same `.submenu-toggle` button, as well as on hover. Disclosure pattern only — no `role="menu"` in site navigation. Close sibling submenus; Esc closes and restores focus to the button.
-- Submenu panels become `popover`, for native light-dismiss and top-layer escape from overflow and stacking contexts; plain absolute positioning as the fallback; anchor positioning with `position-try-fallbacks` as progressive enhancement, replacing the JS dropdown-flip logic.
-- Mega menu (a working downstream version is in the Drupal starter theme: drill-down sections with a Back button on mobile, one shared panel on desktop): the same disclosure component plus `.is-mega` — a full-width panel positioned against the navbar, a grid interior, a container query for column count.
+- Disclosure pattern only — no `role="menu"` in site navigation.
+- Drop-down panels become `popover`, for native light-dismiss and top-layer escape from overflow and stacking contexts; plain absolute positioning as the fallback; anchor positioning with `position-try-fallbacks` as progressive enhancement, replacing the JS dropdown-flip logic.
 - Retires the dropdown cloning pattern: the top layer escapes overflow and stacking, and navbar-relative positioning gives full width without it.
 
 ### Sass module migration (`@use` / `@forward`) — not doing

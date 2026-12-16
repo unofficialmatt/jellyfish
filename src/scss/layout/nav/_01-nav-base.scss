@@ -43,7 +43,7 @@
       width: 100%;
       position: relative;
       margin: 0;
-      a {
+      > a {
         @extend %navbar-links;
         font: {
           family: token(navbar-font-family);
@@ -55,7 +55,8 @@
         border-bottom: token(navbar-link-border);
         padding: token(navbar-link-padding-y) token(navbar-link-padding-x);
       }
-      & > ul {
+      & > ul,
+      & > .submenu {
         display: none; // Hide until required
         #{token-name("navbar-font-size")}: #{$navbar-sublink-font-size};
         #{token-name("navbar-link-color")}: #{token(navbar-sublink-color)};
@@ -71,13 +72,12 @@
         background: token(navbar-link-bg-color);
       }
     }
-    input,
-    .button,
-    a.button {
+    input:not(div.submenu *),
+    .button:not(div.submenu *) {
       margin: token(navbar-link-padding-y) token(navbar-link-padding-x);
       position: relative;
     }
-    input {
+    input:not(div.submenu *) {
       width: auto;
     }
   }

@@ -475,6 +475,46 @@ div.code-toolbar {
   margin-block-end: token(flow);
 }
 
+// The navbar page's marker demo: a menu in a narrow region, with panels as wide as the header
+.demo-header {
+  display: grid;
+  margin-block-end: token(flow);
+
+  .demo-region {
+    padding: get-space(sm);
+    background-color: token(color-bg-soft);
+  }
+  @include above($nav-expands) {
+    grid-template-columns: auto 1fr;
+    position: relative;
+
+    .navbar {
+      position: static;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block-start: 100%;
+        left: var(--marker-x, 50%);
+        z-index: 6;
+        inline-size: get-size(1.5);
+        block-size: get-size(0.75);
+        translate: -50% 0;
+        background-color: token(navbar-link-hover-bg-color);
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        pointer-events: none;
+        opacity: 0;
+      }
+      &:has(.submenu-toggle[aria-expanded="true"])::after {
+        opacity: 1;
+        transition:
+          left token(transition),
+          opacity token(transition) token(duration-base);
+      }
+    }
+  }
+}
+
 // Reference tables: a settled first-column width so names line up when scanning
 // down a page and across pages. Applied to every docs table; add .table-auto-col
 // to opt one out (the table component's own demos, and generated tool output,

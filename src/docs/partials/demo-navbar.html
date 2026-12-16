@@ -1,0 +1,127 @@
+<nav class="navbar @@navbarClass" aria-label="@@label">
+  <div class="container">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" width="40"></a>
+      <button type="button" class="hamburger" popovertarget="@@id" aria-label="Menu"></button>
+    </div>
+    <div id="@@id" class="navbar-menu @@menuClass" popover>
+      <div class="panel-header">
+        <a class="navbar-item" href="#"><img src="/img/favicon.png" alt="Home" width="40"></a>
+        <button type="button" class="panel-close" popovertarget="@@id" popovertargetaction="hide" aria-label="Close menu" autofocus></button>
+      </div>
+      <div class="navbar-start">
+        <ul>
+          <li><a href="./getting-started.html">Home</a></li>
+          <li class="has-children"><a href="./cards.html">Species</a>
+            <ul>
+              <li><a href="./cards.html">All species</a></li>
+              <li class="has-children"><a href="./buttons.html">Box jellyfish</a>
+                <ul>
+                  <li class="has-children"><a href="./chips.html">Sea wasp</a>
+                    <ul>
+                      <li><a href="./callouts.html">Australian sea wasp</a></li>
+                      <li><a href="./accordions.html">Bonaire banded box</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="./tables.html">Irukandji</a></li>
+                  <li><a href="./forms.html">Four-handed box</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">True jellyfish</a>
+                <ul>
+                  <li><a href="#">Moon</a></li>
+                  <li><a href="#">Compass</a></li>
+                  <li><a href="#">Lion's mane</a></li>
+                  <li class="has-children"><a href="#">Upside-down</a>
+                    <ul>
+                      <li><a href="#">Cassiopea andromeda</a></li>
+                      <li><a href="#">Cassiopea xamachana</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="#">Barrel</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="./typography.html">Stalked jellyfish</a>
+                <ul>
+                  <li><a href="./media.html">Kaleidoscope</a></li>
+                  <li><a href="#">Goblet</a></li>
+                  <li><a href="#">Horned</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Hydrozoans</a>
+                <ul>
+                  <li><a href="#">Portuguese man o' war</a></li>
+                  <li><a href="#">By-the-wind sailor</a></li>
+                  <li><a href="#">Crystal jelly</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="has-children"><a href="#">Habitats</a>
+            <ul>
+              <li class="has-children"><a href="./utilities.html">Coastal waters</a>
+                <ul>
+                  <li><a href="#">Estuaries</a></li>
+                  <li><a href="#">Mangroves</a></li>
+                  <li><a href="#">Coral reefs</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Open ocean</a>
+                <ul>
+                  <li><a href="#">Sunlight zone</a></li>
+                  <li><a href="#">Twilight zone</a></li>
+                  <li><a href="#">Midnight zone</a></li>
+                </ul>
+              </li>
+              <li class="has-children"><a href="#">Polar seas</a>
+                <ul>
+                  <li><a href="#">Arctic</a></li>
+                  <li><a href="#">Antarctic</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="has-children"><a href="./progress.html">Life cycle</a>
+            <ul>
+              <li><a href="./grid.html">Polyp</a></li>
+              <li><a href="#">Strobila</a></li>
+              <li><a href="#">Ephyra</a></li>
+              <li><a href="#">Medusa</a></li>
+            </ul>
+          </li>
+@@if (navbarClass.includes("is-mega-menu")) {
+          <li class="has-children"><a href="#">Visit</a>
+            <div class="submenu">
+              <div class="grid">
+                <ul class="col sm-12 lg-4">
+                  <li><a href="./overlays.html">Opening times</a></li>
+                  <li><a href="#">Getting here</a></li>
+                  <li><a href="#">Group visits</a></li>
+                </ul>
+                <div class="col sm-12 lg-8">
+                  <h3 class="h5">Night at the aquarium</h3>
+                  <p>See the moon jellies glow after dark, every Friday in winter.</p>
+                  <a class="button primary small" href="#">Book tickets</a>
+                </div>
+              </div>
+            </div>
+          </li>
+}
+@@if (!navbarClass.includes("is-mega-menu")) {
+          <li class="has-children"><a href="#">Visit</a>
+            <ul>
+              <li><a href="./overlays.html">Opening times</a></li>
+              <li><a href="#">Getting here</a></li>
+              <li><a href="#">Group visits</a></li>
+            </ul>
+          </li>
+}
+          <li><a href="./whats-new.html">About</a></li>
+        </ul>
+      </div>
+      <div class="navbar-end">
+        <a class="button primary small" href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</nav>

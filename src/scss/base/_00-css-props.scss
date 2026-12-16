@@ -147,6 +147,7 @@
   #{token-name("navbar-link-padding-x")}: #{$navbar-link-padding-x};
   #{token-name("navbar-link-padding-y")}: #{$navbar-link-padding-y};
   #{token-name("navbar-dropdown-width")}: #{$navbar-dropdown-width};
+  #{token-name("mega-menu-columns")}: #{$mega-menu-columns};
 }
 
 // Reduced motion: zero the duration tokens in one place. Everything animated

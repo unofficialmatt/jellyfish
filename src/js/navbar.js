@@ -53,6 +53,12 @@
       if (menu.hasAttribute("popover") !== isDrawer) closeSubmenus(menu);
       menu.toggleAttribute("popover", isDrawer);
 
+      // In a mega menu the button covers the link, so don't tab to both
+      for (const link of menu.querySelectorAll(
+        ".is-mega-menu li:not(li li) > a:has(+ .submenu-toggle)",
+      ))
+        link.inert = !isDrawer;
+
       // Line a drop-down up with the end of its item if it would run off the screen
       for (const submenu of menu.querySelectorAll(
         ".navbar:not(.is-mega-menu) li:not(li li) > ul",
@@ -69,6 +75,19 @@
   document.addEventListener("DOMContentLoaded", syncMenus);
   window.addEventListener("load", syncMenus);
   window.addEventListener("resize", syncMenus);
+
+  // Start a drill-down menu from the top each time it opens
+  document.addEventListener(
+    "beforetoggle",
+    (event) => {
+      if (
+        event.newState === "open" &&
+        event.target.matches(".navbar-menu.has-drill-down")
+      )
+        closeSubmenus(event.target);
+    },
+    true,
+  );
 
   const openPanels = () =>
     document.querySelectorAll(
@@ -123,6 +142,8 @@
     setExpanded(button, !isOpen || button === hoverOpened);
     hoverOpened = null;
     if (!isDrawer) button.focus(); // Safari doesn't, and the drop-down closes if it shrinks away from the pointer
+    const drillDown = button.closest(".has-drill-down");
+    if (drillDown) drillDown.scrollTop = 0;
   };
 
   // The pause stops a mouse crossing the bar from opening everything it passes
