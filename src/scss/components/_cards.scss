@@ -15,6 +15,11 @@
     token-or(card-border-color, border-color);
   margin-block-end: token(flow);
 
+  &:not(:has(.card-section)) {
+    padding-block: token(card-padding-y);
+    padding-inline: token(card-padding-x);
+  }
+
   & > :last-child {
     margin-block-end: 0;
   }

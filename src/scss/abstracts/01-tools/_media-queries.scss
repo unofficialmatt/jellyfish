@@ -30,16 +30,10 @@
 
 // Layout queries used by grid, ordering, bleed and hide/show. Off (default): plain
 // media queries, same as above/below/between. On ($scoped-layout): measure the nearest
-// `.grid-scope` ancestor (`body` by default) instead of the viewport, with a media-query
-// fallback for browsers without container queries.
+// `.grid-scope` ancestor (`body` by default) instead of the viewport.
 
 @mixin layout-above($min) {
   @if $scoped-layout {
-    @supports not (container-type: inline-size) {
-      @include above($min) {
-        @content;
-      }
-    }
     @container #{$token-prefix}-layout (width >= #{rem(_resolve-bp($min))}) {
       @content;
     }
@@ -52,11 +46,6 @@
 
 @mixin layout-below($max) {
   @if $scoped-layout {
-    @supports not (container-type: inline-size) {
-      @include below($max) {
-        @content;
-      }
-    }
     @container #{$token-prefix}-layout (width < #{rem(_resolve-bp($max))}) {
       @content;
     }
@@ -69,11 +58,6 @@
 
 @mixin layout-between($min, $max) {
   @if $scoped-layout {
-    @supports not (container-type: inline-size) {
-      @include between($min, $max) {
-        @content;
-      }
-    }
     @container #{$token-prefix}-layout (width >= #{rem(_resolve-bp($min))}) and (width < #{rem(_resolve-bp($max))}) {
       @content;
     }

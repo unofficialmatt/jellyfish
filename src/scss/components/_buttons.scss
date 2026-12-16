@@ -182,4 +182,18 @@ a.button {
     }
     color: token(button-color-text);
   }
+  &.muted {
+    #{token-name("button-color-theme")}: #{get-color-role(neutral, subtle)};
+    #{token-name("button-color-text")}: #{token(color-on-neutral-subtle)};
+    @if $button-hover-value != 500 {
+      #{token-name("button-hover-color-theme")}: #{get-color-role(
+          neutral,
+          muted
+        )};
+      #{token-name("button-hover-color-text")}: #{token(
+          color-on-neutral-muted
+        )};
+    }
+    color: token(button-color-text);
+  }
 }

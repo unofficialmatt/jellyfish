@@ -5,7 +5,11 @@
 // stay readable on it, and refreshes the muted / subtle text tiers so they
 // tint toward the new background.
 
-[class*="bg-"] {
+// Matches a class that *starts* bg-, first in the attribute or after a space —
+// so `.has-bg-image` and `.wp-block-cover__bg-wrapper` from CMS markup don't
+// get claimed as surfaces.
+[class^="bg-"],
+[class*=" bg-"] {
   color: token(color-text);
   background-color: token(color-surface);
 }

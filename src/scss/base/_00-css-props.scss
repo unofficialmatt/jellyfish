@@ -39,6 +39,10 @@
   #{token-name("color-bg-inverse")}: #{$dark-body-background-color};
   #{token-name("color-text-inverse")}: #{token(color-neutral-50)};
   #{token-name("color-headings-inverse")}: #{token(color-neutral-25)};
+  #{token-name("color-bg-soft-inverse")}: #{$dark-soft-background-color};
+  #{token-name("color-text-soft-inverse")}: #{token(color-neutral-50)};
+  #{token-name("color-headings-soft-inverse")}: #{token(color-neutral-25)};
+
   /* Grid & container */
   #{token-name("grid-gutter")}: #{token(space-sm)};
   #{token-name("container-gutter")}: #{token(space-md)};
@@ -172,7 +176,9 @@
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not(.jf-light):not([data-default-theme="light"]):not([data-default-theme="dark"]) {
+    :root:not(.jf-light):not([data-default-theme="light"]):not(
+        [data-default-theme="dark"]
+      ) {
       @include jf-dark-tokens;
     }
   }

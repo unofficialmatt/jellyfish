@@ -57,9 +57,10 @@ select {
   font: inherit;
 }
 
-// Honour `hidden` even where a `display` rule would otherwise win.
+// Honour `hidden` even where a `display` rule would otherwise win — component
+// classes tie on specificity and load later, so this needs the weight.
 [hidden] {
-  display: none;
+  display: none !important;
 }
 
 // Stop mobile browsers inflating font sizes after an orientation change (the

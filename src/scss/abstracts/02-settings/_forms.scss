@@ -10,8 +10,8 @@ $borders: token(form-input-border-width) token(form-input-border-style)
   token(form-input-border-color);
 
 $form-items: (
-  "[type=color], [type=date], [type=datetime], [type=datetime-local], [type=email], [type=month], [type=number], [type=password], [type=search], [type=tel], [type=text], [type=url], [type=week], [type=time], select, textarea, [type=month]"
-); // Stack of elements to target
+  "[type=color], [type=date], [type=datetime-local], [type=email], [type=month], [type=number], [type=password], [type=search], [type=tel], [type=text], [type=url], [type=week], [type=time], select, textarea"
+) !default; // Stack of elements to target
 $form-accent-color: get-color(primary) !default;
 $input-background: token(color-bg) !default;
 $placeholder-color: token(color-text-subtle) !default;

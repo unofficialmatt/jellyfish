@@ -16,7 +16,10 @@
   }
 }
 
-[class*="ratio-"] {
+// Matches a class that *starts* ratio-, first in the attribute or after a
+// space, so unrelated CMS classes like `.aspect-ratio-box` aren't claimed.
+[class^="ratio-"],
+[class*=" ratio-"] {
   display: block;
   overflow: hidden;
 }
@@ -34,8 +37,10 @@
   aspect-ratio: 21/9;
 }
 
-img[class*="ratio-"],
-[class*="ratio-"] > img {
+img[class^="ratio-"],
+img[class*=" ratio-"],
+[class^="ratio-"] > img,
+[class*=" ratio-"] > img {
   inline-size: 100%;
   object-fit: cover;
   margin-block-end: 0;

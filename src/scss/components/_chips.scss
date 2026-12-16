@@ -63,6 +63,17 @@
       inset-block-start: -0.2em;
     }
 
+    button &,
+    .button &,
+    h1 &,
+    h2 &,
+    h3 &,
+    h4 &,
+    h5 &,
+    h6 & {
+      margin-inline-start: get-space(3xs);
+    }
+
     .chip {
       // Nested chip
       margin-inline-start: get-space(2xs);
@@ -98,6 +109,7 @@
     h6 &,
     p & {
       display: inline-flex;
+
       .chip,
       .chip-group {
         margin-block-end: 0;

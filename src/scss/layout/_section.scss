@@ -24,7 +24,8 @@
     padding-block-start: 0;
   }
 }
-.section:not([class*="bg-"]) + .section:not([class*="bg-"]) {
+.section:not([class^="bg-"], [class*=" bg-"])
+  + .section:not([class^="bg-"], [class*=" bg-"]) {
   padding-block-start: 0;
 }
 

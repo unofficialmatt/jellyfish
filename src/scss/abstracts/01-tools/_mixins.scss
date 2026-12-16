@@ -114,6 +114,9 @@
   #{token-name("color-bg-inverse")}: #{$body-background-color};
   #{token-name("color-text-inverse")}: #{$color-text};
   #{token-name("color-headings-inverse")}: #{$color-headings-preferred};
+  #{token-name("color-bg-soft-inverse")}: #{$soft-background-color};
+  #{token-name("color-text-soft-inverse")}: #{$color-text};
+  #{token-name("color-headings-soft-inverse")}: #{$color-headings-preferred};
 
   // Step-role aliases + their "on" companions, repointed per family.
   @each $family, $palette in $colors {
