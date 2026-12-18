@@ -122,7 +122,6 @@ button.toggletip {
 }
 
 a[interestfor] {
-  text-decoration-style: dotted;
-  text-decoration-line: underline;
+  text-decoration: underline $text-decoration-thickness dotted $text-decoration-color;
   cursor: help;
 }

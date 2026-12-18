@@ -77,12 +77,12 @@ mark {
 
 // Inserted text
 ins {
-  text-decoration: underline;
+  text-decoration: underline $text-decoration-thickness $text-decoration-style $text-decoration-color;
 }
 
 // Deleted text
 del {
-  text-decoration: line-through;
+  text-decoration: line-through $text-decoration-thickness $text-decoration-style $text-decoration-color;
 }
 
 // Computer Output

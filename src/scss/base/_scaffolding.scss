@@ -34,7 +34,7 @@ body {
 // Links - allows override with custom colors on different surfaces (eg. .bg-primary > .bg-soft > .bg-secondary)
 a {
   @include motion(color);
-  text-decoration: underline;
+  text-decoration: underline $text-decoration-thickness $text-decoration-style $text-decoration-color;
   &,
   &:link {
     color: var(#{token-name("link-color")}, #{token(link-color-default)});

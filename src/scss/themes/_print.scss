@@ -10,7 +10,7 @@ iframe,
   a {
     color: black !important;
     font-weight: get-weight(bold) !important;
-    text-decoration: underline !important;
+    text-decoration: underline $text-decoration-thickness $text-decoration-style $text-decoration-color !important;
   }
   a[href^="http"]::after {
     // Display URL after external links on print

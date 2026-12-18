@@ -104,3 +104,8 @@ $font-weight-scale: map.merge(
 );
 
 $heading-weight: get-weight(medium) !default;
+
+// Underlines and strike-throughs: links, ins, del, ghost buttons
+$text-decoration-thickness: 1px !default;
+$text-decoration-style: solid !default;
+$text-decoration-color: currentColor !default;
