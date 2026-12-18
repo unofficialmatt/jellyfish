@@ -268,7 +268,7 @@
       <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
       <tbody>
         <tr><td><span class="variable-ref">$button-border-radius</span></td><td><span class="code-ref">token(radius-md)</span></td><td>Corner radius. <span class="css-ref">.button-group</span> squares off the inner corners.</td></tr>
-        <tr><td><span class="variable-ref">$button-border-width</span></td><td><span class="code-ref">token(border-width)</span></td><td>Border width. The border is always <span class="code-ref">solid</span> and takes the button's theme colour, so it only reads on <span class="css-ref">.outline</span>.</td></tr>
+        <tr><td><span class="variable-ref">$button-border-width</span></td><td><span class="code-ref">token(border-width)</span></td><td>Border width. The border is always <span class="code-ref">solid</span> and matches the fill, so it only shows on <span class="css-ref">.outline</span>.</td></tr>
         <tr><td><span class="variable-ref">$button-disabled-opacity</span></td><td><span class="code-ref">0.65</span></td><td>Opacity of a <span class="code-ref">:disabled</span> button.</td></tr>
         <tr><td><span class="variable-ref">$button-list-button-margin</span></td><td><span class="code-ref">get-space(xs)</span></td><td>The <span class="css-ref">.button-list</span> gap.</td></tr>
       </tbody>
@@ -278,7 +278,8 @@
       <caption class="screen-reader-text">Button variables &mdash; Custom properties</caption>
       <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
       <tbody>
-        <tr><td><span class="css-ref">--jf-button-color-theme</span></td><td>the family's 500</td><td>Fill and border colour. Family / <span class="css-ref">.soft</span> / <span class="css-ref">.muted</span> modifiers repoint it; <span class="css-ref">.outline</span> and <span class="css-ref">.ghost</span> read it as the <em>text</em> colour instead.</td></tr>
+        <tr><td><span class="css-ref">--jf-button-color-theme</span></td><td>the family's 500</td><td>Fill and border colour. Family / <span class="css-ref">.soft</span> / <span class="css-ref">.muted</span> modifiers repoint it.</td></tr>
+        <tr><td><span class="css-ref">--jf-button-outline-color</span></td><td>the theme colour</td><td>Text and border of <span class="css-ref">.outline</span>, and text of <span class="css-ref">.ghost</span>. Mixed with the text colour only as far as it needs to pass 4.5:1 on the page background.</td></tr>
         <tr><td><span class="css-ref">--jf-button-color-text</span></td><td>its <span class="code-ref">--jf-color-on-*</span></td><td>Text colour, contrast-picked against the fill.</td></tr>
         <tr><td><span class="css-ref">--jf-button-hover-color-theme</span></td><td>the family at <span class="variable-ref">$button-hover-value</span></td><td>Fill and border on hover / focus. Not emitted when <span class="variable-ref">$button-hover-value</span> is <span class="code-ref">500</span>.</td></tr>
         <tr><td><span class="css-ref">--jf-button-hover-color-text</span></td><td>its <span class="code-ref">--jf-color-on-*</span></td><td>Text colour on hover / focus.</td></tr>
@@ -309,6 +310,13 @@
         }
       });
     }
+  });
+
+  // Long lines scroll sideways, so code blocks need to take focus (Safari doesn't do it itself)
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      pre.tabIndex = 0;
+    });
   });
 
   // On document ready, set up the letters inside the element to be split into spans
@@ -366,7 +374,7 @@
     function frame() {
       var chars = track.slice();
       chars[pos] = "🪼";
-      document.title = chars.join("");
+      document.title = chars.join("") + " " + originalTitle;
       if (pos === track.length - 1) dir = -1;
       else if (pos === 0) dir = 1;
       pos += dir;

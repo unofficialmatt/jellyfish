@@ -295,7 +295,7 @@
       <tr><th scope="row"><span class="css-ref">.weight-hairline</span> &hellip; <span class="css-ref">.weight-black</span></th><td><span class="weight-hairline">hairline</span> &middot; <span class="weight-thin">thin</span> &middot; <span class="weight-light">light</span> &middot; <span class="weight-normal">normal</span> &middot; <span class="weight-medium">medium</span> &middot; <span class="weight-semibold">semibold</span> &middot; <span class="weight-bold">bold</span> &middot; <span class="weight-xbold">xbold</span> &middot; <span class="weight-black">black</span> &mdash; whichever the typeface actually has.</td></tr>
       <tr><th scope="row"><span class="css-ref">.bold</span> / <span class="css-ref">.italic</span></th><td><span class="bold">bold</span> &middot; <span class="italic">italic</span> &mdash; no semantics, see <a href="#inline-elements">Inline elements</a> above.</td></tr>
       <tr><th scope="row"><span class="css-ref">.nowrap</span></th><td>
-        <div class="boxed bg-soft" style="max-width: 12rem; overflow-x: auto;"><span class="nowrap">A long brand name that stays on one line</span></div>
+        <div class="boxed bg-soft" style="max-width: 12rem; overflow-x: auto;" tabindex="0" role="group" aria-label="Example of .nowrap"><span class="nowrap">A long brand name that stays on one line</span></div>
       </td></tr>
     </tbody>
   </table>
@@ -363,6 +363,13 @@
     }
   });
 
+  // Long lines scroll sideways, so code blocks need to take focus (Safari doesn't do it itself)
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      pre.tabIndex = 0;
+    });
+  });
+
   // On document ready, set up the letters inside the element to be split into spans
   document.addEventListener("DOMContentLoaded", function () {
     let itemToChange = document.querySelector("#debounce-example");
@@ -418,7 +425,7 @@
     function frame() {
       var chars = track.slice();
       chars[pos] = "🪼";
-      document.title = chars.join("");
+      document.title = chars.join("") + " " + originalTitle;
       if (pos === track.length - 1) dir = -1;
       else if (pos === 0) dir = 1;
       pos += dir;

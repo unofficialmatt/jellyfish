@@ -184,9 +184,9 @@
     <caption class="screen-reader-text">Overlay keyboard interaction</caption>
     <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
     <tbody>
-      <tr><th scope="row"><kbd>Tab</kbd></th><td>Focusing an <span class="code-ref">interestfor</span> trigger opens its tooltip; moving on closes it. In a modal, focus stays trapped inside (native).</td></tr>
+      <tr><th scope="row"><kbd>Tab</kbd></th><td>Focusing an <span class="code-ref">interestfor</span> trigger opens its tooltip; moving on closes it. A modal takes focus itself when it opens, so the first <kbd>Tab</kbd> goes to its first control; put <span class="code-ref">autofocus</span> on a control to start there instead. In a modal, focus stays trapped inside (native).</td></tr>
       <tr><th scope="row"><kbd>Enter</kbd> / <kbd>Space</kbd></th><td>Open or close from a <span class="code-ref">popovertarget</span> button, or activate the focused control.</td></tr>
-      <tr><th scope="row"><kbd>Esc</kbd></th><td>Close the overlay. Focus returns to the trigger for modals and dialog panels.</td></tr>
+      <tr><th scope="row"><kbd>Esc</kbd></th><td>Close the overlay on top: a tooltip first, then the modal or panel it's in. Focus returns to the trigger for modals and dialog panels.</td></tr>
       <tr><th scope="row"><kbd>&larr;</kbd> / <kbd>&rarr;</kbd></th><td>In a <a href="#groups">modal group</a>, step to the previous / next modal. Ignored while a form field is focused.</td></tr>
     </tbody>
   </table>
@@ -263,7 +263,7 @@
   </div>
 
   <h3 class="h4">With a link inside</h3>
-  <p>Move the pointer onto a card and it stays open, so anything inside can be clicked. A card with a link, button or form control also waits longer before closing (<span class="variable-ref">$tooltip-card-delay-end</span>, <span class="code-ref">0.75s</span>), which makes it easier to reach.</p>
+  <p>Move the pointer onto a card and it stays open, so anything inside can be clicked. Tooltips and cards wait a moment before closing (<span class="variable-ref">$tooltip-delay-end</span>, <span class="code-ref">0.75s</span>), so there's time to reach them.</p>
   <pre class="language-markup"><code><!--
     <a href="/people/marina-bell" interestfor="card-marina">Marina Bell</a>
 
@@ -591,21 +591,22 @@
   <pre class="language-markup"><code><!--
     <button data-modal-target="demo">Open modal</button>
 
-    <dialog id="demo" class="modal" closedby="any">
-      <div class="modal-header"><h2>Modal title</h2></div>
+    <dialog id="demo" class="modal" closedby="any" aria-labelledby="demo-title">
+      <div class="modal-header"><h2 id="demo-title">Modal title</h2></div>
       <div class="modal-content"> … scrolls if it overflows … </div>
       <div class="modal-footer"> … always visible … </div>
     </dialog>
     --></code></pre>
   <ul>
     <li><span class="code-ref">data-modal-target="id"</span> on any button opens that dialog; <span class="code-ref">data-modal-close</span> on anything inside closes it. Both work under a CSP. From your own code, <span class="code-ref">toggleModal('id')</span> is global.</li>
-    <li><span class="css-ref">.modal-content</span> is the scrolling body; <span class="css-ref">.modal-header</span> / <span class="css-ref">.modal-footer</span> stay pinned and visible (the dialog is a flex column).</li>
+    <li><span class="css-ref">.modal-content</span> is the scrolling body; <span class="css-ref">.modal-header</span> / <span class="css-ref">.modal-footer</span> stay pinned and visible. On a very short screen, or zoomed right in, the whole dialog scrolls instead.</li>
+    <li>Name it with <span class="code-ref">aria-labelledby</span>, pointing at the heading. If you don't, the script uses its <span class="code-ref">data-title</span>, then its first heading, then its first text.</li>
     <li><span class="code-ref">closedby="any"</span> gives native click-outside-to-close where supported; the script covers the rest.</li>
     <li>The dialog is its own <a href="./theme-colors.html">surface</a> at the <span class="css-ref">.bg-soft</span> level &mdash; don't add a <span class="css-ref">.bg-*</span> class. Override <span class="code-ref">--jf-color-surface</span> on <span class="css-ref">.modal</span> for a different fill.</li>
   </ul>
   <button data-modal-target="demo">Open modal</button>
-  <dialog id="demo" class="modal" closedby="any">
-    <div class="modal-header"><h2>Modal title</h2></div>
+  <dialog id="demo" class="modal" closedby="any" aria-labelledby="demo-title">
+    <div class="modal-header"><h2 id="demo-title">Modal title</h2></div>
     <div class="modal-content">
       <img src="https://placehold.co/870x1400" alt="" class="mb full-width">
       <p>The body scrolls when it's taller than the viewport; the header and footer stay put. Press <kbd>Esc</kbd>, click the backdrop, or use the close button.</p>
@@ -618,6 +619,42 @@
         <button type="button" class="button soft small" data-modal-close>Cancel</button>
         <button type="button" class="button primary small">Confirm</button>
       </div>
+    </div>
+  </dialog>
+
+  <h3 class="h4" id="tooltips-in-a-modal">Tooltips in a modal</h3>
+  <p>Put the tooltip inside the <span class="code-ref">&lt;dialog&gt;</span>, next to its trigger. Everything outside an open modal is inert, so a tooltip there won't open. <kbd>Esc</kbd> closes the tooltip first and leaves the modal open; press it again to close the modal.</p>
+  <pre class="language-markup"><code><!--
+    <dialog id="tank" class="modal" closedby="any" aria-labelledby="tank-title">
+      <div class="modal-header"><h2 id="tank-title">Tank settings</h2></div>
+      <div class="modal-content">
+        <div class="flex align-middle">
+          <label for="tank-temperature">Temperature (°C)</label>
+          <button type="button" class="toggletip" popovertarget="tip-tank-temperature" aria-label="About tank temperature"></button>
+        </div>
+        <input id="tank-temperature" type="number">
+        <div popover id="tip-tank-temperature" class="tooltip">Moon jellies like it cool, at around 15°C.</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="button primary small" interestfor="tip-tank-save" data-modal-close>Save</button>
+        <div popover="hint" id="tip-tank-save" class="tooltip">Saves and closes <kbd>⌘S</kbd></div>
+      </div>
+    </dialog>
+    --></code></pre>
+  <button type="button" data-modal-target="tank">Open tank settings</button>
+  <dialog id="tank" class="modal" closedby="any" aria-labelledby="tank-title">
+    <div class="modal-header"><h2 id="tank-title">Tank settings</h2></div>
+    <div class="modal-content">
+      <div class="flex align-middle">
+        <label for="tank-temperature">Temperature (&deg;C)</label>
+        <button type="button" class="toggletip" popovertarget="tip-tank-temperature" aria-label="About tank temperature"></button>
+      </div>
+      <input id="tank-temperature" type="number">
+      <div popover id="tip-tank-temperature" class="tooltip">Moon jellies like it cool, at around 15&deg;C.</div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="button primary small" interestfor="tip-tank-save" data-modal-close>Save</button>
+      <div popover="hint" id="tip-tank-save" class="tooltip">Saves and closes <kbd>⌘S</kbd></div>
     </div>
   </dialog>
 
@@ -764,8 +801,8 @@
         <tr><td><span class="variable-ref">$tooltip-padding-y</span> / <span class="variable-ref">-x</span></td><td><span class="code-ref">0.2em</span> / <span class="code-ref">0.6em</span></td><td>&rarr; <span class="css-ref">--jf-popover-padding-y</span> / <span class="css-ref">-x</span>. Tooltips only; cards use <span class="css-ref">--jf-card-padding-*</span>.</td></tr>
         <tr><td><span class="variable-ref">$tooltip-max-width</span></td><td><span class="code-ref">30ch</span></td><td>&rarr; <span class="css-ref">--jf-popover-max-width</span>. Tooltips only.</td></tr>
         <tr><td><span class="variable-ref">$tooltip-border-radius</span></td><td><span class="code-ref">token(radius-sm)</span></td><td>Tooltip corner radius. Cards keep their own.</td></tr>
-        <tr><td><span class="variable-ref">$tooltip-card-delay-end</span></td><td><span class="code-ref">0.75s</span></td><td>How long a card with something to click waits before it closes.</td></tr>
-        <tr><td><span class="variable-ref">$toggletip-size</span></td><td><span class="code-ref">1.25rem</span></td><td>The toggletip icon. The tap area is larger.</td></tr>
+        <tr><td><span class="variable-ref">$tooltip-delay-end</span></td><td><span class="code-ref">0.75s</span></td><td>How long a tooltip or card waits before it closes.</td></tr>
+        <tr><td><span class="variable-ref">$toggletip-size</span></td><td><span class="code-ref">1.25rem</span></td><td>The toggletip icon. Its tap area grows to <span class="variable-ref">$tap-target-size</span>.</td></tr>
         <tr><td><span class="variable-ref">$toggletip-icon-svg</span></td><td>An info icon</td><td>An SVG data URI. To change one button, set <span class="code-ref">--jf-icon</span> on it.</td></tr>
       </tbody>
     </table>
@@ -799,7 +836,7 @@
         <tr><td><span class="variable-ref">$panel-sheet-max-height</span></td><td><span class="code-ref">80dvh</span></td><td>How tall a sheet gets before its content scrolls.</td></tr>
         <tr><td><span class="variable-ref">$panel-sheet-border-radius</span></td><td><span class="code-ref">token(radius-lg)</span></td><td>The sheet's top corners.</td></tr>
         <tr><td><span class="variable-ref">$panel-close-icon-svg</span></td><td><span class="variable-ref">$modal-close-icon-svg</span></td><td>An SVG data URI for the close button.</td></tr>
-        <tr><td><span class="variable-ref">$panel-close-size</span></td><td><span class="code-ref">get-size(1.5)</span> (24px)</td><td>The close icon. The tap area is larger.</td></tr>
+        <tr><td><span class="variable-ref">$panel-close-size</span></td><td><span class="code-ref">get-size(1.5)</span> (24px)</td><td>The close icon. Its tap area grows to <span class="variable-ref">$tap-target-size</span>.</td></tr>
       </tbody>
     </table>
     <h4 class="h6">Custom properties</h4>
@@ -825,6 +862,8 @@
         <tr><td><span class="variable-ref">$modal-max-width</span></td><td><span class="code-ref">900px</span></td><td>&rarr; <span class="css-ref">--jf-modal-max-width</span>. Actual width is <span class="code-ref">min(that, 100vw &minus; 2 &times; outer-margin)</span>.</td></tr>
         <tr><td><span class="variable-ref">$modal-padding</span></td><td><span class="code-ref">token(space-md)</span></td><td>&rarr; <span class="css-ref">--jf-modal-padding</span>. Applied to <span class="css-ref">.modal-header</span> / <span class="css-ref">.modal-content</span> / <span class="css-ref">.modal-footer</span>.</td></tr>
         <tr><td><span class="variable-ref">$modal-outer-margin</span></td><td><span class="code-ref">get-size(3)</span> (48px)</td><td>Minimum gap between the dialog and the viewport edge.</td></tr>
+        <tr><td><span class="variable-ref">$modal-short-screen</span></td><td><span class="code-ref">30rem</span></td><td>Below this viewport height, the header and footer stop being pinned and the whole dialog scrolls.</td></tr>
+        <tr><td><span class="variable-ref">$modal-short-screen-margin</span></td><td><span class="code-ref">get-space(2xs)</span> (8px)</td><td>The gap to the viewport edge on a screen that short.</td></tr>
         <tr><td><span class="variable-ref">$modal-border</span></td><td><span class="code-ref">none</span></td><td>Border on the dialog panel.</td></tr>
         <tr><td><span class="variable-ref">$modal-border-radius</span></td><td><span class="code-ref">token(radius-md)</span></td><td>Panel corner radius.</td></tr>
         <tr><td><span class="variable-ref">$modal-backdrop-color</span></td><td><span class="code-ref">token(color-black)</span></td><td>The <span class="code-ref">::backdrop</span> fill. Baked at build &mdash; <span class="code-ref">::backdrop</span> reads no custom properties, so this is a Sass value only.</td></tr>
@@ -867,6 +906,13 @@
         }
       });
     }
+  });
+
+  // Long lines scroll sideways, so code blocks need to take focus (Safari doesn't do it itself)
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      pre.tabIndex = 0;
+    });
   });
 
   // On document ready, set up the letters inside the element to be split into spans
@@ -924,7 +970,7 @@
     function frame() {
       var chars = track.slice();
       chars[pos] = "🪼";
-      document.title = chars.join("");
+      document.title = chars.join("") + " " + originalTitle;
       if (pos === track.length - 1) dir = -1;
       else if (pos === 0) dir = 1;
       pos += dir;

@@ -273,6 +273,13 @@
     }
   });
 
+  // Long lines scroll sideways, so code blocks need to take focus (Safari doesn't do it itself)
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      pre.tabIndex = 0;
+    });
+  });
+
   // On document ready, set up the letters inside the element to be split into spans
   document.addEventListener("DOMContentLoaded", function () {
     let itemToChange = document.querySelector("#debounce-example");
@@ -328,7 +335,7 @@
     function frame() {
       var chars = track.slice();
       chars[pos] = "🪼";
-      document.title = chars.join("");
+      document.title = chars.join("") + " " + originalTitle;
       if (pos === track.length - 1) dir = -1;
       else if (pos === 0) dir = 1;
       pos += dir;

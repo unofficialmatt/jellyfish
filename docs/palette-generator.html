@@ -320,7 +320,14 @@
       var light = { r: 255, g: 255, b: 255 };
       var color = hexToRgb(seedHex);
       var dark = darken(multiply(color, color), 30);
-      return {
+      var darkSteps = { 600: 14, 700: 28, 800: 42, 900: 56, 1000: 65 };
+      // Too light to have a text shade? Take 600-1000 further towards dark until 1000 passes.
+      // The build only does this on a light page; the default page is light.
+      var reach = darkSteps[1000];
+      while (reach < 100 && wcagContrast(mix(dark, color, reach), PAGE_BG_RGB) < 4.5)
+        reach = Math.min(reach + 5, 100);
+      var scale = reach / darkSteps[1000];
+      var palette = {
         25: mix(light, color, 90),
         50: mix(light, color, 80),
         100: mix(light, color, 70),
@@ -328,12 +335,9 @@
         300: mix(light, color, 30),
         400: mix(light, color, 15),
         500: mix(light, color, 0),
-        600: mix(dark, color, 14),
-        700: mix(dark, color, 28),
-        800: mix(dark, color, 42),
-        900: mix(dark, color, 56),
-        1000: mix(dark, color, 65),
       };
+      for (var shade in darkSteps) palette[shade] = mix(dark, color, darkSteps[shade] * scale);
+      return palette;
     }
 
     // ---- WCAG 2.x contrast ratio (sass-wcag.scss port)
@@ -573,6 +577,13 @@
     }
   });
 
+  // Long lines scroll sideways, so code blocks need to take focus (Safari doesn't do it itself)
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      pre.tabIndex = 0;
+    });
+  });
+
   // On document ready, set up the letters inside the element to be split into spans
   document.addEventListener("DOMContentLoaded", function () {
     let itemToChange = document.querySelector("#debounce-example");
@@ -628,7 +639,7 @@
     function frame() {
       var chars = track.slice();
       chars[pos] = "🪼";
-      document.title = chars.join("");
+      document.title = chars.join("") + " " + originalTitle;
       if (pos === track.length - 1) dir = -1;
       else if (pos === 0) dir = 1;
       pos += dir;

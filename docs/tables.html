@@ -300,11 +300,11 @@
   <h3 class="h4">Method two: .table-container</h3>
   <p>Wrap the table instead of classing it, and it scrolls horizontally rather than reflowing &mdash; far less control (no per-column labelling, no reordering), so reach for it only when a stack genuinely doesn't suit the data.</p>
   <pre class="language-markup"><code><!--
-    <div class="table-container">
+    <div class="table-container" tabindex="0" role="region" aria-label="Jellyfish sizes">
       <table class="has-border table-auto-col">…</table>
     </div>
     --></code></pre>
-  <div class="table-container">
+  <div class="table-container" tabindex="0" role="region" aria-label="Jellyfish sizes">
     <table class="has-border table-auto-col">
       <thead>
         <tr><th scope="col">Species</th><th scope="col">Stinger</th><th scope="col">Habitat</th><th scope="col">How to identify it</th><th scope="col">Average weight</th></tr>
@@ -387,6 +387,13 @@
     }
   });
 
+  // Long lines scroll sideways, so code blocks need to take focus (Safari doesn't do it itself)
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      pre.tabIndex = 0;
+    });
+  });
+
   // On document ready, set up the letters inside the element to be split into spans
   document.addEventListener("DOMContentLoaded", function () {
     let itemToChange = document.querySelector("#debounce-example");
@@ -442,7 +449,7 @@
     function frame() {
       var chars = track.slice();
       chars[pos] = "🪼";
-      document.title = chars.join("");
+      document.title = chars.join("") + " " + originalTitle;
       if (pos === track.length - 1) dir = -1;
       else if (pos === 0) dir = 1;
       pos += dir;

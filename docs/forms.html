@@ -265,23 +265,24 @@
 <div class="section is-tight bg-base">
   <h2 class="h3" id="validation-states">Validation states</h2>
   <ul>
-    <li><span class="code-ref">:user-invalid</span> &mdash; after the user has interacted, an invalid field's border turns <span class="variable-ref">error</span>. No class, no JS; unlike <span class="code-ref">:invalid</span> it doesn't flag empty required fields on load. There's no green <span class="code-ref">:user-valid</span> style.</li>
+    <li><span class="code-ref">:user-invalid</span> &mdash; after the user has interacted, an invalid field's border thickens and turns <span class="variable-ref">error</span>. No class, no JS; unlike <span class="code-ref">:invalid</span> it doesn't flag empty required fields on load. There's no green <span class="code-ref">:user-valid</span> style.</li>
+    <li>The border only shows <em>which</em> field is wrong. Always say what's wrong in text too, next to the field.</li>
     <li><span class="code-ref">aria-invalid="true"</span> &mdash; for a server- or script-rendered error; styled identically. Point <span class="code-ref">aria-describedby</span> at the message (this is what a screen reader needs).</li>
     <li><span class="css-ref">.form-hint</span> &mdash; muted helper text. <span class="css-ref">.form-error</span> &mdash; the <span class="variable-ref">error</span>-coloured message; add <span class="code-ref">role="alert"</span> if inserted after load.</li>
   </ul>
   <pre class="language-markup"><code><!--
-    <label for="email">Email</label>
-    <input id="email" type="email" required aria-describedby="email-hint">
+    <label for="email">Email (required)</label>
+    <input id="email" type="email" required autocomplete="email" aria-describedby="email-hint">
     <p id="email-hint" class="form-hint">We'll only use it to reply.</p>
     --></code></pre>
   <p>On error, add <span class="code-ref">aria-invalid="true"</span> to the input and swap the hint for the same element restyled:</p>
   <pre class="language-markup"><code><!--
-    <input id="email" type="email" required aria-invalid="true" aria-describedby="email-hint">
+    <input id="email" type="email" required autocomplete="email" aria-invalid="true" aria-describedby="email-hint">
     <p id="email-hint" class="form-error">Enter a valid email address.</p>
     --></code></pre>
   <form>
-    <label for="v-email">Email</label>
-    <input id="v-email" type="email" required placeholder="you@example.com" aria-describedby="v-hint">
+    <label for="v-email">Email (required)</label>
+    <input id="v-email" type="email" required autocomplete="email" placeholder="you@example.com" aria-describedby="v-hint">
     <p id="v-hint" class="form-hint">Type something that isn't an email, then blur the field.</p>
   </form>
 </div>
@@ -291,7 +292,7 @@
   <p>Wrap a search field and its button in <span class="code-ref">&lt;search&gt;</span> so assistive tech exposes it as a search landmark.</p>
   <pre class="language-markup"><code><!--
     <search>
-      <form role="search">
+      <form>
         <label for="q" class="screen-reader-text">Search</label>
         <input id="q" type="search" name="q" placeholder="Search…">
         <button type="submit">Go</button>
@@ -299,7 +300,7 @@
     </search>
     --></code></pre>
   <search>
-    <form role="search" class="form-row">
+    <form class="form-row">
       <label for="q" class="screen-reader-text">Search</label>
       <input id="q" type="search" name="q" placeholder="Search&hellip;" class="col">
       <button type="submit" class="col col-auto">Go</button>
@@ -312,8 +313,8 @@
   <p>Lay a form out with the <a href="./grid.html">grid</a> classes for full control over sizing per breakpoint:</p>
   <pre class="language-markup"><code><!--
     <form class="grid">
-      <label class="col md-6" for="fn">First name<input id="fn" type="text"></label>
-      <label class="col md-6" for="ln">Last name<input id="ln" type="text"></label>
+      <label class="col md-6" for="fn">First name<input id="fn" type="text" autocomplete="given-name"></label>
+      <label class="col md-6" for="ln">Last name<input id="ln" type="text" autocomplete="family-name"></label>
     </form>
     --></code></pre>
   <form class="grid">
@@ -323,8 +324,8 @@
   <p>Or <span class="css-ref">.form-row</span> &mdash; a tighter-gutter flex row where bare <span class="css-ref">.col</span> children just share the space equally, for a quick pair of fields with no sizing to think about:</p>
   <pre class="language-markup"><code><!--
     <form class="form-row">
-      <label class="col" for="fn2">First name<input id="fn2" type="text"></label>
-      <label class="col" for="ln2">Last name<input id="ln2" type="text"></label>
+      <label class="col" for="fn2">First name<input id="fn2" type="text" autocomplete="given-name"></label>
+      <label class="col" for="ln2">Last name<input id="ln2" type="text" autocomplete="family-name"></label>
     </form>
     --></code></pre>
   <form class="form-row">
@@ -353,9 +354,9 @@
       @include select-bg(#fff);
     }
   </code></pre>
-  <select><option>Item 1</option><option>Item 2</option><option>Item 3</option></select>
+  <select aria-label="Default chevron"><option>Item 1</option><option>Item 2</option><option>Item 3</option></select>
   <div class="select-bg-demo mb">
-    <select><option>Item 1</option><option>Item 2</option><option>Item 3</option></select>
+    <select aria-label="Recoloured chevron"><option>Item 1</option><option>Item 2</option><option>Item 3</option></select>
   </div>
   <p>To change the chevron's shape entirely, override <span class="variable-ref">$select-chevron-icon-svg</span> before Jellyfish is imported &mdash; keep the <span class="code-ref">{{color}}</span> token in your replacement SVG so <span class="code-ref">select-bg()</span> can still substitute the colour.</p>
   <p>The chevron is a background image, so in forced-colors modes (Windows High Contrast) it keeps rendering but in its fixed colour rather than a palette one. The <span class="code-ref">&lt;select&gt;</span>'s border and text take system colours as normal.</p>
@@ -364,7 +365,7 @@
 <div class="section is-tight bg-base">
   <h2 class="h3">Disabled</h2>
   <p><span class="code-ref">:disabled</span> / <span class="code-ref">[disabled]</span> dims the control and shows <span class="code-ref">not-allowed</span> &mdash; native, no class.</p>
-  <input type="text" value="Can't touch this" disabled>
+  <input type="text" value="Can't touch this" aria-label="Disabled example" disabled>
 </div>
 
 <div class="section is-tight bg-soft">
@@ -398,7 +399,8 @@
         <tr><td><span class="variable-ref">$border-style</span></td><td><span class="code-ref">solid</span></td><td>Shared border primitive.</td></tr>
         <tr><td><span class="variable-ref">$border-color</span></td><td><span class="code-ref">get-color-role(neutral, muted)</span></td><td>Shared border primitive.</td></tr>
         <tr><td><span class="variable-ref">$border-radius</span></td><td><span class="code-ref">token(radius-sm)</span></td><td>Shared border primitive &mdash; the control corner radius.</td></tr>
-        <tr><td><span class="variable-ref">$form-border-hover</span></td><td><span class="code-ref">get-color(neutral)</span></td><td>Border colour on hover.</td></tr>
+        <tr><td><span class="variable-ref">$form-border-color</span></td><td><span class="code-ref">get-color(neutral)</span></td><td>&rarr; <span class="css-ref">--jf-form-input-border-color</span>. Darker than <span class="variable-ref">$border-color</span>, so the edge of a field stands out from the page by at least 3:1.</td></tr>
+        <tr><td><span class="variable-ref">$form-border-hover</span></td><td><span class="code-ref">get-color-role(neutral, strong)</span></td><td>Border colour on hover.</td></tr>
         <tr><td><span class="variable-ref">$form-focus-border-color</span></td><td><span class="code-ref">get-color(neutral)</span></td><td>Border colour while focused.</td></tr>
         <tr><td><span class="variable-ref">$form-focus-shadow-inner</span></td><td>an inset bevel</td><td>Inner <span class="code-ref">box-shadow</span> on focus.</td></tr>
         <tr><td><span class="variable-ref">$form-focus-shadow-outer</span></td><td>an inset bevel</td><td>Outer <span class="code-ref">box-shadow</span> on focus. The two compose the pressed-in focus look; the keyboard focus ring is separate (<a href="./accessibility.html"><span class="code-ref">%accessible-focus</span></a>).</td></tr>
@@ -418,7 +420,7 @@
       <caption class="screen-reader-text">Form variables &mdash; Range slider</caption>
       <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
       <tbody>
-        <tr><td><span class="variable-ref">$range-thumb-color</span></td><td><span class="code-ref">get-color-role(neutral, muted)</span></td><td>Thumb fill.</td></tr>
+        <tr><td><span class="variable-ref">$range-thumb-color</span></td><td><span class="code-ref">get-color(neutral)</span></td><td>Thumb fill.</td></tr>
         <tr><td><span class="variable-ref">$range-thumb-height</span></td><td><span class="code-ref">get-size(1.5)</span> (24px)</td><td>Thumb height. <span class="variable-ref">$range-thumb-width</span>, <span class="variable-ref">-radius</span> and <span class="variable-ref">$range-track-height</span> are all derived from it, so this one value resizes the whole control.</td></tr>
         <tr><td><span class="variable-ref">$range-thumb-width</span></td><td><span class="variable-ref">$range-thumb-height</span></td><td>Thumb width &mdash; square by default.</td></tr>
         <tr><td><span class="variable-ref">$range-thumb-radius</span></td><td><span class="code-ref">calc($range-thumb-height * 0.5)</span></td><td>Thumb corner radius &mdash; half its height, so a circle.</td></tr>
@@ -432,7 +434,7 @@
         <tr><td><span class="variable-ref">$range-track-height</span></td><td><span class="code-ref">calc($range-thumb-height * 0.5)</span> (12px)</td><td>Track thickness.</td></tr>
         <tr><td><span class="variable-ref">$range-track-radius</span></td><td><span class="variable-ref">$border-radius</span> (<span class="code-ref">radius-sm</span>)</td><td>Track corner radius.</td></tr>
         <tr><td><span class="variable-ref">$range-track-border-width</span></td><td><span class="variable-ref">$border-width</span> (1px)</td><td>Track border width.</td></tr>
-        <tr><td><span class="variable-ref">$range-track-border-color</span></td><td><span class="variable-ref">$border-color</span></td><td>Track border colour.</td></tr>
+        <tr><td><span class="variable-ref">$range-track-border-color</span></td><td><span class="variable-ref">$form-border-color</span></td><td>Track border colour.</td></tr>
         <tr><td><span class="variable-ref">$range-track-shadow-size</span></td><td><span class="code-ref">0px 0px</span></td><td>Track shadow offset.</td></tr>
         <tr><td><span class="variable-ref">$range-track-shadow-blur</span></td><td><span class="code-ref">0px</span></td><td>Track shadow blur.</td></tr>
         <tr><td><span class="variable-ref">$range-track-shadow-color</span></td><td><span class="code-ref">transparent</span></td><td>Track shadow colour &mdash; off by default.</td></tr>
@@ -445,7 +447,7 @@
         <tr><td><span class="css-ref">--jf-form-input-background</span></td><td><span class="variable-ref">$input-background</span></td><td>Control fill.</td></tr>
         <tr><td><span class="css-ref">--jf-form-input-border-width</span></td><td><span class="variable-ref">$border-width</span></td><td>Control border width.</td></tr>
         <tr><td><span class="css-ref">--jf-form-input-border-style</span></td><td><span class="variable-ref">$border-style</span></td><td>Control border style.</td></tr>
-        <tr><td><span class="css-ref">--jf-form-input-border-color</span></td><td><span class="variable-ref">$border-color</span></td><td>Control border colour.</td></tr>
+        <tr><td><span class="css-ref">--jf-form-input-border-color</span></td><td><span class="variable-ref">$form-border-color</span></td><td>Control border colour.</td></tr>
         <tr><td><span class="css-ref">--jf-form-input-border-radius</span></td><td><span class="variable-ref">$border-radius</span></td><td>Control corner radius.</td></tr>
         <tr><td><span class="css-ref">--jf-form-input-placeholder-color</span></td><td><span class="variable-ref">$placeholder-color</span></td><td><span class="code-ref">::placeholder</span> colour.</td></tr>
         <tr><td><span class="css-ref">--jf-form-select-bg-img</span></td><td>the chevron data-URI</td><td>Set by <span class="code-ref">select-bg()</span>. Assign it directly only if you already have an encoded <span class="code-ref">url()</span>.</td></tr>
@@ -473,6 +475,13 @@
         }
       });
     }
+  });
+
+  // Long lines scroll sideways, so code blocks need to take focus (Safari doesn't do it itself)
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      pre.tabIndex = 0;
+    });
   });
 
   // On document ready, set up the letters inside the element to be split into spans
@@ -530,7 +539,7 @@
     function frame() {
       var chars = track.slice();
       chars[pos] = "🪼";
-      document.title = chars.join("");
+      document.title = chars.join("") + " " + originalTitle;
       if (pos === track.length - 1) dir = -1;
       else if (pos === 0) dir = 1;
       pos += dir;

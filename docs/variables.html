@@ -427,6 +427,21 @@
         </td>
         <td>Font weight for h1-h6 tags.</td>
       </tr>
+      <tr>
+        <td><span class="variable-ref">$text-decoration-thickness</span></td>
+        <td><span class="code-ref">1px</span></td>
+        <td>Thickness of every underline and strike-through: links, <span class="code-ref">&lt;ins&gt;</span>, <span class="code-ref">&lt;del&gt;</span> and ghost buttons. Each is written in full, so a later <span class="code-ref">text-decoration-thickness</span>, <span class="code-ref">-style</span> or <span class="code-ref">-color</span> overrides just that part.</td>
+      </tr>
+      <tr>
+        <td><span class="variable-ref">$text-decoration-style</span></td>
+        <td><span class="code-ref">solid</span></td>
+        <td>Style of the same lines. Links that open a tooltip stay <span class="code-ref">dotted</span>.</td>
+      </tr>
+      <tr>
+        <td><span class="variable-ref">$text-decoration-color</span></td>
+        <td><span class="code-ref">currentColor</span></td>
+        <td>Colour of the same lines.</td>
+      </tr>
     </tbody>
   </table>
 
@@ -477,12 +492,12 @@
       </tr>
       <tr>
         <td><span class="variable-ref">$color-text-muted-mix</span></td>
-        <td>70%</td>
-        <td rowspan="2"><span class="code-ref">color-mix()</span> ratio (in <span class="code-ref">srgb</span>) of <span class="variable-ref">$color-text</span> toward <span class="code-ref">--jf-color-surface</span>. Higher = closer to full text colour = less faded. <span class="variable-ref">$color-text-muted-mix</span> backs <span class="code-ref">--jf-color-text-muted</span>; <span class="variable-ref">$color-text-subtle-mix</span> (60%) backs the fainter <span class="code-ref">--jf-color-text-subtle</span>. Baked at build; not a token.</td>
+        <td>80%</td>
+        <td rowspan="2"><span class="code-ref">color-mix()</span> ratio (in <span class="code-ref">srgb</span>) of <span class="variable-ref">$color-text</span> toward <span class="code-ref">--jf-color-surface</span>. Higher = closer to full text colour = less faded. <span class="variable-ref">$color-text-muted-mix</span> backs <span class="code-ref">--jf-color-text-muted</span>; <span class="variable-ref">$color-text-subtle-mix</span> backs the fainter <span class="code-ref">--jf-color-text-subtle</span>. <span class="css-ref">.bg-*</span> classes and coloured callouts use more than this if they need it to stay readable. Baked at build; not a token.</td>
       </tr>
       <tr>
         <td><span class="variable-ref">$color-text-subtle-mix</span></td>
-        <td>60%</td>
+        <td>70%</td>
       </tr>
       <tr>
         <td><span class="variable-ref">$color-headings-preferred</span></td>
@@ -559,7 +574,7 @@
       <tr>
         <td><span class="variable-ref">$dark-link-visited-color-shade</span></td>
         <td>400</td>
-        <td>Visited-link text is the one place that reuses <span class="italic">muted</span> as a <em>text</em> colour rather than a background/border fill &mdash; and <span class="italic">muted</span>'s dark shade (700, above) is tuned for the fills, too dark to read on the dark canvas. This setting repoints <span class="code-ref">--jf-link-color-visited</span> only, in dark mode, to a lighter shade that clears WCAG AA against <span class="variable-ref">$dark-body-background-color</span> across the default palette. Retuning <span class="variable-ref">$dark-color-role-shades</span>'s <span class="italic">muted</span> instead would "fix" this at the cost of washing out every table-hover row, callout/accordion/form border, and modal button fill in dark mode.</td>
+        <td>The shade of <span class="variable-ref">$link-color</span> for visited links in dark mode. The light one is <a href="#anchors"><span class="variable-ref">$link-visited-color-shade</span></a>.</td>
       </tr>
       <tr>
         <td><span class="variable-ref">$dark-shadow-color</span></td>
@@ -587,7 +602,12 @@
       <tr>
         <td><span class="variable-ref">$link-color</span></td>
         <td><span class="code-ref">primary</span></td>
-        <td>The palette <span class="bold">family</span> for links (not a colour). All three default link tokens are step-role aliases of it so they flip in dark mode: <span class="code-ref">--jf-link-color-default</span> = <span class="italic">emphasis</span>, <span class="code-ref">--jf-link-color-default-active</span> = <span class="italic">strong</span>, <span class="code-ref">--jf-link-color-default-visited</span> = <span class="italic">muted</span>. Change the treatments globally with <span class="variable-ref">$color-role-shades</span> (the <span class="italic">emphasis</span> / <span class="italic">strong</span> / <span class="italic">muted</span> entries), or per site by overriding the custom properties. For a single <span class="css-ref">.bg-*</span> surface instead, set <span class="code-ref">--jf-link-color</span> / <span class="code-ref">-active</span> / <span class="code-ref">-visited</span> scoped to that surface &mdash; see <a href="./theme-colors.html#surfaces">Theme colours</a>; every surface resets these three to <span class="code-ref">initial</span> on itself, so the override doesn't leak into surfaces nested inside it. <br><br><span class="bold">Breaking change in v5:</span> <span class="variable-ref">$link-active</span> and <span class="variable-ref">$link-visited</span> have been removed &mdash; set the custom properties, or <span class="variable-ref">$link-color</span> to a different family. <span class="bold">Renamed:</span> the ambient tokens moved to <span class="code-ref">--jf-link-color-default*</span>; the short <span class="code-ref">--jf-link-color*</span> names are now the per-surface override.</td>
+        <td>The palette <span class="bold">family</span> for links (not a colour). It sets three tokens, which change in dark mode: <span class="code-ref">--jf-link-color-default</span> = <span class="italic">emphasis</span>, <span class="code-ref">--jf-link-color-default-active</span> = <span class="italic">strong</span>, <span class="code-ref">--jf-link-color-default-visited</span> = <span class="variable-ref">$link-visited-color-shade</span>. Change the first two with <span class="variable-ref">$color-role-shades</span>, or per site by overriding the custom properties. For a single <span class="css-ref">.bg-*</span> surface instead, set <span class="code-ref">--jf-link-color</span> / <span class="code-ref">-active</span> / <span class="code-ref">-visited</span> scoped to that surface &mdash; see <a href="./theme-colors.html#surfaces">Theme colours</a>; every surface resets these three to <span class="code-ref">initial</span> on itself, so the override doesn't leak into surfaces nested inside it. <br><br><span class="bold">Breaking change in v5:</span> <span class="variable-ref">$link-active</span> and <span class="variable-ref">$link-visited</span> have been removed &mdash; set the custom properties, or <span class="variable-ref">$link-color</span> to a different family. <span class="bold">Renamed:</span> the ambient tokens moved to <span class="code-ref">--jf-link-color-default*</span>; the short <span class="code-ref">--jf-link-color*</span> names are now the per-surface override.</td>
+      </tr>
+      <tr>
+        <td><span class="variable-ref">$link-visited-color-shade</span></td>
+        <td>800</td>
+        <td>The shade of <span class="variable-ref">$link-color</span> for visited links. In dark mode it's <span class="variable-ref">$dark-link-visited-color-shade</span>.</td>
       </tr>
     </tbody>
   </table>
@@ -626,7 +646,7 @@
       <tr><th scope="row"><a href="./callouts.html#overriding">Callouts</a></th><td><span class="variable-ref">$generate-callouts</span>, <span class="variable-ref">$callout-padding</span> / <span class="variable-ref">-border-*</span>, <span class="code-ref">--jf-callout-bg-color</span> / <span class="code-ref">-color</span> / <span class="code-ref">-border-color</span> / <span class="code-ref">-heading-color</span> / <span class="code-ref">-link-color</span></td></tr>
       <tr><th scope="row"><a href="./cards.html#overriding">Cards</a></th><td><span class="variable-ref">$card-padding</span>, <span class="code-ref">--jf-card-padding-x</span> / <span class="code-ref">-y</span>, <span class="variable-ref">$card-border-radius</span> / <span class="variable-ref">-width</span> / <span class="variable-ref">-style</span>, <span class="code-ref">--jf-card-*</span> (on <span class="css-ref">.card</span>)</td></tr>
       <tr><th scope="row"><a href="./accordions.html#overriding">Accordions</a></th><td><span class="variable-ref">$generate-accordion-modifiers</span>, <span class="variable-ref">$accordion-padding-*</span> / <span class="variable-ref">-heading-*</span> / <span class="variable-ref">-border-radius</span>, <span class="code-ref">--jf-accordion-heading-*</span></td></tr>
-      <tr><th scope="row"><a href="./overlays.html#overriding">Tooltips &amp; toggletips</a></th><td><span class="variable-ref">$tooltip-position</span> / <span class="variable-ref">-gap</span> / <span class="variable-ref">-slide</span> / <span class="variable-ref">-padding-*</span> / <span class="variable-ref">-max-width</span> / <span class="variable-ref">-border-radius</span> / <span class="variable-ref">-card-delay-end</span>, <span class="variable-ref">$toggletip-size</span> / <span class="variable-ref">-icon-svg</span>, <span class="code-ref">--jf-popover-*</span> (on the popover)</td></tr>
+      <tr><th scope="row"><a href="./overlays.html#overriding">Tooltips &amp; toggletips</a></th><td><span class="variable-ref">$tooltip-position</span> / <span class="variable-ref">-gap</span> / <span class="variable-ref">-slide</span> / <span class="variable-ref">-padding-*</span> / <span class="variable-ref">-max-width</span> / <span class="variable-ref">-border-radius</span> / <span class="variable-ref">-delay-end</span>, <span class="variable-ref">$toggletip-size</span> / <span class="variable-ref">-icon-svg</span>, <span class="code-ref">--jf-popover-*</span> (on the popover)</td></tr>
       <tr><th scope="row"><a href="./overlays.html#overriding">Panels</a></th><td><span class="variable-ref">$panel-width</span> / <span class="variable-ref">-max-width</span> / <span class="variable-ref">-padding</span> / <span class="variable-ref">-backdrop-color</span> / <span class="variable-ref">-transition-*</span> / <span class="variable-ref">-sheet-*</span> / <span class="variable-ref">-close-*</span>, <span class="code-ref">--jf-panel-max-width</span> / <span class="code-ref">-padding</span> (on <span class="css-ref">dialog.panel</span>)</td></tr>
       <tr><th scope="row"><a href="./overlays.html#overriding">Modals</a></th><td><span class="variable-ref">$modal-max-width</span> / <span class="variable-ref">-padding</span> / <span class="variable-ref">-outer-margin</span> / <span class="variable-ref">-border-*</span> / <span class="variable-ref">-backdrop-*</span>, <span class="code-ref">--jf-modal-max-width</span> / <span class="code-ref">-padding</span> (on <span class="css-ref">dialog.modal</span>)</td></tr>
       <tr><th scope="row"><a href="./forms.html#overriding">Forms</a></th><td><span class="variable-ref">$form-items</span>, <span class="variable-ref">$form-accent-color</span>, border primitives (<span class="variable-ref">$border-width</span> / <span class="variable-ref">-style</span> / <span class="variable-ref">-color</span> / <span class="variable-ref">-radius</span>), focus / label / select / range, <span class="code-ref">--jf-form-input-*</span> (global)</td></tr>
@@ -681,6 +701,11 @@
         <td>The offset used for the outline when an element receives keyboard-focus.</td>
       </tr>
       <tr>
+        <td><span class="variable-ref">$tap-target-size</span></td>
+        <td>44px</td>
+        <td>The smallest tap area for small controls, such as toggletips, close buttons and mobile menu links. A control drawn smaller gets an invisible tap area this size around it.</td>
+      </tr>
+      <tr>
         <td><span class="variable-ref">$force-color-contrast-ratio</span></td>
         <td>true</td>
         <td>Whether to force color to black when using <span class="code-ref">choose-contrast-color()</span> if the <span class="variable-ref">$color-text</span> does not have sufficient contrast.</td>
@@ -699,6 +724,11 @@
         <td><span class="variable-ref">$contrast-lint-threshold</span></td>
         <td>4.5</td>
         <td>The minimum WCAG contrast ratio a pair must reach before <span class="variable-ref">$contrast-lint-warn</span> will report it as a failure &mdash; 4.5:1 is WCAG AA for normal text; use 3 to lint against the AA large-text exception instead (18px normal weight or ~19px/14pt bold and up).</td>
+      </tr>
+      <tr>
+        <td><span class="variable-ref">$contrast-lint-threshold-non-text</span></td>
+        <td>3</td>
+        <td>The contrast a focus ring needs against a <span class="css-ref">.bg-*</span> surface (WCAG AA for UI parts). Below it, the ring on that surface switches to the surface's text colour. Raise it to be stricter; don't go below 3, or rings can fail WCAG AA. The build warns if you do.</td>
       </tr>
 
       <tr>
@@ -763,6 +793,13 @@
     }
   });
 
+  // Long lines scroll sideways, so code blocks need to take focus (Safari doesn't do it itself)
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      pre.tabIndex = 0;
+    });
+  });
+
   // On document ready, set up the letters inside the element to be split into spans
   document.addEventListener("DOMContentLoaded", function () {
     let itemToChange = document.querySelector("#debounce-example");
@@ -818,7 +855,7 @@
     function frame() {
       var chars = track.slice();
       chars[pos] = "🪼";
-      document.title = chars.join("");
+      document.title = chars.join("") + " " + originalTitle;
       if (pos === track.length - 1) dir = -1;
       else if (pos === 0) dir = 1;
       pos += dir;

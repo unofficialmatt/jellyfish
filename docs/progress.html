@@ -153,25 +153,25 @@
 <div class="section is-tight bg-base">
   <p class="standfirst">Styling for the native <span class="code-ref">&lt;progress&gt;</span> element. Add <span class="css-ref">.progress</span>.</p>
   <pre class="language-markup"><code><!--
-    <progress class="progress" value="70" max="100">70%</progress>
-    <progress class="progress">Loading…</progress>
+    <progress class="progress" value="70" max="100" aria-label="Uploading photo">70%</progress>
+    <progress class="progress" aria-label="Loading results">Loading…</progress>
     --></code></pre>
-  <p>Give it a <span class="code-ref">value</span> for a known amount; omit <span class="code-ref">value</span> for an indeterminate, animated bar. The text content is the fallback / accessible name.</p>
-  <progress class="progress" value="70" max="100">70%</progress>
-  <progress class="progress">Loading…</progress>
+  <p>Give it a <span class="code-ref">value</span> for a known amount; omit <span class="code-ref">value</span> for an indeterminate, animated bar. Name each bar with <span class="code-ref">aria-label</span>, or a <span class="code-ref">&lt;label&gt;</span> pointing at its <span class="code-ref">id</span>. The text inside is only a fallback for very old browsers, so screen readers don't read it.</p>
+  <progress class="progress" value="70" max="100" aria-label="Uploading photo">70%</progress>
+  <progress class="progress" aria-label="Loading results">Loading…</progress>
 </div>
 
 <div class="section is-tight bg-base">
   <h2 class="h3">Colours</h2>
   <p>A palette-family class recolours the fill: <span class="css-ref">.primary</span>, <span class="css-ref">.secondary</span>, <span class="css-ref">.success</span>, <span class="css-ref">.warning</span>, <span class="css-ref">.error</span>, or <span class="css-ref">.soft</span>. New families in <a href="./theme-colors.html"><span class="variable-ref">$colors</span></a> get a variant automatically.</p>
-  <progress class="progress primary" value="45" max="100">45%</progress>
-  <progress class="progress success">Loading&hellip;</progress>
-  <progress class="progress error" value="20" max="100">20%</progress>
+  <progress class="progress primary" aria-label="Primary example" value="45" max="100">45%</progress>
+  <progress class="progress success" aria-label="Success example">Loading&hellip;</progress>
+  <progress class="progress error" aria-label="Error example" value="20" max="100">20%</progress>
 </div>
 
 <div class="section is-tight bg-base">
   <h2 class="h3">Motion</h2>
-  <p>The indeterminate sweep respects <span class="code-ref">prefers-reduced-motion</span> &mdash; it slows to a crawl rather than stopping, since an indeterminate bar still has to signal activity. In Windows High Contrast mode it becomes a pulsing <span class="code-ref">Highlight</span> bar.</p>
+  <p>The indeterminate sweep respects <span class="code-ref">prefers-reduced-motion</span> &mdash; it runs three times slower rather than stopping, since an indeterminate bar still has to signal activity. In Windows High Contrast mode it becomes a pulsing <span class="code-ref">Highlight</span> bar.</p>
 </div>
 
 <div class="section is-tight bg-soft">
@@ -192,7 +192,9 @@
         <tr><td><span class="variable-ref">$progressbar-height</span></td><td><span class="code-ref">get-size(1)</span> (16px)</td><td>Bar thickness.</td></tr>
         <tr><td><span class="variable-ref">$progressbar-border-radius</span></td><td><span class="code-ref">token(radius-md)</span></td><td>Track corner radius.</td></tr>
         <tr><td><span class="variable-ref">$progressbar-value-border-radius</span></td><td><span class="code-ref">token(radius-none)</span> (0)</td><td>Corner radius of the filled portion. Square by default so a part-full bar meets the track edge cleanly.</td></tr>
-        <tr><td><span class="variable-ref">$progressbar-indeterminate-duration</span></td><td><span class="code-ref">10s</span></td><td>One sweep of the indeterminate animation. Slowed, not stopped, under <span class="code-ref">prefers-reduced-motion</span> &mdash; an indeterminate bar still has to signal activity.</td></tr>
+        <tr><td><span class="variable-ref">$progressbar-edge</span></td><td><span class="code-ref">token(border-width-strong) solid token(progress-bar-edge-color)</span></td><td>A line at the end of the filled portion, so it's clear where it stops even when the two colours are close.</td></tr>
+        <tr><td><span class="variable-ref">$progressbar-indeterminate-duration</span></td><td><span class="code-ref">10s</span></td><td>One sweep of the indeterminate animation.</td></tr>
+        <tr><td><span class="variable-ref">$progressbar-indeterminate-duration-reduced</span></td><td><span class="variable-ref">$progressbar-indeterminate-duration</span> &times; 3</td><td>One sweep under <span class="code-ref">prefers-reduced-motion</span>. Slowed, not stopped &mdash; an indeterminate bar still has to signal activity.</td></tr>
       </tbody>
     </table>
     <h4 class="h6">Custom properties</h4>
@@ -200,9 +202,10 @@
       <caption class="screen-reader-text">Progress custom properties</caption>
       <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
       <tbody>
-        <tr><td><span class="css-ref">--jf-progress-bar-color</span></td><td><span class="code-ref">neutral / 500</span></td><td>The filled portion.</td></tr>
-        <tr><td><span class="css-ref">--jf-progress-bar-color-unknown</span></td><td><span class="code-ref">neutral / muted</span></td><td>The indeterminate sweep.</td></tr>
+        <tr><td><span class="css-ref">--jf-progress-bar-color</span></td><td><span class="code-ref">neutral / muted</span></td><td>The filled portion.</td></tr>
+        <tr><td><span class="css-ref">--jf-progress-bar-color-unknown</span></td><td><span class="code-ref">--jf-color-on-{family}-subtle-tint</span></td><td>The indeterminate sweep.</td></tr>
         <tr><td><span class="css-ref">--jf-progress-bar-bg-color</span></td><td><span class="code-ref">neutral / subtle</span></td><td>The track behind the fill.</td></tr>
+        <tr><td><span class="css-ref">--jf-progress-bar-edge-color</span></td><td><span class="code-ref">--jf-color-on-{family}-subtle</span></td><td>The line at the end of the filled portion.</td></tr>
       </tbody>
     </table>
   </div>
@@ -227,6 +230,13 @@
         }
       });
     }
+  });
+
+  // Long lines scroll sideways, so code blocks need to take focus (Safari doesn't do it itself)
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      pre.tabIndex = 0;
+    });
   });
 
   // On document ready, set up the letters inside the element to be split into spans
@@ -284,7 +294,7 @@
     function frame() {
       var chars = track.slice();
       chars[pos] = "🪼";
-      document.title = chars.join("");
+      document.title = chars.join("") + " " + originalTitle;
       if (pos === track.length - 1) dir = -1;
       else if (pos === 0) dir = 1;
       pos += dir;
