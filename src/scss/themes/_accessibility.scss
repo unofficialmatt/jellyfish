@@ -17,6 +17,9 @@
     width: auto;
     display: block;
     z-index: 100000;
+    padding: get-space(2xs);
+    color: token(color-text);
+    background-color: token(color-surface);
   }
 }
 
@@ -47,6 +50,8 @@ button[data-font-size] {
   font-weight: $accessibility-button-font-weight;
   border-block-end: $accessibility-button-border-bottom solid transparent;
   vertical-align: baseline;
+  min-inline-size: get-size(1.5);
+  min-block-size: get-size(1.5);
   &:hover,
   &:focus {
     border-block-end-color: $accessibility-button-hover-border-color;

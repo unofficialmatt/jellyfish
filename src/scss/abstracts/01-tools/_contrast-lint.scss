@@ -1,3 +1,5 @@
+@use "sass:color";
+@use "sass:map";
 @use "sass:list";
 @use "sass:math";
 @use "sass:meta";
@@ -49,7 +51,9 @@
     @return null;
   }
 
-  $threshold: if($threshold == null, $contrast-lint-threshold, $threshold);
+  @if $threshold == null {
+    $threshold: $contrast-lint-threshold;
+  }
   $failures: "";
 
   @each $pair in $pairs {
@@ -73,4 +77,120 @@
 
 @mixin contrast-lint($pairs, $context, $threshold: null) {
   $_: contrast-lint($pairs, $context, $threshold);
+}
+
+// Whether the focus ring stands out from $background.
+@function focus-ring-shows($background) {
+  $score: contrast-score(raw-color($accessibility-focus-color), $background);
+  @return $score == null or $score >= $contrast-lint-threshold-non-text;
+}
+
+// -------------------
+// Readable text colours, held to the same $contrast-lint-threshold.
+// Anything that isn't a plain colour can't be scored, so it's left as it is.
+// -------------------
+
+// How far each try moves the mix
+$_readable-step: 5%;
+
+@function _is-readable($text, $background) {
+  @return wcag.contrast($text, $background) >= $contrast-lint-threshold;
+}
+
+@function _are-colors($values...) {
+  @each $value in $values {
+    @if meta.type-of($value) != "color" {
+      @return false;
+    }
+  }
+  @return true;
+}
+
+// How much of $color can be mixed into $text and still be readable on $background.
+// @return {Number} 100% if $color is readable as it is, 0% if only $text is
+@function readable-amount($color, $text, $background) {
+  $amount: 100%;
+  @if _are-colors($color, $text, $background) {
+    @while $amount >
+      0% and not
+      _is-readable(color.mix($color, $text, $amount), $background)
+    {
+      $amount: $amount - $_readable-step;
+    }
+  }
+  @return $amount;
+}
+
+// The softest mix of $text into $background that's readable, from $amount up.
+@function readable-fade($text, $background, $amount) {
+  @if _are-colors($text, $background) {
+    @while $amount <
+      100% and not
+      _is-readable(color.mix($text, $background, $amount), $background)
+    {
+      $amount: math.min($amount + $_readable-step, 100%);
+    }
+  }
+  @return $amount;
+}
+
+// The first shade of $family from $from, going away from $background, that's
+// readable on it. Null if none is.
+// @param {Boolean} $darker - go towards the darker shades
+@function _readable-shade($family, $from, $darker, $background) {
+  $steps: ();
+  @each $shade, $value in map.get($colors, $family) {
+    @if meta.type-of($value) == "color" {
+      $steps: list.append($steps, $shade);
+    }
+  }
+  @if not $darker {
+    $steps: _reverse($steps);
+  }
+  @each $shade in $steps {
+    @if ($darker and $shade >= $from) or (not $darker and $shade <= $from) {
+      @if _is-readable(get-color-raw($family, $shade), $background) {
+        @return $shade;
+      }
+    }
+  }
+  @return null;
+}
+
+// A family's colour as text on the page: its own shade, or the first one on
+// from it that's readable. The page's text colour if none is.
+// @param {Color} $background - the page background for the theme
+// @return {String} a token
+@function readable-text($family, $background) {
+  $darker: color.channel($background, "lightness", $space: hsl) > 50%;
+  // 500 is the seed shade every ramp is built from
+  $shade: _readable-shade($family, 500, $darker, $background);
+  @if $shade {
+    @return token(color-#{$family}-#{$shade});
+  }
+  @return token(color-text);
+}
+
+// Headings and links on a family's subtle surface: the first shade from strong,
+// going away from the surface, that's readable on it. The surface's own text
+// colour if none is.
+// @param {Map} $shades - $color-role-shades or $dark-color-role-shades
+// @return {String} a token
+@function subtle-tint($family, $shades) {
+  $subtle: map.get($shades, subtle);
+  $strong: map.get($shades, strong);
+  $background: get-color-raw($family, $subtle);
+  $shade: _readable-shade($family, $strong, $strong > $subtle, $background);
+  @if $shade {
+    @return token(color-#{$family}-#{$shade});
+  }
+  @return token(color-on-#{$family}-subtle);
+}
+
+@function _reverse($list) {
+  $out: ();
+  @for $i from list.length($list) through 1 {
+    $out: list.append($out, list.nth($list, $i));
+  }
+  @return $out;
 }

@@ -12,7 +12,7 @@
  *  2. Deep linking — opens the item a URL fragment points into, on same-page
  *     link clicks and on load / hashchange / back-forward. Chromium already
  *     does this (and find-in-page, and `#:~:text=` scroll-to-text) for
- *     <details> natively; this covers Firefox and Safari for plain `#id`.
+ *     <details> natively; this covers older Firefox and Safari for plain `#id`.
  */
 (function () {
   "use strict";
@@ -88,6 +88,10 @@
     e.preventDefault();
     if (location.hash !== link.hash) history.pushState(null, "", link.hash);
     reveal(target);
+    target
+      .closest("details")
+      .querySelector("summary")
+      .focus({ preventScroll: true });
   });
 
   // Cold load with a fragment, manual URL edit, back / forward.

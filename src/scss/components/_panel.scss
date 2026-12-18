@@ -1,6 +1,11 @@
 dialog.panel {
   @include side-panel;
 
+  // It takes focus when it opens as a modal; the ring belongs on its controls
+  &:focus {
+    outline: none;
+  }
+
   &.is-sheet {
     #{token-name("panel-from")}: 0 100%;
     inset-block: auto 0;
@@ -40,7 +45,11 @@ body:has(dialog.panel:modal) {
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-inline: token(panel-padding);
-  padding-block: get-space(3xs);
+  // At least enough that the scroll area doesn't clip focus rings
+  padding-block: max(
+    get-space(3xs),
+    #{$accessibility-focus-outline-width + $accessibility-focus-outline-offset}
+  );
   &:first-child {
     padding-block-start: token(panel-padding);
   }

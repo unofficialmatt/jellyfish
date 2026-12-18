@@ -9,8 +9,11 @@ What has shipped in v5, what's still open, and what was considered and left out.
 - **Docs SEO.** Canonical links, Open Graph tags, JSON-LD (`TechArticle`, `BreadcrumbList`) and an `llms.txt` index.
 - **Migration check on Drupal themes.** Done for WordPress (JellyPress).
 - **Scoped layout in Safari and Firefox.** `scoped-layout-test.html` has eight cases to run through.
-- **Full accessibility walk.** Keyboard and screen reader, across every component.
+- **Accessibility checks by hand.** VoiceOver and NVDA on the overlays, stacked tables and mobile menu; Windows High Contrast on a real machine.
 - **Nested `.grid` in a `.col`.** Its columns don't line up with the outer 12-column grid. `.subgrid-rows` only lines up row heights. To decide: whether to add a `subgrid` version for columns.
+- **Esc in the drill-down menu.** In the slide-in menu, Esc closes the whole menu. It should go up one level and focus that level's button, as it does on the bar, and close the menu only from the top. While a submenu button is the way back, give it an `aria-label` such as "Back to Species". No hidden instruction text. Esc on a popover is the browser's, so test in Chrome, Safari and Firefox.
+- **`.text-{family}` on `bg-*` surfaces.** `--jf-color-{family}-text` is picked against the page only, so `.text-{family}` or an outline button on a `bg-*` can fall below 4.5:1 without a lint warning. Preferred fix: `surface()` picks the shade again against its plain colour.
+- **Coloured callout headings for secondary and warning.** No shade of those families passes on their `-subtle` background (50 light, 800 dark), so the headings use the text colour. Fix: push `-subtle` further from the seed.
 - **`%accessible-focus` as a mixin.** It would add CSS at every use, but the minifier couldn't merge the focus ring rules in a way that breaks them. To decide.
 
 ---
@@ -70,6 +73,7 @@ Each has its own `$generate-*` flag and docs page, uses the semantic tokens, and
 - **Mobile menu:** a `popover` that opens without JavaScript and shares its styles and settings with `.panel`.
 - **Navbar submenus:** each one opens from its own button, deeper levels open in place, and drop-downs flip only when they'd run off the screen. A theme can supply its own buttons or handle the clicks.
 - **Mega menu and drill-down:** `.is-mega-menu` and `.has-drill-down`, separately or together.
+- **Accessibility:** every docs page tested against WCAG 2.2 AA in Chrome, Firefox and Safari's engine, in light and dark. Text, link, border and focus ring contrast fixed, along with modal names, keyboard focus and layout at 400% zoom.
 - **Events:** `jfSubmenuOpened` and `jfSubmenuClosed`.
 - **Smaller additions:** `.eyebrow`, `.button.muted` and the inverse soft surface tokens.
 - **Fixes:** `.bg-*` and `.ratio-*` no longer match CMS classes, cards without a `.card-section` get padding, and focus rings on close buttons aren't cut off.

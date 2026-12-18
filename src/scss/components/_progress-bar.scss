@@ -2,12 +2,12 @@
   .progress {
     #{token-name("progress-bar-bg-color")}: #{get-color-role(neutral, subtle)};
     #{token-name("progress-bar-color")}: #{get-color-role(neutral, muted)};
-    #{token-name("progress-bar-color-unknown")}: #{get-color-role(
-        neutral,
-        muted
+    #{token-name("progress-bar-color-unknown")}: #{token(
+        color-on-neutral-subtle-tint
       )};
+    #{token-name("progress-bar-edge-color")}: #{token(color-on-neutral-subtle)};
     appearance: none;
-    border: none;
+    border: token(border-width) solid #{get-color(neutral)};
     background-color: token(progress-bar-bg-color);
     display: block;
     width: 100%;
@@ -20,11 +20,14 @@
     &::-webkit-progress-bar {
       background-color: token(progress-bar-bg-color);
     }
+    // The line shows where the value ends, as the two colours can be close
     &::-webkit-progress-value {
+      border-inline-end: $progressbar-edge;
       background-color: token(progress-bar-color);
       border-radius: $progressbar-value-border-radius;
     }
     &::-moz-progress-bar {
+      border-inline-end: $progressbar-edge;
       background-color: token(progress-bar-color);
       border-radius: $progressbar-value-border-radius;
     }
@@ -46,15 +49,18 @@
         infinite;
 
       // Slowed, not stopped — an indeterminate bar still has to signal activity.
-      // Floor of 10s (max() picks the largest, so a slower setting still wins).
       @media screen and (prefers-reduced-motion: reduce) {
-        animation-duration: max(10s, #{$progressbar-indeterminate-duration});
+        animation-duration: $progressbar-indeterminate-duration-reduced;
       }
 
       &::-webkit-progress-bar {
         background-color: transparent;
       }
+      &::-webkit-progress-value {
+        border: 0;
+      }
       &::-moz-progress-bar {
+        border: 0;
         background-color: transparent;
       }
     }

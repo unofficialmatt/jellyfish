@@ -1,3 +1,6 @@
+@use "sass:list";
+@use "sass:map";
+
 // Background / "surface" modifiers.
 // Generates a .bg-{family} class for every colour in the palette, plus any
 // extras listed in $background-colors. Putting one on an element turns it into
@@ -42,9 +45,9 @@
 // family's 500 shade), then merge in anything the project added to $background-colors.
 $_bg-classes: ();
 @each $family, $palette in $colors {
-  $_bg-classes: map-merge($_bg-classes, (#{$family}: get-color($family, 500)));
+  $_bg-classes: map.merge($_bg-classes, (#{$family}: get-color($family, 500)));
 }
-$_bg-classes: map-merge($_bg-classes, $background-colors);
+$_bg-classes: map.merge($_bg-classes, $background-colors);
 
 @each $key, $val in $_bg-classes {
   .bg-#{$key} {
@@ -57,14 +60,20 @@ $_bg-classes: map-merge($_bg-classes, $background-colors);
 
     @if $parts {
       // Palette shade: text is the shade's paired "on" colour.
-      $on: get-on-color(nth($parts, 1), nth($parts, 2));
-      @include surface($val, $on, surface-heading-color($bg-color, $on));
+      $on: get-on-color(list.nth($parts, 1), list.nth($parts, 2));
+      @include surface(
+        $val,
+        $on,
+        surface-heading-color($bg-color, $on),
+        $bg-color
+      );
     } @else {
       // Plain colour: work the text and heading colours out at build time.
       @include surface(
         $val,
         surface-contrast-color($bg-color),
-        surface-heading-color($bg-color)
+        surface-heading-color($bg-color),
+        $bg-color
       );
     }
   }

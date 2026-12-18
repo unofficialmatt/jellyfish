@@ -2,6 +2,9 @@
 #{$buttons} {
   #{token-name("button-color-theme")}: #{token(color-#{$button-base-color})};
   #{token-name("button-color-text")}: #{get-on-color($button-base-color)};
+  #{token-name("button-outline-color")}: #{token(
+      color-#{$button-base-color}-text
+    )};
 
   @if $button-hover-value != 500 {
     #{token-name("button-hover-color-theme")}: #{token(
@@ -20,6 +23,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  max-inline-size: 100%;
   cursor: pointer;
   text: {
     decoration: none;
@@ -133,16 +137,14 @@ a.button {
 
   &.outline,
   &.ghost {
-    color: token(button-color-theme);
+    color: token(button-outline-color);
     background-color: transparent;
+    border-color: token(button-outline-color);
   }
   &.ghost {
     @if $button-hover-value != 500 {
-      #{token-name("button-hover-color-text")}: #{token(
-          color-#{$button-base-color}-#{$button-hover-value}
-        )};
-
-      text-decoration: underline;
+      #{token-name("button-hover-color-text")}: #{token(color-text)};
+      text-decoration: underline $text-decoration-thickness $text-decoration-style $text-decoration-color;
       border-color: transparent;
       &:hover,
       &:focus {

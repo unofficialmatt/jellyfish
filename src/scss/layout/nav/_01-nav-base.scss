@@ -1,5 +1,6 @@
 @if ($generate-navbar) == true {
   .navbar {
+    #{token-name("surface-focus-color")}: #{token(navbar-link-color)};
     position: relative;
     // Outer 100% width wrapper usually used with a <nav> element
     background: token(navbar-bg-color);
@@ -69,6 +70,7 @@
         #{token-name("navbar-link-hover-bg-color")}: #{token(
             navbar-sublink-hover-bg-color
           )};
+        #{token-name("surface-focus-color")}: #{token(navbar-link-color)};
         background: token(navbar-link-bg-color);
       }
     }
@@ -89,6 +91,10 @@
     display: flex;
     align-items: center;
     flex-shrink: 0; // Don't allow this to shrink
+    // Inside the edge, so the ring is always on the bar's own colour
+    > a:focus-visible {
+      outline-offset: -$accessibility-focus-outline-width;
+    }
   }
 
   // Elements outside of the primary nav menu that we want to appear in a consistent style to menu links

@@ -16,6 +16,13 @@
     <a href="/species">Find out more<span class="screen-reader-text"> about jellyfish species</span></a>
     --></code></pre>
   <p><a href="#">Find out more<span class="screen-reader-text"> about jellyfish species</span></a> &mdash; visually identical to a plain link; inspect it or turn on a screen reader to find the extra text.</p>
+  <h3 class="h4">Skip link</h3>
+  <p>Text with this class shows again when it's focused, so it makes a skip link too. Put it first in the <span class="code-ref">&lt;body&gt;</span>:</p>
+  <pre class="language-markup"><code><!--
+    <a href="#content" class="screen-reader-text">Skip to content</a>
+    …
+    <main id="content" tabindex="-1">…</main>
+    --></code></pre>
 </div>
 
 <div class="section is-tight bg-base">
@@ -49,7 +56,7 @@
     }
   </code></pre>
   <p>Both arguments must be <em>literal</em> colours, so use <a href="./mixins.html"><span class="code-ref">get-color-raw()</span></a> rather than <span class="code-ref">get-color()</span> &mdash; a <span class="code-ref">var()</span> reference can't be scored at build time. Settings: <a href="./variables.html#accessibility"><span class="variable-ref">$contrast-lint</span></a> (off switch), <span class="variable-ref">$contrast-lint-warn</span> (score silently), <span class="variable-ref">$contrast-lint-threshold</span> (default <span class="code-ref">4.5</span>; <span class="code-ref">3</span> for the AA large-text exception).</p>
-  <p>The linter only sees pairs it's handed. Anything where you set a colour without telling it what's behind &mdash; a <a href="./theme-colors.html#text-modifiers"><span class="css-ref">.text-{family}</span></a> utility, a hand-written rule &mdash; is yours to check.</p>
+  <p>The linter only sees pairs it's handed. A colour you set without telling it what's behind, such as in a rule of your own, is yours to check.</p>
 </div>
 
 <div class="section is-tight bg-base">
@@ -64,13 +71,15 @@
   <h2 class="h3">Font-size control</h2>
   <p>Give any button <span class="code-ref">data-font-size="smaller|default|larger|largest"</span>. The bundled <span class="code-ref">accessibility.js</span> adds the matching <span class="css-ref">.font-size-*</span> class to <span class="code-ref">&lt;html&gt;</span> (a multiplier on <span class="code-ref">--jf-root-font-size</span>, so the whole <span class="code-ref">rem</span> scale grows), stores the choice in <span class="code-ref">localStorage["jf-font-size"]</span>, and sets <span class="code-ref">aria-pressed</span> on the active button. Handled by delegation (CSP-safe); <span class="code-ref">window.setRootFontSize('larger')</span> is exposed for scripts.</p>
   <pre class="language-markup"><code><!--
-    <span class="screen-reader-text">Adjust text size:</span>
-    <button data-font-size="smaller" aria-label="Smaller text">A</button>
-    <button data-font-size="default" aria-label="Default text size">A</button>
-    <button data-font-size="larger"  aria-label="Larger text">A</button>
-    <button data-font-size="largest" aria-label="Largest text">A</button>
-
-    <!-- optional, in <head>, to restore the choice before first paint -->
+    <div role="group" aria-label="Text size">
+      <button type="button" data-font-size="smaller" aria-label="Smaller">A</button>
+      <button type="button" data-font-size="default" aria-label="Default">A</button>
+      <button type="button" data-font-size="larger" aria-label="Larger">A</button>
+      <button type="button" data-font-size="largest" aria-label="Largest">A</button>
+    </div>
+    --></code></pre>
+  <p>Optional, in the <span class="code-ref">&lt;head&gt;</span>, to restore the choice before the page is drawn:</p>
+  <pre class="language-markup"><code><!--
     <script>
       try {
         var s = localStorage.getItem("jf-font-size");
@@ -79,10 +88,11 @@
       } catch (e) {}
     </script>
     --></code></pre>
-  <span class="screen-reader-text">Adjust text size:</span>
-  <button data-font-size="smaller" aria-label="Smaller text">A</button>
-  <button data-font-size="default" aria-label="Default text size">A</button>
-  <button data-font-size="larger" aria-label="Larger text">A</button>
-  <button data-font-size="largest" aria-label="Largest text">A</button>
+  <div role="group" aria-label="Text size">
+    <button type="button" data-font-size="smaller" aria-label="Smaller">A</button>
+    <button type="button" data-font-size="default" aria-label="Default">A</button>
+    <button type="button" data-font-size="larger" aria-label="Larger">A</button>
+    <button type="button" data-font-size="largest" aria-label="Largest">A</button>
+  </div>
 </div>
 @@include('./src/docs/partials/html-footer.html')

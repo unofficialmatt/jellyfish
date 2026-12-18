@@ -1,6 +1,6 @@
 @each $key, $map in $colors {
   .text-#{$key} {
-    color: get-color($key) !important;
+    color: token(color-#{$key}-text) !important;
   }
 }
 

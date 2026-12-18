@@ -2,4 +2,6 @@ $generate-progressbar: true !default;
 $progressbar-height: get-size(1) !default;
 $progressbar-border-radius: token(radius-md) !default;
 $progressbar-value-border-radius: token(radius-none) !default;
+$progressbar-edge: token(border-width-strong) solid token(progress-bar-edge-color) !default;
 $progressbar-indeterminate-duration: 10s !default;
+$progressbar-indeterminate-duration-reduced: $progressbar-indeterminate-duration * 3 !default;

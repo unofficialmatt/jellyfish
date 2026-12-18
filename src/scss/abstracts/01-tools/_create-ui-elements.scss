@@ -6,6 +6,7 @@
     @if $button-base-color != $color {
       #{token-name("button-color-theme")}: #{token(color-#{$color})};
       #{token-name("button-color-text")}: #{get-on-color($color)};
+      #{token-name("button-outline-color")}: #{token(color-#{$color}-text)};
 
       @if $button-hover-value != 500 {
         #{token-name("button-hover-color-theme")}: #{token(
@@ -15,14 +16,6 @@
             $color,
             $button-hover-value
           )};
-      }
-
-      &.ghost {
-        @if $button-hover-value != 500 {
-          #{token-name("button-hover-color-text")}: #{token(
-              color-#{$color}-#{$button-hover-value}
-            )};
-        }
       }
     }
   } @else {
@@ -45,9 +38,11 @@
   @if map.has-key($colors, $color) {
     #{token-name("progress-bar-bg-color")}: #{get-color-role($color, subtle)};
     #{token-name("progress-bar-color")}: #{token(color-#{$color})};
-    #{token-name("progress-bar-color-unknown")}: #{get-color-role(
-        $color,
-        muted
+    #{token-name("progress-bar-color-unknown")}: #{token(
+        color-on-#{$color}-subtle-tint
+      )};
+    #{token-name("progress-bar-edge-color")}: #{token(
+        color-on-#{$color}-subtle
       )};
   } @else {
     @warn "#{$color} was not found in the $colors map. Cannot create a progress bar. Aborting.";
@@ -58,13 +53,21 @@
   @if map.has-key($colors, $color) {
     #{token-name("color-surface")}: #{get-color-role($color, subtle)};
     #{token-name("color-text")}: #{token(color-on-#{$color}-subtle)};
-    #{token-name("callout-heading-color")}: #{get-color-role($color, strong)};
-    #{token-name("callout-border-color")}: #{get-color-role($color, muted)};
-    #{token-name("callout-link-color")}: #{get-color-role($color, emphasis)};
-    #{token-name("callout-link-color-hover")}: #{get-color-role(
-        $color,
-        strong
+    #{token-name("callout-heading-color")}: #{token(
+        color-on-#{$color}-subtle-tint
       )};
+    #{token-name("callout-border-color")}: #{get-color-role($color, muted)};
+
+    // One pair of amounts has to suit both themes
+    $muted: $color-text-muted-mix;
+    $subtle: $color-text-subtle-mix;
+    @each $shades in ($color-role-shades, $dark-color-role-shades) {
+      $background: get-color-raw($color, map.get($shades, subtle));
+      $text: choose-contrast-color($background);
+      $muted: readable-fade($text, $background, $muted);
+      $subtle: readable-fade($text, $background, $subtle);
+    }
+    @include surface-text-tiers($muted, $subtle);
   } @else {
     @warn "#{$color} was not found in the $colors map. Cannot create a callout. Aborting.";
   }

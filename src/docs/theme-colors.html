@@ -11,7 +11,7 @@
 </div>
 <div class="section is-tight bg-base">
   <h2 class="h3" id="roles">Semantic role aliases</h2>
-  <p>Alongside the numbered scale, every family in <span class="variable-ref">$colors</span> emits five semantic aliases so you can reference a step by <span class="bold">intent</span> instead of guessing a number:</p>
+  <p>Alongside the numbered scale, every family in <span class="variable-ref">$colors</span> emits semantic aliases so you can reference a step by <span class="bold">intent</span> instead of guessing a number:</p>
   <table class="is-responsive has-border">
     <thead>
       <tr><th>Alias</th><th>Default shade</th><th>Use for</th></tr>
@@ -19,9 +19,11 @@
     <tbody>
       <tr><td><span class="css-ref">--jf-color-{family}</span></td><td>500</td><td>The colour itself.</td></tr>
       <tr><td><span class="css-ref">--jf-color-{family}-subtle</span></td><td>50</td><td>Faint tinted backgrounds.</td></tr>
-      <tr><td><span class="css-ref">--jf-color-{family}-muted</span></td><td>300</td><td>Borders, low-emphasis fills, visited links.</td></tr>
+      <tr><td><span class="css-ref">--jf-color-{family}-muted</span></td><td>300</td><td>Borders, low-emphasis fills.</td></tr>
       <tr><td><span class="css-ref">--jf-color-{family}-emphasis</span></td><td>700</td><td>Hover &amp; active states, heading tone.</td></tr>
       <tr><td><span class="css-ref">--jf-color-{family}-strong</span></td><td>900</td><td>Text on a tint, strongest headings.</td></tr>
+      <tr><td><span class="css-ref">--jf-color-on-{family}-subtle-tint</span></td><td>&mdash;</td><td>Headings and links on <em>-subtle</em>. Points at <em>-strong</em>, or the next shade on from it that passes 4.5:1 there. If none does, it's <span class="css-ref">--jf-color-on-{family}-subtle</span>, the text colour.</td></tr>
+      <tr><td><span class="css-ref">--jf-color-{family}-text</span></td><td>&mdash;</td><td>The family as text on the page, for <span class="css-ref">.text-{family}</span> and outline and ghost buttons. Points at <span class="code-ref">500</span>, or the next shade on from it that passes 4.5:1. If none does, it's <span class="css-ref">--jf-color-text</span>. Picked separately for light and dark.</td></tr>
     </tbody>
   </table>
   <p><span class="bold">On <span class="code-ref">primary</span>:</span></p>
@@ -79,17 +81,17 @@
   <p>Each modifier sets the background and picks text and heading colours that stay readable on it. The lighter <span class="css-ref">.text-muted</span> and <span class="css-ref">.text-subtle</span> shades re-mix to suit the new background too, and anything nested inside &mdash; headings, cards, callouts, muted text &mdash; picks all of this up on its own:</p>
   <div class="grid">
     <div class="col sm-4 bg-primary demo-panel">
-      <h4>Heading</h4>
+      <h3 class="h4">Heading</h3>
       <p class="text-muted">Muted text</p>
       <p class="text-subtle mbe-0">Subtle text</p>
     </div>
     <div class="col sm-4 bg-soft demo-panel">
-      <h4>Heading</h4>
+      <h3 class="h4">Heading</h3>
       <p class="text-muted">Muted text</p>
       <p class="text-subtle mbe-0">Subtle text</p>
     </div>
     <div class="col sm-4 bg-inverse demo-panel">
-      <h4>Heading</h4>
+      <h3 class="h4">Heading</h3>
       <p class="text-muted">Muted text</p>
       <p class="text-subtle mbe-0">Subtle text</p>
     </div>
@@ -110,16 +112,12 @@
   </div>
   <div class="callout has-icon warning">
     <p class="callout-heading">Links don't change with the surface &mdash; unless you opt one in</p>
-    <p><span class="css-ref">.bg-*</span> deliberately doesn't re-pick link colour for the new background &mdash; a link keeps whatever <span class="code-ref">--jf-link-color-default</span> role alias is already in scope (flips with the theme) by default. On a colour surface where that default doesn't read well, set <span class="code-ref">--jf-link-color</span> (plus <span class="code-ref">-active</span> / <span class="code-ref">-visited</span> for the hover and visited states) scoped to that surface, and run it through the same <a href="./mixins.html">contrast linter</a> the framework itself uses so it's WCAG-checked at build time too. Every <span class="css-ref">.bg-*</span> rule resets these three to <span class="code-ref">initial</span> on itself, so the override can't leak into a surface nested inside it &mdash; in the example above, <span class="code-ref">.bg-base</span> and <span class="code-ref">.bg-secondary</span> would fall straight back to the default link colour without needing their own override too:</p>
+    <p><span class="css-ref">.bg-*</span> deliberately doesn't re-pick link colour for the new background &mdash; a link keeps whatever <span class="code-ref">--jf-link-color-default</span> role alias is already in scope (flips with the theme) by default. On a colour surface where that default doesn't read well, set <span class="code-ref">--jf-link-color</span> (plus <span class="code-ref">-active</span> / <span class="code-ref">-visited</span> for the hover and visited states) on that surface. Its own text colour always passes, and the underline still marks the link. To use another colour, check it with the <a href="./mixins.html">contrast linter</a>. Every <span class="css-ref">.bg-*</span> rule resets these three to <span class="code-ref">initial</span> on itself, so the override can't leak into a surface nested inside it &mdash; in the example above, <span class="code-ref">.bg-base</span> and <span class="code-ref">.bg-secondary</span> would fall straight back to the default link colour without needing their own override too:</p>
     <pre class="language-scss"><code>
       .bg-primary {
-        --jf-link-color: #{get-color-raw(primary, 900)};
-        --jf-link-color-active: #{get-color-raw(primary, 1000)};
-        --jf-link-color-visited: #{get-color-raw(primary, 700)};
-        @include contrast-lint(
-          ("link on .bg-primary" get-color-raw(primary, 900) get-color-raw(primary, 500)),
-          ".bg-primary link override"
-        );
+        --jf-link-color: var(--jf-color-text);
+        --jf-link-color-active: var(--jf-color-text);
+        --jf-link-color-visited: var(--jf-color-text);
       }
     </code></pre>
   </div>
@@ -127,11 +125,12 @@
 <div class="section is-tight bg-base" id="text-modifiers">
   <h2 class="h3">Text modifiers</h2>
   <p>Where a <span class="css-ref">.bg-*</span> class themes a whole surface, these colour text alone. All are <span class="code-ref">!important</span>.</p>
+  <p><span class="css-ref">.text-{family}</span> isn't always the family's <span class="code-ref">500</span>. A light family, such as a yellow or a pale pink, can't be read as text on the page, so the build uses the first darker shade that passes 4.5:1. In dark mode it starts at <span class="code-ref">500</span> again and goes lighter. If no shade passes, it uses the normal text colour. Outline and ghost buttons use the same colour. Very light families also get a darker <span class="code-ref">600</span>&ndash;<span class="code-ref">1000</span>, so they always have a shade that works as text. To use the exact <span class="code-ref">500</span>, use <span class="code-ref">var(--jf-color-{family})</span> instead.</p>
   <table class="is-responsive has-border">
     <caption class="screen-reader-text">Text colour utility classes</caption>
     <thead><tr><th scope="col">Class</th><th scope="col">Colour</th><th scope="col">Flips in dark?</th></tr></thead>
     <tbody>
-      <tr><th scope="row"><span class="css-ref">.text-{family}</span></th><td>That family's <span class="code-ref">500</span> &mdash; one class per family in <span class="variable-ref">$colors</span>.</td><td>No &mdash; it's the numbered primitive, which is the same in both modes.</td></tr>
+      <tr><th scope="row"><span class="css-ref">.text-{family}</span></th><td><span class="css-ref">--jf-color-{family}-text</span>: that family's <span class="code-ref">500</span>, or the nearest shade that passes 4.5:1 on the page background. One class per family in <span class="variable-ref">$colors</span>.</td><td>Yes &mdash; the shade is picked again for dark.</td></tr>
       <tr><th scope="row"><span class="css-ref">.text-muted</span></th><td><span class="code-ref">--jf-color-text-muted</span> &mdash; secondary content, captions.</td><td>Yes &mdash; re-mixes against the current surface.</td></tr>
       <tr><th scope="row"><span class="css-ref">.text-subtle</span></th><td><span class="code-ref">--jf-color-text-subtle</span> &mdash; hints, placeholder-level text.</td><td>Yes &mdash; as above, mixed further.</td></tr>
       <tr><th scope="row"><span class="css-ref">.text-soft</span></th><td><span class="code-ref">--jf-color-text-soft</span> &mdash; the text colour paired with <span class="css-ref">.bg-soft</span>. For text sitting on a soft panel you've painted yourself.</td><td>Yes.</td></tr>
@@ -149,7 +148,7 @@
   </p>
   <div class="callout has-icon warning">
     <p class="callout-heading">Check the contrast yourself</p>
-    <p><span class="css-ref">.text-{family}</span> sets a colour with no knowledge of what's behind it, so it's the one part of the colour system the build-time <a href="./mixins.html">contrast linter</a> can't score. A mid-scale <span class="code-ref">500</span> that reads fine on the page canvas may not clear 4.5:1 on a <span class="css-ref">.bg-*</span> section or once dark mode flips the surface underneath it. For text that has to track its background, reach for a <a href="#roles">role alias</a> (<span class="code-ref">get-color-role($family, strong)</span>) or let the surface supply the colour.</p>
+    <p><span class="css-ref">.text-{family}</span> is only checked against the page background, so it may not pass on a <span class="css-ref">.bg-*</span> section. There, let the surface supply the colour, or use <span class="code-ref">get-color-raw()</span> if you need a family's exact <span class="code-ref">500</span>.</p>
   </div>
 </div>
 <div class="section is-tight bg-base" id="dark-mode">
@@ -184,7 +183,7 @@
   <pre class="language-markup"><code><!--
     <button type="button" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode">…</button>
     --></code></pre>
-  <p>Any <span class="css-ref">[data-theme-toggle]</span> element toggles; <span class="css-ref">[data-theme-set="dark|light|system"]</span> sets a specific mode. A <code class="code-ref">jfThemeChange</code> event fires on <span class="css-ref">&lt;html&gt;</span> with <code class="code-ref">detail.theme</code>. Set <span class="variable-ref">$dark-mode-enabled: false</span> to drop the dark block from the compiled CSS.</p>
+  <p>Any <span class="css-ref">[data-theme-toggle]</span> element toggles; <span class="css-ref">[data-theme-set="dark|light|system"]</span> sets a specific mode. The script keeps <span class="code-ref">aria-pressed</span> up to date on both. A <code class="code-ref">jfThemeChange</code> event fires on <span class="css-ref">&lt;html&gt;</span> with <code class="code-ref">detail.theme</code>. Set <span class="variable-ref">$dark-mode-enabled: false</span> to drop the dark block from the compiled CSS.</p>
   <h3 class="h5">Non-token overrides</h3>
   <p>Reach for a <a href="#roles">semantic token</a> first &mdash; that's what flips automatically. For the rest (an <span class="code-ref">invert()</span> filter on a logo, swapping a background image, anything a token can't express &mdash; useful once Jellyfish is compiled into a WordPress or Drupal theme alongside markup it doesn't own), nest <span class="code-ref">@include in-dark-mode</span> / <span class="code-ref">@include in-light-mode</span> inside the selector that needs it. Each resolves the same three-way precedence as the <a href="#dark-mode">:root</a> block, scoped to that selector:</p>
   <pre class="language-scss"><code>

@@ -107,13 +107,23 @@
     }
   });
 
-  // Reflect state onto toggle buttons for styling / assistive tech.
-  root.addEventListener("jfThemeChange", function (e) {
-    var isDark = e.detail.theme === "dark";
+  // Reflect state onto the controls for styling / assistive tech.
+  function reflect() {
+    var isDark = current() === "dark";
+    var choice = stored() || siteDefault() || "system";
     document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(isDark));
     });
-  });
+    document.querySelectorAll("[data-theme-set]").forEach(function (btn) {
+      btn.setAttribute(
+        "aria-pressed",
+        String(btn.getAttribute("data-theme-set") === choice),
+      );
+    });
+  }
+  root.addEventListener("jfThemeChange", reflect);
+  // The buttons may not exist yet if this runs in <head>
+  document.addEventListener("DOMContentLoaded", reflect);
 
   window.JellyfishTheme = { get: current, set: set, toggle: toggle };
 

@@ -1,3 +1,10 @@
+@use "sass:list";
+
+// WCAG AA asks 3:1 of focus rings and other UI parts
+@if $contrast-lint-threshold-non-text < 3 {
+  @warn "$contrast-lint-threshold-non-text is #{$contrast-lint-threshold-non-text}. Below 3, focus rings can fail WCAG AA.";
+}
+
 // Register the two contextual colour tokens so a nested context can't inherit a
 // stale surface from an ancestor .bg-* section. Surface does NOT inherit — every
 // context (:root, body, each .bg-*) sets its own; the transparent initial is a
@@ -96,17 +103,37 @@
       $link-color,
       strong
     )};
-  #{token-name("link-color-default-visited")}: #{get-color-role(
+  #{token-name("link-color-default-visited")}: #{get-color(
       $link-color,
-      muted
+      $link-visited-color-shade
     )};
+  @include contrast-lint(
+    (
+      (
+        "link"
+          get-color-raw($link-color, role-shade(emphasis))
+          $body-background-color
+      ),
+      (
+        "link active"
+          get-color-raw($link-color, role-shade(strong))
+          $body-background-color
+      ),
+      (
+        "link visited"
+          get-color-raw($link-color, $link-visited-color-shade)
+          $body-background-color
+      )
+    ),
+    "links"
+  );
 
   /* Components - to do move to elements */
   #{token-name("mark-background")}: #{$mark-background-color};
   $mark-on-color: choose-contrast-color($mark-background-color);
   #{token-name("mark-color")}: #{$mark-on-color};
   @include contrast-lint(
-    append((), ("mark" $mark-on-color $mark-background-color), comma),
+    list.append((), ("mark" $mark-on-color $mark-background-color), comma),
     "mark"
   );
 
@@ -116,7 +143,7 @@
   #{token-name("form-input-background")}: #{$input-background};
   #{token-name("form-input-border-width")}: #{$border-width};
   #{token-name("form-input-border-style")}: #{$border-style};
-  #{token-name("form-input-border-color")}: #{$border-color};
+  #{token-name("form-input-border-color")}: #{$form-border-color};
   #{token-name("form-input-border-radius")}: #{$border-radius};
   #{token-name("form-input-placeholder-color")}: #{$placeholder-color};
   @include select-bg();

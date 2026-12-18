@@ -27,6 +27,14 @@
             color-on-#{$key}-#{$shade}
           );
         }
+        #{token-name('color-on-' + $key + '-subtle-tint')}: #{subtle-tint(
+            $key,
+            $color-role-shades
+          )};
+        #{token-name($map-prefix + $key + '-text')}: #{readable-text(
+            $key,
+            raw-color($body-background-color)
+          )};
         #{token-name($map-prefix + $key)}: token(color-#{$key}-500);
         #{token-name('color-on-' + $key)}: token(color-on-#{$key}-500);
 
@@ -71,15 +79,18 @@
 // where it's read, so defining the mix once on :root would lock it to the
 // page's text and background and it would come out grey on every coloured
 // section. Re-declaring it on each surface lets it re-mix for that surface.
-@mixin surface-text-tiers {
+@mixin surface-text-tiers(
+  $muted: $color-text-muted-mix,
+  $subtle: $color-text-subtle-mix
+) {
   #{token-name("color-text-muted")}: color-mix(
     in srgb,
-    #{token(color-text)} #{$color-text-muted-mix},
+    #{token(color-text)} #{$muted},
     #{token(color-surface)}
   );
   #{token-name("color-text-subtle")}: color-mix(
     in srgb,
-    #{token(color-text)} #{$color-text-subtle-mix},
+    #{token(color-text)} #{$subtle},
     #{token(color-surface)}
   );
 }
@@ -87,7 +98,9 @@
 // One declaration for "this element is its own surface". Sets the surface + its
 // paired text (and heading) colour, resets the link-on-surface override, and
 // re-mixes the muted / subtle text tiers against the new surface.
-@mixin surface($surface, $on, $headings: null) {
+// @param {Color} $solid - the surface as a plain colour, if known, to keep the
+//   two tiers readable on it
+@mixin surface($surface, $on, $headings: null, $solid: null) {
   #{token-name("color-surface")}: #{$surface};
   #{token-name("color-text")}: #{$on};
   @if $headings != null {
@@ -96,7 +109,19 @@
   #{token-name("link-color")}: initial;
   #{token-name("link-color-active")}: initial;
   #{token-name("link-color-visited")}: initial;
-  @include surface-text-tiers;
+  #{token-name("surface-focus-color")}: initial;
+  @if $solid {
+    $text: choose-contrast-color($solid);
+    @if not focus-ring-shows($solid) {
+      #{token-name("surface-focus-color")}: #{token(color-text)};
+    }
+    @include surface-text-tiers(
+      readable-fade($text, $solid, $color-text-muted-mix),
+      readable-fade($text, $solid, $color-text-subtle-mix)
+    );
+  } @else {
+    @include surface-text-tiers;
+  }
 }
 
 // jf-dark-tokens repoints the semantic colour tokens and the step-role aliases
@@ -134,6 +159,14 @@
             color-on-#{$family}-#{$shade}
           )};
       }
+      #{token-name("color-on-#{$family}-subtle-tint")}: #{subtle-tint(
+          $family,
+          $dark-color-role-shades
+        )};
+      #{token-name("color-#{$family}-text")}: #{readable-text(
+          $family,
+          raw-color($dark-body-background-color)
+        )};
     }
   }
 
@@ -472,10 +505,22 @@
     @include icon($size);
   }
 
-  // Bigger tap area than the visible icon.
+  @include tap-area($size);
+}
+
+// Grows a small control's tap area to $tap-target-size. The control needs position: relative.
+// @param {Number} $size - the control's visible size
+@mixin tap-area($size) {
+  $size-px: px($size);
+  $target-px: px($tap-target-size);
   &::after {
     @include pseudo;
-    inset: -0.6rem;
+    // Worked out here when it can be: a minifier turns min(0px, …) into the invalid min(0, …)
+    @if meta.type-of($size-px) == "number" and math.compatible($size-px, $target-px) {
+      inset: math.min(0px, math.div($size-px - $target-px, 2));
+    } @else {
+      inset: calc((#{$size} - #{$tap-target-size}) / 2);
+    }
   }
 }
 

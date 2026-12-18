@@ -16,10 +16,10 @@ dialog.modal {
   );
   background-color: token(color-surface);
   color: token(color-text);
+  // Centred without a transform: anchored tooltips inside can't see one
   position: fixed;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  translate: -50% -50%;
+  inset: 0;
+  margin: auto;
   flex-direction: column;
 
   max-height: calc(100% - $modal-outer-margin * 2);
@@ -32,6 +32,11 @@ dialog.modal {
   border-radius: $modal-border-radius;
   overflow: visible;
   padding: token(modal-padding);
+
+  // It takes focus when it opens; the ring belongs on its controls
+  &:focus {
+    outline: none;
+  }
 
   // Closed state + EXIT transition. The close is an opacity-only dissolve at
   // --jf-duration-slow (a touch slower than the entry, so it doesn't blink
@@ -91,10 +96,33 @@ dialog.modal {
 }
 
 .modal-content {
+  // Room inside the scroll area for focus rings, which it would otherwise clip
+  $ring: $accessibility-focus-outline-width + $accessibility-focus-outline-offset;
+  padding: $ring;
+  margin: -$ring;
   overflow-y: auto;
   // Remove margin from last child
   *:last-child {
     margin-block-end: 0;
+  }
+}
+
+// Too short to pin the header and footer (small phones, or zoomed in): scroll the lot
+@media (height < #{$modal-short-screen}) {
+  dialog.modal {
+    max-height: calc(100% - #{$modal-short-screen-margin} * 2);
+    max-width: min(
+      token(modal-max-width),
+      calc(100vw - #{$modal-short-screen-margin} * 2)
+    );
+    overflow: hidden auto;
+  }
+  .modal-header {
+    padding-inline-end: get-size(2);
+  }
+  .modal-content {
+    flex: none;
+    overflow: visible;
   }
 }
 
@@ -160,4 +188,18 @@ body:has(dialog.modal[open]) {
 
 .modal-navigation--prev {
   transform: rotate(180deg);
+}
+
+@media (height < #{$modal-short-screen}) {
+  .modal-navigation {
+    position: static;
+    flex: none;
+    width: auto;
+    transform: none;
+  }
+  .modal-navigation-button {
+    #{token-name("button-color-text")}: #{token(color-text)};
+    #{token-name("button-hover-color-text")}: #{token(color-text)};
+    height: get-size(3);
+  }
 }

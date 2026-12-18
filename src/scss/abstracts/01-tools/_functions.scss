@@ -69,6 +69,14 @@ $role-names: (subtle, muted, emphasis, strong);
   @return $value;
 }
 
+// rem -> px, relative to $root-size. Anything else passes through unchanged.
+@function px($value) {
+  @if meta.type-of($value) == "number" and math.unit($value) == "rem" {
+    @return math.div($value, 1rem) * $root-size;
+  }
+  @return $value;
+}
+
 // Build-time fluid type: a clamp() that slides one font-size to another across
 // a viewport range (defaults to $fluid-min-vw..$fluid-max-vw). $min / $max are
 // px. Formula: https://www.smashingmagazine.com/2022/10/fluid-typography-clamp-sass-functions/

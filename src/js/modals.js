@@ -8,6 +8,7 @@ class jellyfishModals {
     // synchronously, so by the time it fires, a group-navigation openModal()
     // may already have reset this.modalTimer for the *next* modal.
     this.modalTimeOpenByDialog = new WeakMap();
+    this.namedDialogs = new WeakSet();
 
     // Bind the method to the class as it wasn't working otherwise
     this.incrementTimer = this.incrementTimer.bind(this);
@@ -50,6 +51,19 @@ class jellyfishModals {
     }
 
     return "";
+  }
+
+  /**
+   * Labels a dialog with its title, unless the markup already names it.
+   * @param {HTMLElement} dialog - The modal element.
+   * @returns {void}
+   */
+  nameDialog(dialog) {
+    const hasName = dialog.matches("[aria-label], [aria-labelledby]");
+    if (hasName && !this.namedDialogs.has(dialog)) return;
+
+    dialog.setAttribute("aria-label", this.getModalTitle(dialog) || "Dialog");
+    this.namedDialogs.add(dialog);
   }
 
   /**
@@ -210,7 +224,13 @@ class jellyfishModals {
     const dialog = document.getElementById(id);
 
     if (dialog) {
+      this.nameDialog(dialog);
+      // Focus the dialog, not its first control, which could be anything. Tab moves
+      // into it. An [autofocus] inside still wins.
+      dialog.tabIndex = -1;
+      dialog.autofocus = !dialog.querySelector("[autofocus]");
       dialog.showModal();
+      makeScrollable(dialog);
       this.currentModalId = id;
 
       // Clear the previous interval if it exists
@@ -387,7 +407,14 @@ class jellyfishModals {
     button.setAttribute("type", "button"); // Prevent submitting a form method="dialog" the modal may contain
     button.setAttribute("aria-label", ariaLabel);
     button.setAttribute("title", title);
-    button.addEventListener("click", () => this.toggleModal(targetId, true));
+    button.addEventListener("click", () => {
+      this.toggleModal(targetId, true);
+      // Stay on the same arrow in the next modal
+      document
+        .getElementById(targetId)
+        ?.querySelector(`.modal-navigation-button[aria-label="${ariaLabel}"]`)
+        ?.focus();
+    });
     return button;
   }
 
@@ -410,9 +437,7 @@ class jellyfishModals {
       return;
     }
 
-    if (event.key === "Escape" && this.currentModalId) {
-      this.closeModal();
-    } else if (event.key === "ArrowLeft" && this.currentModalId) {
+    if (event.key === "ArrowLeft" && this.currentModalId) {
       const dialog = document.getElementById(this.currentModalId);
       if (dialog) {
         // Find if it has a .modal-navigation--prev button
@@ -433,6 +458,13 @@ class jellyfishModals {
     }
   }
 }
+
+// Safari can't scroll an overflowing area from the keyboard unless it takes focus.
+const makeScrollable = (dialog) => {
+  const content = dialog.querySelector(".modal-content, .panel-content");
+  if (content && content.scrollHeight > content.clientHeight)
+    content.tabIndex = 0;
+};
 
 // Initialize the class
 const modalManager = new jellyfishModals();
@@ -506,6 +538,30 @@ const jellyfishPanels = (() => {
     openAtPointerDown = dialog?.matches(":popover-open") ? dialog : null;
   });
 
+  const setExpanded = (dialog, isOpen) =>
+    document
+      .querySelectorAll(`[data-modal-target="${dialog.id}"]`)
+      .forEach((opener) => opener.setAttribute("aria-expanded", isOpen));
+
+  document.addEventListener("DOMContentLoaded", () =>
+    document
+      .querySelectorAll("dialog[popover][id]")
+      .forEach((dialog) => setExpanded(dialog, false)),
+  );
+
+  // "toggle" doesn't bubble
+  document.addEventListener(
+    "toggle",
+    (event) => {
+      const dialog = event.target;
+      if (!dialog.matches("dialog[popover]")) return;
+      const isOpen = event.newState === "open";
+      if (isOpen) makeScrollable(dialog);
+      setExpanded(dialog, isOpen);
+    },
+    true,
+  );
+
   return { toggle, close, handleKeyDown };
 })();
 
@@ -515,6 +571,8 @@ const jellyfishPanels = (() => {
 document.addEventListener("click", (event) => {
   const opener = event.target.closest("[data-modal-target]");
   if (opener) {
+    // Safari doesn't focus a clicked button, so there'd be nothing to return to
+    opener.focus({ preventScroll: true });
     if (!jellyfishPanels.toggle(opener, event)) {
       modalManager.toggleModal(opener.dataset.modalTarget);
     }
@@ -527,6 +585,28 @@ document.addEventListener("click", (event) => {
     else modalManager.closeModal();
   }
 });
+
+// Esc closes an open tooltip first, and leaves whatever is under it. Browsers close both.
+window.addEventListener(
+  "keydown",
+  (event) => {
+    if (event.key !== "Escape") return;
+    const tip = document.querySelector(
+      "[popover]:is(.tooltip, .card):popover-open",
+    );
+    if (!tip) return;
+    event.preventDefault();
+    tip.hidePopover();
+
+    // Some browsers still send the dialog a cancel after this key
+    const dialog = tip.closest("dialog");
+    if (!dialog) return;
+    const keepOpen = (cancel) => cancel.preventDefault();
+    dialog.addEventListener("cancel", keepOpen, { once: true });
+    setTimeout(() => dialog.removeEventListener("cancel", keepOpen));
+  },
+  true,
+);
 
 // Add eventListener for keydown
 document.addEventListener("keydown", (event) => {

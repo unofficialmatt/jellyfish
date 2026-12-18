@@ -35,15 +35,14 @@
   &:user-invalid,
   &[aria-invalid="true"] {
     #{token-name("form-input-border-color")}: #{get-color(error)};
-  }
-  // Overrides the focus border-color + bevel from utilities/_accessibility.scss
-  // (higher specificity wins regardless of load order).
-  &:user-invalid:focus,
-  &[aria-invalid="true"]:focus {
-    border-color: get-color(error);
-    box-shadow:
-      inset 1px 2px 1px 0 #{get-color-role(error, subtle)},
-      inset -1px -2px 1px 0 #{get-color-role(error, subtle)};
+    &,
+    &:focus {
+      border-color: get-color(error);
+      box-shadow: inset 0 0 0 token(border-width) get-color(error);
+    }
+    @media (forced-colors: active) {
+      border-width: token(border-width-strong);
+    }
   }
 }
 
@@ -76,7 +75,7 @@ input[type="radio"] {
 
 // Field Sets
 fieldset {
-  border: $borders;
+  border: token(border-width) token(border-style) token(border-color);
   border-radius: token(form-input-border-radius);
   padding: token(flow);
   margin: token(flow) 0;
@@ -119,7 +118,9 @@ select {
   background-position: right get-space(2xs) center;
   background-size: get-size(1) get-size(0.75);
   padding-inline-end: calc(get-space(2xs) * 2 + get-space(sm));
-  line-height: get-leading(snug); // looser than %forms' flush so the value isn't clipped
+  line-height: get-leading(
+    snug
+  ); // looser than %forms' flush so the value isn't clipped
 }
 
 // Make color picker look better

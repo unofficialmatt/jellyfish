@@ -26,6 +26,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   line-height: token(root-line-height);
+  overflow-wrap: break-word;
   color: token(color-text);
   background-color: token(color-bg);
   accent-color: $form-accent-color;
@@ -44,7 +45,6 @@ a {
       #{token-name("link-color-visited")},
       #{token(link-color-default-visited)}
     );
-    text-decoration: none;
   }
   &:hover,
   &:focus {

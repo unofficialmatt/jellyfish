@@ -24,7 +24,7 @@
     <div class="col xs-6 sm-3"><img class="ratio-1x1" src="https://picsum.photos/400/600" alt=""></div>
     <div class="col xs-6 sm-3"><img class="ratio-4x3" src="https://picsum.photos/400/600" alt=""></div>
     <div class="col xs-6 sm-3"><img class="ratio-16x9" src="https://picsum.photos/600/400" alt=""></div>
-    <div class="col xs-6 sm-3"><a class="ratio-21x9" href="#"><img src="https://picsum.photos/600/400" alt=""></a></div>
+    <div class="col xs-6 sm-3"><a class="ratio-21x9" href="#"><img src="https://picsum.photos/600/400" alt="A linked photo"></a></div>
   </div>
   <p>The last one is the anchor-wrapped pattern from the code sample above &mdash; the ratio class goes on the <span class="code-ref">&lt;a&gt;</span>, not the <span class="code-ref">&lt;img&gt;</span>, when the image is a link.</p>
 </div>
@@ -78,12 +78,12 @@
   <h2 class="h3">Responsive embeds</h2>
   <p>Wrap an <span class="code-ref">&lt;iframe&gt;</span> in <span class="css-ref">.embed-container</span> for a fluid 16:9 frame. Add a <span class="css-ref">.ratio-*</span> class for another ratio &mdash; those classes work on any element, not just embeds.</p>
   <pre class="language-markup"><code><!--
-    <div class="embed-container"><iframe src="…"></iframe></div>
-    <div class="embed-container ratio-1x1"><iframe src="…"></iframe></div>
+    <div class="embed-container"><iframe src="…" title="What the video is"></iframe></div>
+    <div class="embed-container ratio-1x1"><iframe src="…" title="What the video is"></iframe></div>
     --></code></pre>
   <div class="grid">
-    <div class="embed-container col md-6"><iframe src="https://www.youtube.com/embed/b3B1Jh9Xrow" title="Video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-    <div class="embed-container ratio-1x1 col md-6"><iframe src="https://player.vimeo.com/video/170780266" title="Video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="embed-container col md-6"><iframe src="https://www.youtube.com/embed/b3B1Jh9Xrow" title="YouTube example" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="embed-container ratio-1x1 col md-6"><iframe src="https://player.vimeo.com/video/170780266" title="Vimeo example" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
   </div>
 </div>
 @@include('./src/docs/partials/html-footer.html')

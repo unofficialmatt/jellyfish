@@ -1,8 +1,11 @@
+@use "sass:map";
+@use "sass:meta";
+
 // Create empty maps. This allows the maps to be defined in the project's settings file to override and add any colors as required
 $colors: () !default;
 $background-colors: () !default;
 
-$colors: map-merge(
+$colors: map.merge(
   (
     "primary": #eb567d,
     "secondary": #ffa0cd,
@@ -14,30 +17,43 @@ $colors: map-merge(
   $colors
 );
 
+// Here, not with the other settings, because the palettes below need them
+$body-background-color: #faf9f6 !default;
+$contrast-lint-threshold: 4.5 !default; // WCAG AA, normal text
+
 // A family is declared as a single seed colour and the 25–1000 ramp is built
 // here, so a consumer writes `$colors: ("brand": #0b7)` and never has to call
 // makeColorPalette() themselves. An already-built map is passed through
 // untouched, for the rare hand-tuned ramp.
 $_jf-palettes: ();
 @each $family, $value in $colors {
-  @if type-of($value) == "color" {
-    $_jf-palettes: map-merge($_jf-palettes, ($family: makeColorPalette($value)));
-  } @else if type-of($value) == "map" {
-    $_jf-palettes: map-merge($_jf-palettes, ($family: $value));
+  @if meta.type-of($value) == "color" {
+    $_jf-palettes: map.merge(
+      $_jf-palettes,
+      (
+        $family: makeColorPalette($value, $body-background-color),
+      )
+    );
+  } @else if meta.type-of($value) == "map" {
+    $_jf-palettes: map.merge(
+      $_jf-palettes,
+      (
+        $family: $value,
+      )
+    );
   } @else {
-    @error "$colors family `#{$family}` must be a colour (the seed for a generated ramp) or a map of shades. Got #{type-of($value)}: #{$value}.";
+    @error "$colors family `#{$family}` must be a colour (the seed for a generated ramp) or a map of shades. Got #{meta.type-of($value)}: #{$value}.";
   }
 }
 $colors: $_jf-palettes;
 
 $color-white: #ffffff !default;
 $color-black: #000000 !default;
-$body-background-color: #faf9f6 !default;
 $soft-background-color: $color-white !default;
 
 $color-role-shades: () !default;
 $color-role-shades: check-role-map(
-  map-merge(
+  map.merge(
     (
       subtle: 50,
       muted: 300,
@@ -50,10 +66,11 @@ $color-role-shades: check-role-map(
 );
 
 $link-color: primary !default; // Default family for links, output as css props --link-color-default-*
+$link-visited-color-shade: 800 !default;
 
 $color-text: get-color(neutral, 1000) !default;
-$color-text-muted-mix: 70% !default; // secondary content: captions, .text-muted
-$color-text-subtle-mix: 60% !default; // hint text: ::placeholder, .text-subtle
+$color-text-muted-mix: 80% !default; // secondary content: captions, .text-muted
+$color-text-subtle-mix: 70% !default; // hint text: ::placeholder, .text-subtle
 $color-headings-preferred: get-color(neutral, role-shade(emphasis)) !default;
 
 $mark-background-color: #ffff9d !default;
@@ -70,7 +87,7 @@ $dark-body-background-color: #14171c !default;
 $dark-soft-background-color: #1e222a !default;
 $dark-color-role-shades: () !default;
 $dark-color-role-shades: check-role-map(
-  map-merge(
+  map.merge(
     (
       subtle: 800,
       muted: 700,

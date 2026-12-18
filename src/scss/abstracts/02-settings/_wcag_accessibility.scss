@@ -1,6 +1,7 @@
 $accessibility-focus-color: rgb(0, 140, 255) !default;
 $accessibility-focus-outline-width: 3px !default;
 $accessibility-focus-outline-offset: 2px !default;
+$tap-target-size: 44px !default;
 
 $force-color-contrast-ratio: true !default;
 
@@ -15,4 +16,4 @@ $accessibility-button-active-border-color: get-color(primary) !default;
 
 $contrast-lint: true !default;
 $contrast-lint-warn: true !default;
-$contrast-lint-threshold: 4.5 !default; // WCAG AA, normal text
+$contrast-lint-threshold-non-text: 3 !default; // WCAG AA, focus rings and other UI parts

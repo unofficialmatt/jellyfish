@@ -15,7 +15,11 @@
       size: $chip-font-size;
       weight: $chip-font-weight;
     }
-    color: token(chip-color-text);
+    &,
+    &:link,
+    &:visited {
+      color: token(chip-color-text);
+    }
     background-color: token(chip-color-theme);
     border: {
       color: token(chip-color-theme);

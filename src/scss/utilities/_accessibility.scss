@@ -1,6 +1,6 @@
 @mixin accessible-focus-state {
   outline: $accessibility-focus-outline-width solid
-    token(accessibility-focus-color);
+    #{token-or(surface-focus-color, accessibility-focus-color)};
   outline-offset: $accessibility-focus-outline-offset;
   // z-index: 1;
   //position: relative;
@@ -32,6 +32,21 @@ a {
 // Native <summary> disclosure headings (accordion)
 .accordion-heading {
   @extend %accessible-focus;
+  // Inside, in the text colour: the next heading's background hides the usual ring
+  &:focus-visible {
+    outline-color: currentColor;
+    outline-offset: -$accessibility-focus-outline-width;
+  }
+}
+
+.table-container {
+  @extend %accessible-focus;
+}
+
+// Cards cut off anything outside their edge
+.card > a:focus-visible,
+.card-image a:focus-visible {
+  outline-offset: -$accessibility-focus-outline-width;
 }
 
 // Base Form Elements
@@ -40,6 +55,17 @@ a {
   &:focus {
     border-color: $form-focus-border-color;
     box-shadow: $form-focus-shadow-inner, $form-focus-shadow-outer;
+  }
+}
+
+// Safari doesn't count these as :focus-visible
+[type="date"],
+[type="datetime-local"],
+[type="month"],
+[type="time"],
+[type="week"] {
+  &:focus:focus {
+    @include accessible-focus-state;
   }
 }
 
@@ -99,9 +125,23 @@ a[href^="mailto:"] {
 
 // Forced colours (Windows High Contrast, etc.)
 @media (forced-colors: active) {
+  // Shadows and backdrops are dropped, so overlays need an edge
+  dialog.modal,
+  dialog.panel,
+  .navbar-menu:popover-open,
+  [popover].tooltip,
+  [popover].card {
+    border: token(border-width) solid CanvasText;
+  }
+
+  // Transparent borders show
+  button[data-font-size]:not([aria-pressed="true"]) {
+    border-block-end-color: Canvas;
+  }
+
   .progress {
     background-color: Canvas;
-    border: 1px solid CanvasText;
+    border: token(border-width) solid CanvasText;
 
     &::-webkit-progress-bar {
       background-color: Canvas;

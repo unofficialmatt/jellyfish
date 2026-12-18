@@ -78,14 +78,10 @@
   }
 }
 
-// Longer to reach a card with something to click. Set on the trigger, as that's
+// Time to move the pointer onto the popover. Set on the trigger, as that's
 // where the delay is read; the polyfill reads the custom property.
-:root:has(
-    [popover="hint"].card:popover-open
-      :is(a[href], button, input, select, textarea, summary)
-  )
-  [interestfor] {
-  --interest-delay-end: #{$tooltip-card-delay-end};
+:root:has([popover="hint"]:popover-open) [interestfor] {
+  --interest-delay-end: #{$tooltip-delay-end};
   interest-delay-end: var(--interest-delay-end);
 }
 
@@ -114,11 +110,7 @@ button.toggletip {
     @include icon($toggletip-size);
   }
 
-  // Bigger tap area than the visible icon.
-  &::after {
-    @include pseudo;
-    inset: -0.6rem;
-  }
+  @include tap-area($toggletip-size);
 }
 
 a[interestfor] {

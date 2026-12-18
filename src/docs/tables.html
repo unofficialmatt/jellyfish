@@ -155,11 +155,11 @@
   <h3 class="h4">Method two: .table-container</h3>
   <p>Wrap the table instead of classing it, and it scrolls horizontally rather than reflowing &mdash; far less control (no per-column labelling, no reordering), so reach for it only when a stack genuinely doesn't suit the data.</p>
   <pre class="language-markup"><code><!--
-    <div class="table-container">
+    <div class="table-container" tabindex="0" role="region" aria-label="Jellyfish sizes">
       <table class="has-border table-auto-col">…</table>
     </div>
     --></code></pre>
-  <div class="table-container">
+  <div class="table-container" tabindex="0" role="region" aria-label="Jellyfish sizes">
     <table class="has-border table-auto-col">
       <thead>
         <tr><th scope="col">Species</th><th scope="col">Stinger</th><th scope="col">Habitat</th><th scope="col">How to identify it</th><th scope="col">Average weight</th></tr>

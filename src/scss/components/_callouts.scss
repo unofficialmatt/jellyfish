@@ -4,15 +4,15 @@
       get-color-role(neutral, subtle),
       token(color-on-neutral-subtle)
     );
+    #{token-name("surface-focus-color")}: #{token(color-text)};
     #{token-name("callout-bg-color")}: #{token(color-surface)};
     #{token-name("callout-color")}: #{token(color-text)};
     #{token-name("callout-border-color")}: #{get-color-role(neutral, muted)};
-    #{token-name("callout-link-color")}: #{get-color-role(neutral, emphasis)};
-    #{token-name("callout-link-color-hover")}: #{get-color-role(
-        neutral,
-        strong
+    #{token-name("callout-link-color")}: #{token(callout-heading-color)};
+    #{token-name("callout-link-color-hover")}: #{token(callout-color)};
+    #{token-name("callout-heading-color")}: #{token(
+        color-on-neutral-subtle-tint
       )};
-    #{token-name("callout-heading-color")}: #{get-color-role(neutral, strong)};
     border: {
       width: $callout-border-width;
       style: $callout-border-style;
@@ -43,6 +43,7 @@
       #{token-name("color-surface")}: #{token(color-bg-soft)};
       #{token-name("color-text")}: #{token(color-text-soft)};
       #{token-name("callout-heading-color")}: #{token(color-headings-soft)};
+      #{token-name("surface-focus-color")}: initial;
     }
 
     &.has-icon {
@@ -56,7 +57,7 @@
         @include icon($icon-size);
         content: "";
         position: absolute;
-        background-color: #{token(callout-heading-color)};
+        color: token(callout-heading-color);
         inset-inline-start: $callout-padding;
         inset-block-start: $callout-padding;
       }

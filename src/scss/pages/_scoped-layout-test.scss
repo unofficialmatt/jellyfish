@@ -50,7 +50,7 @@ body.slt {
   }
   .tag-hide.follows-device {
     background: token(color-secondary-100);
-    color: token(color-secondary-900);
+    color: token(color-on-secondary-100);
   }
 
   // The collapse-gotcha repro: a plain control, a sized .grid-scope (fine), an
@@ -68,20 +68,24 @@ body.slt {
     }
     .control {
       background: token(color-primary-50);
+      color: token(color-on-primary-50);
       border: token(border-width) token(border-style) token(color-primary-300);
     }
     .sized {
       background: token(color-success-50);
+      color: token(color-on-success-50);
       border: token(border-width) token(border-style) token(color-success-400);
       width: 12rem;
     }
     .unsized {
       background: token(color-error-100);
+      color: token(color-on-error-100);
       border: token(border-width) token(border-style) token(color-error-400);
     }
   }
   .inline-block-repro {
     display: inline-block;
+    color: token(color-on-error-100);
     background: token(color-error-100);
     border: token(border-width) token(border-style) token(color-error-400);
     padding: token(space-sm);

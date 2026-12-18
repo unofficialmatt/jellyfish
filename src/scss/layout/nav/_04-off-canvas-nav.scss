@@ -11,6 +11,7 @@
       #{token-name("navbar-link-hover-bg-color")}: #{token(
           navbar-sublink-hover-bg-color
         )};
+      #{token-name("surface-focus-color")}: #{token(navbar-link-color)};
       overflow-y: auto;
       overscroll-behavior: contain;
 
@@ -24,7 +25,7 @@
         position: sticky;
         inset-block-start: 0;
         z-index: 1;
-        background-color: token(color-surface);
+        background-color: inherit;
         border-block-end: token(navbar-link-border);
       }
       .panel-header .navbar-item {
@@ -36,6 +37,9 @@
 
       li {
         @include submenu-row;
+        > a {
+          min-block-size: $tap-target-size;
+        }
       }
       &:not(.has-drill-down) {
         @include submenu-indent(3);
@@ -49,10 +53,10 @@
           margin-inline: calc(#{token(navbar-link-padding-x)} * -1);
         }
         &:has(
-            > ul:first-child,
-            > :first-child > ul:first-child,
-            > :first-child > :first-child > ul:first-child
-          ) {
+          > ul:first-child,
+          > :first-child > ul:first-child,
+          > :first-child > :first-child > ul:first-child
+        ) {
           padding-block-start: 0;
         }
       }

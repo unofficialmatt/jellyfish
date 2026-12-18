@@ -32,6 +32,7 @@
 
           &:focus-visible {
             z-index: 6;
+            outline-offset: -$accessibility-focus-outline-width;
           }
         }
         > a:has(+ .submenu-toggle:is(:hover, :focus, [aria-expanded="true"])) {
@@ -52,6 +53,7 @@
             token(navbar-sublink-bg-color),
             token(navbar-sublink-color)
           );
+          #{token-name("surface-focus-color")}: #{token(navbar-link-color)};
           #{token-name("navbar-font-size")}: #{$navbar-sublink-font-size-expanded};
           position: absolute;
           inset-block-start: 100%;

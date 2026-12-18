@@ -8,16 +8,16 @@
 <div class="section is-tight bg-base">
   <p class="standfirst">Jellyfish ships two layout engines that share one class API: <span class="css-ref">.grid</span> (CSS Grid &mdash; the default) and <span class="css-ref">.row</span> (flexbox &mdash; for flex-specific behaviour).</p>
   <p>Both arrange <span class="css-ref">.col</span> children across 12 columns using the same <span class="css-ref">.{breakpoint}-{n}</span> and <span class="css-ref">.order-{breakpoint}-{n}</span> modifiers. Reach for <span class="css-ref">.grid</span> unless you specifically need flex behaviour (grow-to-fill columns, content-sized columns) &mdash; then use <span class="css-ref">.row</span> or <span class="css-ref">.auto-grid</span>.</p>
-  <table class="has-border">
+  <table class="is-responsive has-border">
     <thead>
-      <tr><th></th><th><span class="css-ref">.grid</span></th><th><span class="css-ref">.row</span></th></tr>
+      <tr><th><span class="screen-reader-text">Feature</span></th><th><span class="css-ref">.grid</span></th><th><span class="css-ref">.row</span></th></tr>
     </thead>
     <tbody>
       <tr><td>Engine</td><td>CSS Grid</td><td>Flexbox</td></tr>
       <tr><td>Gutter</td><td>horizontal: <span class="code-ref">column-gap</span> (<span class="code-ref">--jf-grid-gutter</span>); vertical: <span class="code-ref">row-gap</span> = <span class="code-ref">--jf-flow</span></td><td>horizontal: negative margin + <span class="css-ref">.col</span> padding (<span class="code-ref">--jf-grid-gutter</span>); vertical: <span class="code-ref">row-gap</span> = <span class="code-ref">--jf-flow</span></td></tr>
       <tr><td>Bare <span class="css-ref">.col</span> (no size class)</td><td>full width &mdash; add <span class="css-ref">.{bp}-{n}</span> or use <span class="css-ref">.auto-grid</span></td><td>equal share of the row from <span class="code-ref">sm</span> up</td></tr>
       <tr><td><span class="css-ref">.{bp}-auto</span> (content-sized) / <span class="css-ref">.{bp}-0</span> (fill remaining)</td><td>&mdash; (use <span class="css-ref">.row</span>)</td><td>✓</td></tr>
-      <tr><td>Zero gutter</td><td colspan="2"><span class="css-ref">.collapse</span> / <span class="css-ref">.collapse-{bp}</span> / <span class="css-ref">.nocollapse-{bp}</span></td></tr>
+      <tr><td>Zero gutter</td><td colspan="2" data-label="Both"><span class="css-ref">.collapse</span> / <span class="css-ref">.collapse-{bp}</span> / <span class="css-ref">.nocollapse-{bp}</span></td></tr>
       <tr><td>Placement</td><td><span class="css-ref">.col-start</span> / <span class="css-ref">.col-end</span></td><td>&mdash;</td></tr>
       <tr><td>Bleed a sized column (<span class="css-ref">.bleed-start</span> / <span class="css-ref">.bleed-end</span> on a <span class="css-ref">.col</span>)</td><td>✓</td><td>&mdash; (flexbox can't override a fixed column width with a bleed)</td></tr>
       <tr><td>Align internal rows across items</td><td><span class="css-ref">.subgrid-rows</span> + <span class="code-ref">--jf-subgrid-rows</span></td><td>&mdash;</td></tr>
@@ -141,6 +141,7 @@
 <div class="section is-tight bg-base">
   <h2 class="h3">Ordering</h2>
   <p><span class="css-ref">.order-{bp}-{n}</span> works under both engines (it sets CSS <span class="code-ref">order</span>). Columns with no order class keep their source position; reset with <span class="css-ref">.order-{bp}-0</span>.</p>
+  <p>It only moves things visually. Screen readers and the Tab key still follow the source, so don't reorder anything where the sequence matters.</p>
   <pre class="language-markup"><code><!--
       <div class="grid">
         <div class="col md-4 order-md-3">first in source, last at md</div>
@@ -255,7 +256,7 @@
   <h2 class="h3">Containers</h2>
   <p>A <span class="css-ref">.container</span> is full width with the side space applied as <em>padding</em>, computed from <span class="code-ref">100%</span> so it's exact &mdash; content is precisely <span class="code-ref">--jf-container-max</span> once the page is wide enough, <span class="code-ref">--jf-container-gutter</span> otherwise. The knobs are custom properties &mdash; override at <span class="code-ref">:root</span> or on a scope, no recompile:</p>
   <p><span class="bold">See it live:</span> the <a href="./container-test.html">container &amp; bleed test page</a> is a standalone harness (no sidebar, so the viewport maths is honest) with viewport rulers and a live readout for every case below.</p>
-  <table class="has-border">
+  <table class="is-responsive has-border">
     <thead><tr><th>Property</th><th>Default</th><th>What it does</th></tr></thead>
     <tbody>
       <tr><td><span class="code-ref">--jf-container-max</span></td><td>1140px (1280px from <span class="code-ref">xl</span>)</td><td>Content cap &mdash; the widest the content strip gets.</td></tr>
@@ -282,7 +283,7 @@
 
   <h3 class="h4">Full-bleed helpers</h3>
   <p>Any descendant of a <span class="css-ref">.container</span> can break out of it &mdash; the helpers apply a negative <span class="code-ref">margin-inline</span> of <span class="code-ref">--jf-bleed-space</span>:</p>
-  <table class="has-border">
+  <table class="is-responsive has-border">
     <thead><tr><th>Class</th><th>Effect</th></tr></thead>
     <tbody>
       <tr><td><span class="css-ref">.bleed</span></td><td>Both edges to the page edge. Only meaningful in a full-width context (a bare <span class="css-ref">.col</span>, or outside a row/grid).</td></tr>
@@ -367,7 +368,7 @@
 
 <div class="section is-tight bg-base" id="migration">
   <h2 class="h3">v4 &rarr; v5 migration</h2>
-  <table class="has-border">
+  <table class="is-responsive has-border">
     <thead><tr><th>v4</th><th>v5</th></tr></thead>
     <tbody>
       <tr><td><span class="css-ref">.row</span> as your only grid</td><td>Still works &mdash; or switch the class to <span class="css-ref">.grid</span> for the CSS Grid engine (add explicit <span class="css-ref">.{bp}-{n}</span> to any column that relied on flex auto-sizing).</td></tr>

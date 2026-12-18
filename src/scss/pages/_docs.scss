@@ -1,3 +1,13 @@
+// A family's colour as text on the neutral code background, in both themes
+@function code-text($family) {
+  $color: get-color-raw($family);
+  $amount: min(
+    readable-amount($color, get-color-raw(neutral, 1000), get-color-raw(neutral, 50)),
+    readable-amount($color, get-color-raw(neutral, 50), get-color-raw(neutral, 800))
+  );
+  @return color-mix(in srgb, #{get-color($family)} #{$amount}, #{token(color-text)});
+}
+
 :root {
   #{token-name("scroll-offset")}: 7rem;
 }
@@ -30,6 +40,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: get-space(sm);
   margin-inline-start: 1.5ch;
 
@@ -77,6 +88,10 @@
   position: sticky;
   inset-block-start: get-size(2);
   z-index: 1;
+  @include above(md) {
+    max-block-size: calc(100dvh - #{get-size(2)});
+    overflow-y: auto;
+  }
   li + li {
     margin-block-start: get-space(3xs);
   }
@@ -89,6 +104,8 @@
   }
 
   li a {
+    display: inline-block;
+    padding-block: get-size(0.25);
     text-decoration: none;
     &:before {
       content: "#";
@@ -145,6 +162,8 @@
 // Inline references
 %reference {
   @extend %inline-code;
+  #{token-name("color-surface")}: #{token(code-background)};
+  #{token-name("color-text")}: #{token(code-color)};
   font-weight: get-weight(semibold);
   background-color: token(code-background);
   color: token(code-color);
@@ -157,16 +176,17 @@
 
 .css-ref {
   @extend %reference;
-  color: get-color-role(primary, emphasis);
+  color: code-text(primary);
 }
 
 .variable-ref {
   @extend %reference;
-  color: get-color-role(success, emphasis);
+  color: code-text(success);
 }
 
 // Code Block
 pre {
+  @extend %accessible-focus;
   position: relative;
   margin: token(flow) 0 !important;
   font-size: token(font-size-xs) !important;
@@ -188,6 +208,9 @@ pre {
 // on specificity, so background / text / the white text-shadow emboss need
 // !important to drop; the child `code` is beaten on specificity alone.
 pre[class*="language-"] {
+  #{token-name("color-surface")}: #{token(code-background)};
+  #{token-name("color-text")}: #{token(code-color)};
+  @include surface-text-tiers;
   background: token(code-background) !important;
   color: token(code-color) !important;
   text-shadow: none !important;
@@ -228,7 +251,7 @@ pre[class*="language-"] {
   }
 
   .token.punctuation {
-    color: token(color-text-subtle);
+    color: token(color-text-muted);
   }
 
   .token.property,
@@ -238,7 +261,7 @@ pre[class*="language-"] {
   .token.constant,
   .token.symbol,
   .token.deleted {
-    color: get-color-role(warning, emphasis);
+    color: code-text(warning);
   }
 
   .token.selector,
@@ -247,30 +270,31 @@ pre[class*="language-"] {
   .token.char,
   .token.builtin,
   .token.inserted {
-    color: get-color-role(success, emphasis);
+    color: code-text(success);
   }
 
   .token.operator,
   .token.entity,
   .token.url {
-    color: get-color-role(neutral, emphasis);
+    color: code-text(neutral);
   }
 
+  .token.email-link,
   .token.atrule,
   .token.attr-value,
   .token.keyword {
-    color: get-color-role(primary, emphasis);
+    color: code-text(primary);
   }
 
   .token.function,
   .token.class-name {
-    color: get-color-role(secondary, emphasis);
+    color: code-text(secondary);
   }
 
   .token.regex,
   .token.important,
   .token.variable {
-    color: get-color-role(error, emphasis);
+    color: code-text(error);
   }
 
   .token.operator,
@@ -349,7 +373,7 @@ div.code-toolbar {
   //border-block-start: 1px solid get-color(neutral, 100);
   margin-block-start: get-space(xs) !important;
   padding-block-start: get-space(2xs);
-  color: get-color(neutral, 400);
+  color: token(color-text-muted);
   font-size: token(font-size-xs);
   margin-inline-start: -1.5ch;
   font-weight: get-weight(medium);

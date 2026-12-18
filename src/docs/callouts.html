@@ -13,18 +13,20 @@
 <div class="section is-tight bg-base">
   <h2 class="h3">Example</h2>
   <pre class="language-markup"><code><!--
-    <aside class="callout" role="alert">
+    <aside class="callout">
       <h2 class="callout-heading">Important information</h2>
       <p>Jellyfish have no brain, heart, bones or eyes.</p>
       <p><a href="#">Tell me more</a></p>
     </aside>
     --></code></pre>
-  <aside class="callout" role="alert">
+  <aside class="callout">
     <h2 class="callout-heading">Important information</h2>
     <p>Jellyfish have no brain, heart, bones or eyes. They are a smooth, bag-like body and tentacles armed with tiny stinging cells.</p>
     <p><a href="#">Tell me more</a></p>
   </aside>
   <ul>
+    <li>Use <span class="code-ref">&lt;aside&gt;</span> for content that's there when the page loads. If a script adds the callout later, use a <span class="code-ref">&lt;div&gt;</span> with <span class="code-ref">role=&quot;status&quot;</span>, or <span class="code-ref">role=&quot;alert&quot;</span> for something urgent, so it's announced.</li>
+    <li>Colour and icons aren't announced, so say what it is in the text: "Error: your card was declined".</li>
     <li><span class="css-ref">.callout-heading</span> &mdash; an uppercase heading (any <span class="code-ref">&lt;h*&gt;</span> level; sized independently).</li>
     <li>Any <span class="code-ref">&lt;a&gt;</span> inside a <span class="css-ref">.callout</span> is tinted to match it automatically &mdash; no class needed.</li>
   </ul>
@@ -34,12 +36,12 @@
   <h2 class="h3">Colours</h2>
   <p>Add one modifier: <span class="css-ref">.primary</span>, <span class="css-ref">.secondary</span>, <span class="css-ref">.success</span>, <span class="css-ref">.warning</span>, <span class="css-ref">.error</span>, or <span class="css-ref">.soft</span> (a plain neutral callout lifted one step off the canvas). Each retints the fill, border, heading and any link together, and flips with the theme.</p>
   <div class="grid auto-grid" style="--jf-col-min: 320px;">
-    <aside class="callout primary"><h6 class="callout-heading">primary</h6><p>Invertebrates &mdash; no backbone, oxygen absorbed straight through the skin. <a href="#">A link</a></p></aside>
-    <aside class="callout secondary"><h6 class="callout-heading">secondary</h6><p>Invertebrates &mdash; no backbone, oxygen absorbed straight through the skin. <a href="#">A link</a></p></aside>
-    <aside class="callout success"><p>Invertebrates &mdash; no backbone, oxygen absorbed straight through the skin. <a href="#">A link</a></p></aside>
-    <aside class="callout warning"><h6 class="callout-heading">warning</h6><p>Invertebrates &mdash; no backbone, oxygen absorbed straight through the skin. <a href="#">A link</a></p></aside>
-    <aside class="callout error"><h6 class="callout-heading">error</h6><p>Invertebrates &mdash; no backbone, oxygen absorbed straight through the skin. <a href="#">A link</a></p></aside>
-    <aside class="callout soft"><h6 class="callout-heading">soft</h6><p>Invertebrates &mdash; no backbone, oxygen absorbed straight through the skin. <a href="#">A link</a></p></aside>
+    <aside class="callout primary"><h3 class="callout-heading">primary</h3><p>Invertebrates &mdash; no backbone, oxygen absorbed straight through the skin. <a href="#">A link</a></p></aside>
+    <aside class="callout secondary"><h3 class="callout-heading">secondary</h3><p>Invertebrates &mdash; no backbone, oxygen absorbed straight through the skin. <a href="#">A link</a></p></aside>
+    <aside class="callout success"><h3 class="callout-heading">success</h3><p>Invertebrates &mdash; no backbone, oxygen absorbed straight through the skin. <a href="#">A link</a></p></aside>
+    <aside class="callout warning"><h3 class="callout-heading">warning</h3><p>Invertebrates &mdash; no backbone, oxygen absorbed straight through the skin. <a href="#">A link</a></p></aside>
+    <aside class="callout error"><h3 class="callout-heading">error</h3><p>Invertebrates &mdash; no backbone, oxygen absorbed straight through the skin. <a href="#">A link</a></p></aside>
+    <aside class="callout soft"><h3 class="callout-heading">soft</h3><p>Invertebrates &mdash; no backbone, oxygen absorbed straight through the skin. <a href="#">A link</a></p></aside>
   </div>
 </div>
 
@@ -83,19 +85,19 @@
   <p>Because the callout is its own surface, <span class="css-ref">.text-muted</span> and <span class="css-ref">.text-subtle</span> re-mix toward the callout fill, not the page &mdash; so secondary and hint text stay legible on any variant.</p>
   <div class="grid auto-grid" style="--jf-col-min: 320px;">
     <aside class="callout">
-      <h6 class="callout-heading">Default</h6>
+      <h3 class="callout-heading">Default</h3>
       <p>Body text.</p>
       <p class="text-muted">Muted &mdash; secondary content, captions.</p>
       <p class="text-subtle mbe-0">Subtle &mdash; hints, placeholders.</p>
     </aside>
     <aside class="callout primary">
-      <h6 class="callout-heading">On a coloured fill</h6>
+      <h3 class="callout-heading">On a coloured fill</h3>
       <p>Body text.</p>
       <p class="text-muted">Muted, mixed toward the primary fill.</p>
       <p class="text-subtle mbe-0">Subtle, mixed further.</p>
     </aside>
     <aside class="callout soft">
-      <h6 class="callout-heading">Soft</h6>
+      <h3 class="callout-heading">Soft</h3>
       <p>Body text.</p>
       <p class="text-muted">Muted.</p>
       <p class="text-subtle mbe-0">Subtle.</p>
@@ -133,9 +135,9 @@
         <tr><td><span class="css-ref">--jf-callout-bg-color</span></td><td><span class="code-ref">var(--jf-color-surface)</span></td><td>Fill. The callout is its own surface, so set this with <span class="css-ref">--jf-callout-color</span> as a pair.</td></tr>
         <tr><td><span class="css-ref">--jf-callout-color</span></td><td><span class="code-ref">var(--jf-color-text)</span></td><td>Body text colour.</td></tr>
         <tr><td><span class="css-ref">--jf-callout-border-color</span></td><td><span class="code-ref">neutral / muted</span></td><td>Border colour.</td></tr>
-        <tr><td><span class="css-ref">--jf-callout-heading-color</span></td><td><span class="code-ref">neutral / strong</span></td><td><span class="css-ref">.callout-heading</span> colour &mdash; and the <span class="css-ref">.has-icon</span> glyph, which is painted from it.</td></tr>
-        <tr><td><span class="css-ref">--jf-callout-link-color</span></td><td><span class="code-ref">neutral / emphasis</span></td><td>Colour of any <span class="code-ref">&lt;a&gt;</span> inside the callout. No class needed.</td></tr>
-        <tr><td><span class="css-ref">--jf-callout-link-color-hover</span></td><td><span class="code-ref">neutral / strong</span></td><td>Link colour on hover / focus.</td></tr>
+        <tr><td><span class="css-ref">--jf-callout-heading-color</span></td><td><span class="code-ref">--jf-color-on-{family}-subtle-tint</span></td><td><span class="css-ref">.callout-heading</span> colour &mdash; and the <span class="css-ref">.has-icon</span> glyph, which is painted from it.</td></tr>
+        <tr><td><span class="css-ref">--jf-callout-link-color</span></td><td><span class="code-ref">var(--jf-callout-heading-color)</span></td><td>Colour of any <span class="code-ref">&lt;a&gt;</span> inside the callout. No class needed.</td></tr>
+        <tr><td><span class="css-ref">--jf-callout-link-color-hover</span></td><td><span class="code-ref">var(--jf-callout-color)</span></td><td>Link colour on hover / focus.</td></tr>
         <tr><td><span class="css-ref">--jf-icon</span></td><td>an info glyph</td><td>The <span class="css-ref">.has-icon</span> mask. <span class="css-ref">.warning</span> / <span class="css-ref">.error</span> / <span class="css-ref">.success</span> / <span class="css-ref">.icon-help</span> each set their own; override per instance with <span class="code-ref">--jf-icon: url("&hellip;")</span>.</td></tr>
       </tbody>
     </table>

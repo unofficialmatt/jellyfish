@@ -40,7 +40,7 @@
       button.setAttribute("aria-expanded", "false");
       link.after(button);
       const submenu = submenuOf(button);
-      submenu.id ||= `jf-submenu-${++count}`;
+      if (!submenu.id) submenu.id = `jf-submenu-${++count}`;
       button.setAttribute("aria-controls", submenu.id);
     }
   });
@@ -56,8 +56,13 @@
       // In a mega menu the button covers the link, so don't tab to both
       for (const link of menu.querySelectorAll(
         ".is-mega-menu li:not(li li) > a:has(+ .submenu-toggle)",
-      ))
+      )) {
         link.inert = !isDrawer;
+        // An inert link can't say it's the current page, so the button does
+        const current = !isDrawer && link.getAttribute("aria-current");
+        if (current) link.nextElementSibling.setAttribute("aria-current", current);
+        else link.nextElementSibling.removeAttribute("aria-current");
+      }
 
       // Line a drop-down up with the end of its item if it would run off the screen
       for (const submenu of menu.querySelectorAll(
@@ -141,7 +146,8 @@
     clearTimeout(hoverTimer);
     setExpanded(button, !isOpen || button === hoverOpened);
     hoverOpened = null;
-    if (!isDrawer) button.focus(); // Safari doesn't, and the drop-down closes if it shrinks away from the pointer
+    // Safari doesn't focus a clicked button, and a link with no page can't announce that it opened
+    button.focus({ preventScroll: true });
     const drillDown = button.closest(".has-drill-down");
     if (drillDown) drillDown.scrollTop = 0;
   };
@@ -182,10 +188,18 @@
       others.length ? 0 : hoverDelay,
     );
   };
+  // Keeps a focused link clear of the drawer's sticky header, however tall it is
+  const headerSize = new ResizeObserver((entries) => {
+    for (const { target, borderBoxSize } of entries)
+      target.parentElement.style.scrollPaddingBlockStart = `${borderBoxSize[0].blockSize}px`;
+  });
+
   document.addEventListener("DOMContentLoaded", () => {
     for (const menu of menus) {
       menu.addEventListener("pointerenter", onHover, true);
       menu.addEventListener("pointerleave", onHover, true);
+      const header = menu.querySelector(":scope > .panel-header");
+      if (header) headerSize.observe(header);
     }
   });
 
