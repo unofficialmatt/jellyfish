@@ -1,5 +1,7 @@
+@use "sass:map";
+
 @mixin createButton($color) {
-  @if map-has-key($colors, $color) {
+  @if map.has-key($colors, $color) {
     // We don't need to run this if the color is the same as the base color
     @if $button-base-color != $color {
       #{token-name("button-color-theme")}: #{token(color-#{$color})};
@@ -30,7 +32,7 @@
 
 @mixin createChip($color) {
   // If passed string exists in the $colors map, get the value for the tag-color
-  @if map-has-key($colors, $color) {
+  @if map.has-key($colors, $color) {
     #{token-name("chip-color-theme")}: #{token(color-#{$color})};
     #{token-name("chip-color-text")}: #{get-on-color($color)};
   } @else {
@@ -40,7 +42,7 @@
 
 @mixin createProgressBar($color) {
   // If passed string exists in the $colors map, get the value for the bar-color
-  @if map-has-key($colors, $color) {
+  @if map.has-key($colors, $color) {
     #{token-name("progress-bar-bg-color")}: #{get-color-role($color, subtle)};
     #{token-name("progress-bar-color")}: #{token(color-#{$color})};
     #{token-name("progress-bar-color-unknown")}: #{get-color-role(
@@ -53,7 +55,7 @@
 }
 
 @mixin createCallout($color) {
-  @if map-has-key($colors, $color) {
+  @if map.has-key($colors, $color) {
     #{token-name("color-surface")}: #{get-color-role($color, subtle)};
     #{token-name("color-text")}: #{token(color-on-#{$color}-subtle)};
     #{token-name("callout-heading-color")}: #{get-color-role($color, strong)};
@@ -69,7 +71,7 @@
 }
 
 @mixin createTableModifiers($color) {
-  @if map-has-key($colors, $color) {
+  @if map.has-key($colors, $color) {
     table.#{$color} {
       #{token-name("table-border-color")}: #{get-color-role($color, muted)};
       #{token-name("table-stripe-bg-color")}: color-mix(
@@ -117,7 +119,7 @@
 }
 
 @mixin createAccordionTheme($color) {
-  @if map-has-key($colors, $color) {
+  @if map.has-key($colors, $color) {
     #{token-name("accordion-heading-background")}: #{get-color-role(
         $color,
         subtle

@@ -1,3 +1,5 @@
+@use "sass:list";
+
 .hide {
   display: none !important;
 }
@@ -50,7 +52,7 @@ $i in $breakpoints {
   // .hide-above-{last} — share the rule rather than emit the query twice.
   // (It used to be emitted bare, outside any query, which hid it at every width.)
   $hide-above-selector: ".hide-above-#{$point}";
-  @if $loop_count==length($breakpoints) {
+  @if $loop_count==list.length($breakpoints) {
     $hide-above-selector: "#{$hide-above-selector}, .hide-#{$point}";
   }
 

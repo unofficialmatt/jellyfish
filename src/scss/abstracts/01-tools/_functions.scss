@@ -1,3 +1,7 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:meta";
+@use "sass:string";
 @use "sass:math";
 @use "sass-wcag" as wcag;
 @use "to-number" as str;
@@ -20,7 +24,7 @@ $role-names: (subtle, muted, emphasis, strong);
 // @return {Map} $map, unchanged
 @function check-role-map($map, $name) {
   @each $role, $shade in $map {
-    @if not index($role-names, $role) {
+    @if not list.index($role-names, $role) {
       @error "Unknown role `#{$role}` in #{$name}. Roles are fixed: #{$role-names}. Retune an existing role's shade instead of adding a key.";
     }
   }
@@ -59,7 +63,7 @@ $role-names: (subtle, muted, emphasis, strong);
 // unchanged (safe on breakpoint keywords etc.). Used by the type scale, the
 // fluid() maths and the container-query mixins.
 @function rem($value) {
-  @if type-of($value) == "number" and unit($value) == "px" {
+  @if meta.type-of($value) == "number" and math.unit($value) == "px" {
     @return #{_round(math.div($value, $root-size))}rem;
   }
   @return $value;
@@ -82,10 +86,10 @@ $role-names: (subtle, muted, emphasis, strong);
 // The line-height key paired with a font-size step, from $type-leading.
 @function leading-for($step) {
   $step: "#{$step}";
-  @if not map-has-key($type-leading, $step) {
-    @error "'#{$step}' is not in $type-leading. Valid: #{map-keys($type-leading)}.";
+  @if not map.has-key($type-leading, $step) {
+    @error "'#{$step}' is not in $type-leading. Valid: #{map.keys($type-leading)}.";
   }
-  @return map-get($type-leading, $step);
+  @return map.get($type-leading, $step);
 }
 
 // Test if a map has all `$keys` nested within each other.
@@ -94,10 +98,10 @@ $role-names: (subtle, muted, emphasis, strong);
 // @return {Bool} True if all nested keys exist, false otherwise.
 @function map-has-nested-keys($map, $keys...) {
   @each $key in $keys {
-    @if not map-has-key($map, $key) {
+    @if not map.has-key($map, $key) {
       @return false;
     }
-    $map: map-get($map, $key);
+    $map: map.get($map, $key);
   }
   @return true;
 }
@@ -106,13 +110,13 @@ $role-names: (subtle, muted, emphasis, strong);
 // Errors (listing the valid keys) if the key isn't in the map.
 @function _map-token($step, $map, $axis) {
   // digit-first keys like `2xs` arrive as a number+unit, not a string
-  @if not map-has-key($map, $step) {
+  @if not map.has-key($map, $step) {
     $step: "#{$step}";
   }
-  @if map-has-key($map, $step) {
+  @if map.has-key($map, $step) {
     @return var(#{token-name("#{$axis}-#{$step}")});
   }
-  @error "'#{$step}' is not a valid #{$axis} step. Valid: #{map-keys($map)}.";
+  @error "'#{$step}' is not a valid #{$axis} step. Valid: #{map.keys($map)}.";
 }
 
 // Look up a $colors family + shade. _color-token() returns the var() reference
@@ -128,7 +132,7 @@ $role-names: (subtle, muted, emphasis, strong);
   @if not map-has-nested-keys($colors, $base, $shade) {
     @error "'#{$base}' / '#{$shade}' not found in $colors map. Cancelling compile.";
   }
-  @return map-get(map-get($colors, $base), $shade);
+  @return map.get(map.get($colors, $base), $shade);
 }
 
 // The numbered shade a semantic role maps to, from $color-role-shades.
@@ -137,10 +141,10 @@ $role-names: (subtle, muted, emphasis, strong);
 // @param {String} $role - subtle | muted | emphasis | strong
 // @return {Number} e.g. 700
 @function role-shade($role) {
-  @if not map-has-key($color-role-shades, $role) {
-    @error "Role '#{$role}' not in $color-role-shades. Expected: #{map-keys($color-role-shades)}.";
+  @if not map.has-key($color-role-shades, $role) {
+    @error "Role '#{$role}' not in $color-role-shades. Expected: #{map.keys($color-role-shades)}.";
   }
-  @return map-get($color-role-shades, $role);
+  @return map.get($color-role-shades, $role);
 }
 
 // Reference a palette family by semantic role rather than shade number.
@@ -151,10 +155,10 @@ $role-names: (subtle, muted, emphasis, strong);
 // @param {String} $role - subtle | muted | emphasis | strong
 // @return {String} e.g. var(--jf-color-primary-emphasis)
 @function get-color-role($base, $role) {
-  @if not index($role-names, $role) {
+  @if not list.index($role-names, $role) {
     @error "Role '#{$role}' not recognised. Expected: #{$role-names}.";
   }
-  @if not map-has-key($colors, $base) {
+  @if not map.has-key($colors, $base) {
     @error "Family '#{$base}' not found in $colors map. Cancelling compile.";
   }
   @return var(#{token-name("color-#{$base}-#{$role}")});
@@ -163,8 +167,8 @@ $role-names: (subtle, muted, emphasis, strong);
 // Raw length from $sizing-system, for build-time maths and the utility
 // generator. For runtime-themeable spacing use get-space().
 @function get-size($size) {
-  @if map-has-key($sizing-system, $size) {
-    @return map-get($sizing-system, $size);
+  @if map.has-key($sizing-system, $size) {
+    @return map.get($sizing-system, $size);
   }
   @error "'#{$size}' not found in $sizing-system map. Cancelling compile.";
 }
@@ -179,7 +183,7 @@ $role-names: (subtle, muted, emphasis, strong);
 // @param {Number} $shade - shade of $base when it's a family (else ignored)
 // @return {String} e.g. var(--jf-color-on-primary-700)
 @function get-on-color($base, $shade: 500) {
-  @if not map-has-key($colors, $base) {
+  @if not map.has-key($colors, $base) {
     @return _on-surface($base);
   }
   @return _color-token("color-on", $base, $shade);
@@ -223,13 +227,13 @@ $role-names: (subtle, muted, emphasis, strong);
   }
   // (geometry, alpha) is one layer; ((geo,a),(geo,a)) is several — normalise to a list of layers
   $layers: $entry;
-  @if type-of(nth($entry, 2)) == "number" {
-    $layers: append((), $entry);
+  @if meta.type-of(list.nth($entry, 2)) == "number" {
+    $layers: list.append((), $entry);
   }
   $out: ();
   @each $layer in $layers {
-    $mix: #{"color-mix(in srgb, #{token(shadow-color)} #{nth($layer, 2) * $boost}, transparent)"};
-    $out: append($out, #{nth($layer, 1)} #{$mix}, comma);
+    $mix: #{"color-mix(in srgb, #{token(shadow-color)} #{list.nth($layer, 2) * $boost}, transparent)"};
+    $out: list.append($out, #{list.nth($layer, 1)} #{$mix}, comma);
   }
   @return $out;
 }
@@ -300,14 +304,14 @@ $role-names: (subtle, muted, emphasis, strong);
   }
   $parts: palette-ref-parts($bg);
   @if $parts {
-    @return get-on-color(nth($parts, 1), nth($parts, 2));
+    @return get-on-color(list.nth($parts, 1), list.nth($parts, 2));
   }
   // Role alias — var(--jf-color-{family}-{subtle|muted|emphasis|strong}).
-  @if type-of($bg) == "string" {
+  @if meta.type-of($bg) == "string" {
     $needle: "var(" + token-name("color-");
-    @if str-index($bg, $needle) {
+    @if string.index($bg, $needle) {
       @each $role in (subtle, muted, emphasis, strong) {
-        @if str-index($bg, "-#{$role})") {
+        @if string.index($bg, "-#{$role})") {
           @return str-replace($bg, $needle, "var(" + token-name("color-on-"));
         }
       }
@@ -363,8 +367,8 @@ $role-names: (subtle, muted, emphasis, strong);
 
 @function str-reverse($string) {
   $reverse-string: "";
-  @for $i from 1 through str-length($string) {
-    $c: str-slice($string, $i, $i);
+  @for $i from 1 through string.length($string) {
+    $c: string.slice($string, $i, $i);
     $reverse-string: "#{$c}#{$reverse-string}";
   }
   @return $reverse-string;
@@ -372,11 +376,11 @@ $role-names: (subtle, muted, emphasis, strong);
 
 // String replace function
 @function str-replace($string, $search, $replace: "") {
-  $index: str-index($string, $search);
+  $index: string.index($string, $search);
   @if $index {
-    @return str-slice($string, 1, $index - 1) + $replace +
+    @return string.slice($string, 1, $index - 1) + $replace +
       str-replace(
-        str-slice($string, $index + str-length($search)),
+        string.slice($string, $index + string.length($search)),
         $search,
         $replace
       );
@@ -395,29 +399,29 @@ $role-names: (subtle, muted, emphasis, strong);
 // @param {*} $value - the value to inspect
 // @return {List|Null} (family shade), or null if it isn't a palette reference
 @function palette-ref-parts($value) {
-  @if type-of($value) != "string" {
+  @if meta.type-of($value) != "string" {
     @return null;
   }
   $needle: "var(" + token-name("color-");
-  @if not str-index($value, $needle) {
+  @if not string.index($value, $needle) {
     @return null;
   }
   $body: str-replace($value, $needle, "");
   $body: str-replace($body, ")", "");
-  $rev-hyphen: str-index(str-reverse($body), "-");
+  $rev-hyphen: string.index(str-reverse($body), "-");
   @if not $rev-hyphen {
     @return null;
   }
-  $cut: str-length($body) - $rev-hyphen;
-  $family: str-slice($body, 1, $cut);
-  $shade-str: str-slice($body, $cut + 2);
+  $cut: string.length($body) - $rev-hyphen;
+  $family: string.slice($body, 1, $cut);
+  $shade-str: string.slice($body, $cut + 2);
   // The part after the last hyphen has to be all digits to count as a shade —
   // this weeds out role aliases like "primary-emphasis".
-  @for $i from 1 through str-length($shade-str) {
+  @for $i from 1 through string.length($shade-str) {
     @if not
-      index(
+      list.index(
         "0" "1" "2" "3" "4" "5" "6" "7" "8" "9",
-        str-slice($shade-str, $i, $i)
+        string.slice($shade-str, $i, $i)
       )
     {
       @return null;
@@ -434,7 +438,7 @@ $role-names: (subtle, muted, emphasis, strong);
 @function css-prop-to-value($prop) {
   $parts: palette-ref-parts($prop);
   @if $parts {
-    @return get-color-raw(nth($parts, 1), nth($parts, 2));
+    @return get-color-raw(list.nth($parts, 1), list.nth($parts, 2));
   }
   @return $prop;
 }
@@ -447,9 +451,9 @@ $role-names: (subtle, muted, emphasis, strong);
 // @param {Color|String} $value - The color value or CSS custom property reference
 // @return {Color} The resolved Sass color
 @function raw-color($value) {
-  @if type-of($value) ==
+  @if meta.type-of($value) ==
     "string" and
-    str-index($value, "var(" + token-name("color-"))
+    string.index($value, "var(" + token-name("color-"))
   {
     @return css-prop-to-value($value);
   }

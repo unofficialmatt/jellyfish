@@ -1,5 +1,7 @@
+@use "sass:map";
+
 $radius-scale: () !default;
-$radius-scale: map-merge(
+$radius-scale: map.merge(
   (
     "none": 0,
     "xs": get-size(0.125),

@@ -1,3 +1,8 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:meta";
+@use "sass:math";
+
 // Converts a sass map into CSS custom properties. $map-prefix is the map-path
 // segment (e.g. "color-", "font-size-"); the $token-prefix namespace is applied
 // on top by token-name().
@@ -10,7 +15,7 @@
     $palette-on-pairs: () !global;
   }
   @each $key, $value in $map {
-    @if type-of($value) == "map" {
+    @if meta.type-of($value) == "map" {
       /** #{$map-prefix}#{$key} */
       @include map-to-css-properties($value, $map-prefix + $key + "-");
       @if $map-prefix == "color-" {
@@ -27,11 +32,11 @@
 
         @each $sub-key, $sub-value in $value {
           // Skip any non-shade entry a consumer palette might carry.
-          @if type-of($sub-value) == "color" {
+          @if meta.type-of($sub-value) == "color" {
             #{token-name('color-on-' + $key + '-' + $sub-key)}: #{resolve-contrast-color(
                 $sub-value
               )};
-            $palette-on-pairs: append(
+            $palette-on-pairs: list.append(
               $palette-on-pairs,
               (
                 "on-#{$key}-#{$sub-key}"
@@ -120,7 +125,7 @@
 
   // Step-role aliases + their "on" companions, repointed per family.
   @each $family, $palette in $colors {
-    @if type-of($palette) == "map" {
+    @if meta.type-of($palette) == "map" {
       @each $role, $shade in $dark-color-role-shades {
         #{token-name("color-#{$family}-#{$role}")}: #{token(
             color-#{$family}-#{$shade}
@@ -157,12 +162,12 @@
       ("dark headings" get-color-raw(neutral, 25) $bg),
       (
         "dark link"
-          get-color-raw($link-color, map-get($dark-color-role-shades, emphasis))
+          get-color-raw($link-color, map.get($dark-color-role-shades, emphasis))
           $bg
       ),
       (
         "dark link active"
-          get-color-raw($link-color, map-get($dark-color-role-shades, strong))
+          get-color-raw($link-color, map.get($dark-color-role-shades, strong))
           $bg
       ),
       (
@@ -234,7 +239,7 @@
 @mixin motion($properties...) {
   $result: ();
   @each $property in $properties {
-    $result: append($result, #{$property} #{token(transition)}, comma);
+    $result: list.append($result, #{$property} #{token(transition)}, comma);
   }
   transition: $result;
 }
@@ -515,20 +520,20 @@
 }
 
 @mixin h1($important: false) {
-  @include type(map-get($heading-scale, "h1"), $important);
+  @include type(map.get($heading-scale, "h1"), $important);
 }
 @mixin h2($important: false) {
-  @include type(map-get($heading-scale, "h2"), $important);
+  @include type(map.get($heading-scale, "h2"), $important);
 }
 @mixin h3($important: false) {
-  @include type(map-get($heading-scale, "h3"), $important);
+  @include type(map.get($heading-scale, "h3"), $important);
 }
 @mixin h4($important: false) {
-  @include type(map-get($heading-scale, "h4"), $important);
+  @include type(map.get($heading-scale, "h4"), $important);
 }
 @mixin h5($important: false) {
-  @include type(map-get($heading-scale, "h5"), $important);
+  @include type(map.get($heading-scale, "h5"), $important);
 }
 @mixin h6($important: false) {
-  @include type(map-get($heading-scale, "h6"), $important);
+  @include type(map.get($heading-scale, "h6"), $important);
 }

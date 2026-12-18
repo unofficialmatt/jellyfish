@@ -23,9 +23,9 @@
 }
 
 @function _relative-luminance($color) {
-  $r: _linearise-channel(color.red($color));
-  $g: _linearise-channel(color.green($color));
-  $b: _linearise-channel(color.blue($color));
+  $r: _linearise-channel(math.round(color.channel($color, "red", $space: rgb)));
+  $g: _linearise-channel(math.round(color.channel($color, "green", $space: rgb)));
+  $b: _linearise-channel(math.round(color.channel($color, "blue", $space: rgb)));
   @return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
 }
 

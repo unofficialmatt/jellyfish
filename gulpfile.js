@@ -194,7 +194,12 @@ function sassProcess() {
 
   return src(opts.src_dir + "/scss/main.scss")
     .pipe(sourcemaps.init())
-    .pipe(sass({ includePaths: ["node_modules"] }).on("error", sass.logError))
+    .pipe(
+      sass({
+        includePaths: ["node_modules"],
+        silenceDeprecations: ["import", "legacy-js-api"],
+      }).on("error", sass.logError),
+    )
     .pipe(postcss(processors))
     .pipe(rename("jellyfish.min.css"))
     .pipe(

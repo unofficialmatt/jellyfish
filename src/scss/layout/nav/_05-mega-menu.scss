@@ -1,9 +1,7 @@
 @if ($generate-navbar and $generate-mega-menu) {
   // Matches .container
-  $gutter: max(
-    #{token(container-gutter)},
-    calc((100% - #{token(container-max)}) / 2)
-  );
+  $gutter: token(container-gutter);
+  $centred: "(100% - #{token(container-max)}) / 2";
 
   @keyframes mega-menu-fade-in {
     from {
@@ -36,9 +34,7 @@
             z-index: 6;
           }
         }
-        > a:has(
-            + .submenu-toggle:is(:hover, :focus, [aria-expanded="true"])
-          ) {
+        > a:has(+ .submenu-toggle:is(:hover, :focus, [aria-expanded="true"])) {
           color: token(navbar-link-hover-color);
           background-color: token(navbar-link-hover-bg-color);
 
@@ -62,7 +58,7 @@
           inset-inline: 0;
           z-index: 5;
           padding-block: get-space(md);
-          padding-inline: $gutter;
+          padding-inline: max(#{$gutter}, #{$centred});
           color: token(color-text);
           box-shadow: token(shadow-md);
           outline: token(border-width) solid transparent; // Shows in forced colours, where shadows don't
@@ -74,7 +70,11 @@
         > ul {
           display: grid;
           // Line the link text up with the container
-          padding-inline: calc(#{$gutter} - #{token(navbar-link-padding-x)});
+          // Subtracted inside max(), as cssnano can't parse calc(max() - x)
+          padding-inline: max(
+            #{$gutter} - #{token(navbar-link-padding-x)},
+            #{$centred} - #{token(navbar-link-padding-x)}
+          );
           grid-template-columns: repeat(
             token(mega-menu-columns),
             minmax(0, 1fr)

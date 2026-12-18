@@ -1,10 +1,13 @@
+@use "sass:map";
+@use "sass:string";
+
 // Resolve a breakpoint argument to a length: a $breakpoints key -> its value;
 // a bare px value -> itself; anything else -> compile error.
 @function _resolve-bp($value) {
-  @if map-has-key($breakpoints, $value) {
-    @return map-get($breakpoints, $value);
+  @if map.has-key($breakpoints, $value) {
+    @return map.get($breakpoints, $value);
   }
-  @if str-index(#{$value}, "px") {
+  @if string.index(#{$value}, "px") {
     @return $value;
   }
   @error "The breakpoint `#{$value}` is not in $breakpoints and is not a px value. Compile stopping.";

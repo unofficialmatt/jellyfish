@@ -1,3 +1,5 @@
+@use "sass:map";
+
 $root-size: 16px;
 
 // Viewport range the fluid sizes interpolate across — independent of the
@@ -7,7 +9,7 @@ $fluid-min-vw: 320px !default;
 $fluid-max-vw: 1240px !default;
 
 $sizing-system: () !default;
-$sizing-system: map-merge(
+$sizing-system: map.merge(
   (
     0.125: $root-size * 0.125,
     0.25: $root-size * 0.25,
@@ -31,7 +33,7 @@ $sizing-system: map-merge(
 );
 
 $space-scale: () !default;
-$space-scale: map-merge(
+$space-scale: map.merge(
   (
     "3xs": get-size(0.25),
     "2xs": get-size(0.5),

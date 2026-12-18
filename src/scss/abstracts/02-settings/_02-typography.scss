@@ -1,3 +1,5 @@
+@use "sass:map";
+
 // Empty maps so a project's settings file can override / extend them.
 $type-scale: () !default;
 $heading-scale: () !default;
@@ -6,7 +8,7 @@ $type-leading: () !default;
 // The type scale, in rem. xs / sm / base are fixed (reading text and small UI
 // text shouldn't scale with the window); md and up are fluid clamps — each one
 // slides from the previous step's size up to its own.
-$type-scale: map-merge(
+$type-scale: map.merge(
   (
     "xs": rem(12px),
     "sm": rem(14px),
@@ -25,7 +27,7 @@ $type-scale: map-merge(
 
 // Which scale step each heading level uses. Override an entry to resize a
 // level: `$heading-scale: ("h2": "2xl")`.
-$heading-scale: map-merge(
+$heading-scale: map.merge(
   (
     "h1": "4xl",
     "h2": "3xl",
@@ -40,7 +42,7 @@ $heading-scale: map-merge(
 // The line-height (a $leading-scale key) that pairs with each font-size step —
 // bigger text gets tighter leading. Consumed by the type() mixin, so setting a
 // heading size automatically pulls the right leading.
-$type-leading: map-merge(
+$type-leading: map.merge(
   (
     "xs": "base",
     "sm": "base",
@@ -65,7 +67,7 @@ $root-font-size: token(font-size-base) !default;
 $root-line-height: token(leading-base) !default;
 
 $leading-scale: () !default;
-$leading-scale: map-merge(
+$leading-scale: map.merge(
   (
     "flush": 1,
     "tight": 1.2,
@@ -86,7 +88,7 @@ $font-body: token(font-primary) !default;
 $font-headings: token(font-secondary) !default;
 
 $font-weight-scale: () !default;
-$font-weight-scale: map-merge(
+$font-weight-scale: map.merge(
   (
     "hairline": 100,
     "thin": 200,
