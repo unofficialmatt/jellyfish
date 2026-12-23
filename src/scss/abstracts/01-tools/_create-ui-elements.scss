@@ -6,7 +6,6 @@
     @if $button-base-color != $color {
       #{token-name("button-color-theme")}: #{token(color-#{$color})};
       #{token-name("button-color-text")}: #{get-on-color($color)};
-      #{token-name("button-outline-color")}: #{token(color-#{$color}-text)};
 
       @if $button-hover-value != 500 {
         #{token-name("button-hover-color-theme")}: #{token(
@@ -16,6 +15,11 @@
             $color,
             $button-hover-value
           )};
+      }
+
+      // :where() so .bg-* .button.outline in a project still wins
+      &:where(.outline, .ghost) {
+        #{token-name("button-color-text")}: #{token(color-#{$color}-text)};
       }
     }
   } @else {

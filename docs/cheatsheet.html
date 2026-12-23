@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+  <head>
+    <meta charset="utf-8">
+    <title>Cheatsheet ~ 🪼 Jellyfish UI</title>
+    <meta name="description" content="Quick reference for Jellyfish UI v5: which colour function, surface, layout class or mixin to reach for.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      // Pre-paint: apply stored theme + text-size preferences before the first
+      // paint so there's no flash. theme.js / accessibility.js keep these in
+      // sync afterwards.
+      (function () {
+        var el = document.documentElement;
+        try {
+          var t = localStorage.getItem("jf-theme");
+          if (t === "dark" || t === "light") el.classList.add("jf-" + t);
+        } catch (e) {}
+        try {
+          var f = localStorage.getItem("jf-font-size");
+          if (f === "smaller" || f === "larger" || f === "largest") {
+            el.classList.add("font-size-" + f);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../dist/css/jellyfish.min.css" media="all">
+    <link href="./prism.css" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+  </head>
+
+  <body>
+    <a href="#content" class="skip-link">Skip to content</a>
+<div class="container is-wide">
+<div>
+<main id="content" class="content">
+<section class="docs-section">
+<h1 class="section-heading h2">Cheatsheet</h1>
+<div class="section is-tight bg-base">
+  <div class="demo-row">
+    <a href="./getting-started.html">&larr; Full docs</a>
+    <button type="button" class="theme-toggle m-0" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode">
+      <span class="theme-toggle-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+  <nav aria-label="On this page">
+    <ul role="list" class="demo-row">
+      <li class="m-0"><a href="#colour">Colour</a></li>
+      <li class="m-0"><a href="#surfaces">Surfaces</a></li>
+      <li class="m-0"><a href="#dark-mode">Dark mode</a></li>
+      <li class="m-0"><a href="#layout">Layout</a></li>
+      <li class="m-0"><a href="#breakpoints">Breakpoints</a></li>
+      <li class="m-0"><a href="#type">Type</a></li>
+      <li class="m-0"><a href="#spacing">Spacing and scales</a></li>
+      <li class="m-0"><a href="#components">Components</a></li>
+      <li class="m-0"><a href="#gotchas">Easy to miss</a></li>
+      <li class="m-0"><a href="#v4">v4 &rarr; v5</a></li>
+    </ul>
+  </nav>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="colour">Colour</h2>
+  <p>Work down the list and stop at the first one that fits. <span class="bold">Default to tokens and roles</span>: they change with dark mode. Numbered shades don't.</p>
+  <table class="is-responsive has-border">
+    <caption class="screen-reader-text">Which colour helper to use</caption>
+    <thead><tr><th scope="col">I want&hellip;</th><th scope="col">Use</th><th scope="col">Changes in dark mode?</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Page text, softer text, headings</th><td><span class="code-ref">token(color-text)</span> <span class="code-ref">token(color-text-muted)</span> <span class="code-ref">token(color-headings)</span></td><td>Yes</td></tr>
+      <tr><th scope="row">The page background, or a slightly raised one</th><td><span class="code-ref">token(color-bg)</span> <span class="code-ref">token(color-bg-soft)</span></td><td>Yes</td></tr>
+      <tr><th scope="row">A normal border</th><td><span class="code-ref">token(border-color)</span></td><td>Yes</td></tr>
+      <tr><th scope="row">Brand-coloured text on the page</th><td><span class="code-ref">token(color-primary-text)</span> or <span class="css-ref">.text-primary</span></td><td>Yes, and always readable</td></tr>
+      <tr><th scope="row">A tint, border, hover or strong shade of a family</th><td><span class="code-ref">get-color-role(primary, subtle)</span></td><td>Yes</td></tr>
+      <tr><th scope="row">The brand colour itself</th><td><span class="code-ref">get-color(primary)</span></td><td>No, on purpose</td></tr>
+      <tr><th scope="row">Text on a coloured background</th><td><span class="code-ref">get-on-color(&hellip;)</span> with the same background</td><td>If the background does</td></tr>
+      <tr><th scope="row">A real colour value, for Sass maths, an SVG data-URI or the contrast linter</th><td><span class="code-ref">get-color-raw(primary, 500)</span></td><td>No, fixed at build</td></tr>
+      <tr><th scope="row">One exact shade</th><td><span class="code-ref">get-color(primary, 700)</span></td><td>No. Last resort</td></tr>
+    </tbody>
+  </table>
+  <p><span class="bold">When is a numbered shade right?</span> Only when something should look the same in both modes, or in a <span class="variable-ref">$background-colors</span> entry, which can't take a role. Don't put a numbered shade on a background that changes, or the other way round: one will move and the other won't.</p>
+  <pre class="language-scss"><code>
+    .promo {
+      background: get-color-role(primary, subtle);
+      border: 1px solid get-color-role(primary, muted);
+      color: get-on-color(get-color-role(primary, subtle));
+    }
+  </code></pre>
+
+  <h3 class="h4" id="roles">The four roles</h3>
+  <table class="is-responsive has-border">
+    <caption class="screen-reader-text">Colour roles and the shades they use in light and dark mode</caption>
+    <thead><tr><th scope="col">Role</th><th scope="col">For</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="code-ref">subtle</span></th><td>Tinted backgrounds</td><td style="background: var(--jf-color-primary-50); color: var(--jf-color-on-primary-50);">50</td><td style="background: var(--jf-color-primary-800); color: var(--jf-color-on-primary-800);">800</td></tr>
+      <tr><th scope="row"><span class="code-ref">muted</span></th><td>Borders, quiet fills</td><td style="background: var(--jf-color-primary-300); color: var(--jf-color-on-primary-300);">300</td><td style="background: var(--jf-color-primary-700); color: var(--jf-color-on-primary-700);">700</td></tr>
+      <tr><th scope="row"><span class="code-ref">emphasis</span></th><td>Hover and active states, links</td><td style="background: var(--jf-color-primary-700); color: var(--jf-color-on-primary-700);">700</td><td style="background: var(--jf-color-primary-300); color: var(--jf-color-on-primary-300);">300</td></tr>
+      <tr><th scope="row"><span class="code-ref">strong</span></th><td>Text on a tint</td><td style="background: var(--jf-color-primary-900); color: var(--jf-color-on-primary-900);">900</td><td style="background: var(--jf-color-primary-200); color: var(--jf-color-on-primary-200);">200</td></tr>
+    </tbody>
+  </table>
+  <p>More: <a href="./theme-colors.html#roles">Theme colours</a>, <a href="./mixins.html">Mixins and functions</a>.</p>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="surfaces">Surfaces</h2>
+  <p>A surface is a box with its own background, where everything inside needs to stay readable: text, headings and muted text.</p>
+  <table class="is-responsive has-border">
+    <caption class="screen-reader-text">Which way to make a surface</caption>
+    <thead><tr><th scope="col">I have&hellip;</th><th scope="col">Use</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Markup I can put a class on</th><td><span class="css-ref">.bg-soft</span> <span class="css-ref">.bg-inverse</span> <span class="css-ref">.bg-primary</span>, or <span class="css-ref">.bg-base</span> to go back to the page colours</td></tr>
+      <tr><th scope="row">A project colour that needs its own <span class="css-ref">.bg-*</span> class</th><td>An entry in <span class="variable-ref">$background-colors</span></td></tr>
+      <tr><th scope="row">My own component, with headings, text or muted text inside</th><td><span class="code-ref">@include surface(&hellip;)</span></td></tr>
+      <tr><th scope="row">Buttons on a <span class="css-ref">.bg-*</span></th><td>They don't adapt. Set <span class="css-ref">--jf-button-color-text</span> on <span class="css-ref">.outline</span> and <span class="css-ref">.ghost</span>. <a href="./buttons.html#on-a-background">Which property does what</a></td></tr>
+      <tr><th scope="row">A badge or button with one bit of text</th><td>No surface. Just <span class="code-ref">background</span> and <span class="code-ref">color: get-on-color(&hellip;)</span></td></tr>
+    </tbody>
+  </table>
+  <p><span class="code-ref">@include surface($background, $text, $headings)</span> <span class="bold">sets the tokens but doesn't paint anything</span>. Always add the two lines after it:</p>
+  <pre class="language-scss"><code>
+    .panel-thing {
+      @include surface(
+        token(color-bg-soft),
+        token(color-text-soft),
+        token(color-headings-soft)
+      );
+      background-color: token(color-surface);
+      color: token(color-text);
+    }
+  </code></pre>
+  <p>The three values for the usual surfaces:</p>
+  <table class="is-responsive has-border">
+    <caption class="screen-reader-text">Values to pass to the surface mixin</caption>
+    <thead><tr><th scope="col">Surface</th><th scope="col">Background</th><th scope="col">Text</th><th scope="col">Headings</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Soft</th><td><span class="code-ref">token(color-bg-soft)</span></td><td><span class="code-ref">token(color-text-soft)</span></td><td><span class="code-ref">token(color-headings-soft)</span></td></tr>
+      <tr><th scope="row">Inverse</th><td><span class="code-ref">token(color-bg-inverse)</span></td><td><span class="code-ref">token(color-text-inverse)</span></td><td><span class="code-ref">token(color-headings-inverse)</span></td></tr>
+      <tr><th scope="row">Family tint</th><td><span class="code-ref">get-color-role(primary, subtle)</span></td><td><span class="code-ref">token(color-on-primary-subtle)</span></td><td><span class="code-ref">token(color-on-primary-subtle-tint)</span></td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Always pass the headings. Without them, headings keep the colour of whatever the box sits inside.</li>
+    <li><span class="code-ref">token(color-surface)</span> only works on the element that made the surface. It isn't passed down to children, so there it's transparent.</li>
+    <li>Links keep the theme's link colour. To change them, set <span class="css-ref">--jf-link-color</span>, <span class="css-ref">-active</span> and <span class="css-ref">-visited</span> <em>after</em> the include, which resets them.</li>
+  </ul>
+  <p>More: <a href="./theme-colors.html#surfaces">Background modifiers</a>, <a href="./theme-colors.html#surface-mixin">The surface mixin</a>.</p>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="dark-mode">Dark mode</h2>
+  <table class="is-responsive has-border">
+    <caption class="screen-reader-text">Dark mode tools</caption>
+    <thead><tr><th scope="col">I want&hellip;</th><th scope="col">Use</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Colours that change by themselves</th><td>Tokens and roles, not numbered shades</td></tr>
+      <tr><th scope="row">Something a token can't do, like inverting a logo</th><td><span class="code-ref">@include in-dark-mode { &hellip; }</span> inside the selector</td></tr>
+      <tr><th scope="row">A light-only or dark-only default</th><td><span class="code-ref">&lt;html data-default-theme="light"&gt;</span></td></tr>
+      <tr><th scope="row">A toggle button</th><td><span class="code-ref">data-theme-toggle</span></td></tr>
+      <tr><th scope="row">Separate light, dark and system buttons</th><td><span class="code-ref">data-theme-set="light"</span> / <span class="code-ref">"dark"</span> / <span class="code-ref">"system"</span></td></tr>
+      <tr><th scope="row">No dark mode at all</th><td><span class="variable-ref">$dark-mode-enabled: false</span></td></tr>
+      <tr><th scope="row">To react in JavaScript</th><td><span class="code-ref">JellyfishTheme.get()</span>, or the <span class="code-ref">jfThemeChange</span> event on <span class="code-ref">&lt;html&gt;</span></td></tr>
+    </tbody>
+  </table>
+  <p><span class="bold">Who wins:</span> the visitor's choice, then <span class="code-ref">data-default-theme</span>, then their device's setting.</p>
+  <pre class="language-scss"><code>
+    .site-logo {
+      @include in-dark-mode {
+        filter: invert(1);
+      }
+    }
+  </code></pre>
+  <p>More: <a href="./theme-colors.html#dark-mode">Dark mode</a>, <a href="./getting-started.html#dark-mode">the script for your &lt;head&gt;</a>.</p>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="layout">Layout</h2>
+  <table class="is-responsive has-border">
+    <caption class="screen-reader-text">Which layout class to use</caption>
+    <thead><tr><th scope="col">I want&hellip;</th><th scope="col">Use</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Columns with set widths (the default)</th><td><span class="css-ref">.grid</span> &gt; <span class="css-ref">.col.xs-12.md-6</span></td></tr>
+      <tr><th scope="row">Equal cards, however many there are</th><td><span class="css-ref">.auto-grid</span>. Set the smallest width with <span class="css-ref">--jf-col-min</span> (18rem)</td></tr>
+      <tr><th scope="row">Columns that fit their content, or fill what's left</th><td><span class="css-ref">.row</span> &gt; <span class="css-ref">.col.md-auto</span> / <span class="css-ref">.col.md-0</span></td></tr>
+      <tr><th scope="row">Card headings and buttons that line up across a row</th><td><span class="css-ref">.subgrid-rows</span> on a <span class="css-ref">.grid</span> or <span class="css-ref">.auto-grid</span>, with <span class="css-ref">--jf-subgrid-rows</span></td></tr>
+      <tr><th scope="row">A column at the start or end of a <span class="css-ref">.grid</span></th><td><span class="css-ref">.col-start</span> / <span class="css-ref">.col-end</span></td></tr>
+      <tr><th scope="row">Page width and side space</th><td><span class="css-ref">.container</span>, or <span class="css-ref">.container.is-wide</span></td></tr>
+      <tr><th scope="row">To break out to the screen edge</th><td><span class="css-ref">.bleed</span> / <span class="css-ref">.bleed-start</span> / <span class="css-ref">.bleed-end</span></td></tr>
+      <tr><th scope="row">A full-width band with space above and below</th><td><span class="css-ref">.section</span>, with <span class="css-ref">.is-tight</span> or <span class="css-ref">.is-loose</span></td></tr>
+    </tbody>
+  </table>
+  <p><span class="bold">A <span class="css-ref">.col</span> with no size</span> is full width in a <span class="css-ref">.grid</span>, but an equal share of a <span class="css-ref">.row</span> from <span class="code-ref">sm</span> up.</p>
+  <p>More: <a href="./grid.html">Grid</a>.</p>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="breakpoints">Breakpoints</h2>
+  <p><span class="code-ref">sm</span> 600px, <span class="code-ref">md</span> 900px, <span class="code-ref">lg</span> 1200px, <span class="code-ref">xl</span> 1800px. The mixins take a name or a px value.</p>
+  <table class="is-responsive has-border">
+    <caption class="screen-reader-text">Breakpoint tools</caption>
+    <thead><tr><th scope="col">Based on&hellip;</th><th scope="col">Use</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">The screen</th><td><span class="code-ref">@include above(md)</span> / <span class="code-ref">below(md)</span> / <span class="code-ref">between(sm, lg)</span></td></tr>
+      <tr><th scope="row">The component's own container</th><td><span class="code-ref">@include container-above(400px)</span> / <span class="code-ref">container-below()</span> / <span class="code-ref">container-between()</span>. Px only, and a parent needs <span class="code-ref">container-type: inline-size</span></td></tr>
+      <tr><th scope="row">The space a <span class="css-ref">.grid</span> sits in</th><td><span class="css-ref">.grid-scope</span> on a parent. Columns and <span class="css-ref">.hide-*</span> inside then follow its width, not the page's</td></tr>
+      <tr><th scope="row">Hiding in markup</th><td><span class="css-ref">.hide-below-md</span> / <span class="css-ref">.hide-above-md</span> / <span class="css-ref">.hide-md</span>. To always go by the screen: <span class="css-ref">.vp-hide-below-md</span></td></tr>
+    </tbody>
+  </table>
+  <p>More: <a href="./breakpoints.html">Breakpoints</a>, <a href="./container-queries.html">Container queries</a>.</p>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="type">Type</h2>
+  <table class="is-responsive has-border">
+    <caption class="screen-reader-text">Type helpers</caption>
+    <thead><tr><th scope="col">I want&hellip;</th><th scope="col">Use</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A text size with the right line height</th><td><span class="code-ref">@include type(lg)</span></td></tr>
+      <tr><th scope="row">Something to look like an h3</th><td><span class="code-ref">@include h3</span> or <span class="css-ref">.h3</span></td></tr>
+      <tr><th scope="row">Just the size</th><td><span class="code-ref">font-size: font-size(lg)</span></td></tr>
+      <tr><th scope="row">A one-off size that scales with the screen</th><td><span class="code-ref">fluid(24px, 40px)</span></td></tr>
+      <tr><th scope="row">Weight or line height</th><td><span class="code-ref">get-weight(bold)</span> / <span class="code-ref">get-leading(tight)</span></td></tr>
+      <tr><th scope="row">To style all headings, or some</th><td><span class="code-ref">#{headings()}</span> / <span class="code-ref">#{headings(1, 3)}</span></td></tr>
+    </tbody>
+  </table>
+  <p>Sizes: <span class="code-ref">xs sm base md lg xl 2xl 3xl 4xl 5xl 6xl</span>. From <span class="code-ref">md</span> up they scale with the screen. h1 to h6 use <span class="code-ref">4xl 3xl 2xl xl lg md</span>.</p>
+  <p>More: <a href="./typography.html">Typography</a>.</p>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="spacing">Spacing and scales</h2>
+  <table class="is-responsive has-border">
+    <caption class="screen-reader-text">Spacing and other scale helpers</caption>
+    <thead><tr><th scope="col">For&hellip;</th><th scope="col">Use</th><th scope="col">Steps</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Margin, padding, gap</th><td><span class="code-ref">get-space(md)</span></td><td><span class="code-ref">3xs</span> 4px, <span class="code-ref">2xs</span> 8, <span class="code-ref">xs</span> 12, <span class="code-ref">sm</span> 16, <span class="code-ref">md</span> 24, <span class="code-ref">lg</span> 48, <span class="code-ref">xl</span> 96, <span class="code-ref">2xl</span> 128</td></tr>
+      <tr><th scope="row">The space between blocks of content</th><td><span class="code-ref">token(flow)</span></td><td>Same as <span class="code-ref">md</span></td></tr>
+      <tr><th scope="row">Fixed widths and heights, or Sass maths</th><td><span class="code-ref">get-size(4)</span></td><td>Multiples of 16px, so <span class="code-ref">4</span> is 64px</td></tr>
+      <tr><th scope="row">Rounded corners</th><td><span class="code-ref">get-radius(md)</span></td><td><span class="code-ref">none xs sm md lg xl 2xl full</span></td></tr>
+      <tr><th scope="row">Shadow</th><td><span class="code-ref">get-shadow(md)</span></td><td><span class="code-ref">none xs sm md lg xl</span></td></tr>
+      <tr><th scope="row">Transitions</th><td><span class="code-ref">@include motion(color, transform)</span></td><td>Turns off for reduced motion</td></tr>
+      <tr><th scope="row">Any other <span class="css-ref">--jf-*</span> property</th><td><span class="code-ref">token(name)</span></td><td><span class="code-ref">token(border-width)</span></td></tr>
+      <tr><th scope="row">To set a <span class="css-ref">--jf-*</span> property</th><td><span class="code-ref">#{token-name(col-min)}: 14rem;</span></td><td>Wrap Sass values in <span class="code-ref">#{&hellip;}</span></td></tr>
+    </tbody>
+  </table>
+  <p>More: <a href="./design-tokens.html">Design tokens</a>, <a href="./variables.html">Variables</a>.</p>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="components">Components</h2>
+  <table class="is-responsive has-border">
+    <caption class="screen-reader-text">Which component to use</caption>
+    <thead><tr><th scope="col">I want&hellip;</th><th scope="col">Use</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Something that opens and closes</th><td><a href="./accordions.html">Accordion</a>: <span class="code-ref">&lt;details class="accordion-item"&gt;</span></td></tr>
+      <tr><th scope="row">A pop-up that blocks the page</th><td><a href="./overlays.html">Modal</a>: <span class="code-ref">&lt;dialog class="modal"&gt;</span>, opened with <span class="code-ref">data-modal-target="id"</span></td></tr>
+      <tr><th scope="row">Something that slides in from the side or bottom</th><td><a href="./overlays.html">Panel</a>: <span class="code-ref">&lt;dialog class="panel"&gt;</span></td></tr>
+      <tr><th scope="row">A short label on hover or focus</th><td><a href="./overlays.html">Tooltip</a>: <span class="code-ref">interestfor="id"</span></td></tr>
+      <tr><th scope="row">A small box that opens on a tap</th><td><a href="./overlays.html">Toggletip</a>: <span class="code-ref">popovertarget="id"</span></td></tr>
+      <tr><th scope="row">A big menu, or one that shows a level at a time</th><td><a href="./navbar.html">Navbar</a>: <span class="css-ref">.is-mega-menu</span> / <span class="css-ref">.has-drill-down</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="gotchas">Easy to miss</h2>
+  <ul>
+    <li><span class="bold">Sass maths on a token won't compile.</span> <span class="code-ref">get-radius(md) * 0.5</span> fails because it's a <span class="code-ref">var()</span>. Use <span class="code-ref">calc(#{get-radius(md)} * 0.5)</span>.</li>
+    <li><span class="bold">A new brand colour is one line.</span> <span class="code-ref">$colors: ("brand": #0b7)</span> creates every shade, role and text colour, plus <span class="css-ref">.bg-brand</span> and <span class="css-ref">.text-brand</span>.</li>
+    <li><span class="bold">Most component properties are set on the component, not <span class="css-ref">:root</span>.</span> Change <span class="css-ref">--jf-card-padding-x</span> on <span class="css-ref">.card</span>; on <span class="css-ref">:root</span> it does nothing.</li>
+    <li><span class="bold"><span class="variable-ref">$link-color</span> is a family name</span>, such as <span class="code-ref">primary</span>, not a colour.</li>
+    <li><span class="bold">Contrast warnings in the build are real failures.</span> Check your own pairs with the <a href="./accessibility.html">contrast linter</a>.</li>
+    <li><span class="bold">Sticky header?</span> Set <span class="css-ref">--jf-scroll-offset</span> to its height so <span class="code-ref">#links</span> don't land underneath it.</li>
+  </ul>
+</div>
+
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="v4">v4 &rarr; v5</h2>
+  <table class="is-responsive has-border">
+    <caption class="screen-reader-text">Common v4 names and their v5 replacements</caption>
+    <thead><tr><th scope="col">Was</th><th scope="col">Now</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="code-ref">v(name)</span></th><td><span class="code-ref">token(name)</span></td></tr>
+      <tr><th scope="row"><span class="css-ref">--border-color</span></th><td><span class="css-ref">--jf-border-color</span>, and the same for every property</td></tr>
+      <tr><th scope="row"><span class="css-ref">.mt .mr .mb .ml</span></th><td><span class="css-ref">.mbs .mie .mbe .mis</span> (old names still work)</td></tr>
+      <tr><th scope="row"><span class="css-ref">.bg-white</span></th><td><span class="css-ref">.bg-soft</span></td></tr>
+      <tr><th scope="row"><span class="css-ref">.offset-*</span></th><td><span class="css-ref">.col-start</span> / <span class="css-ref">.col-end</span></td></tr>
+      <tr><th scope="row"><span class="css-ref">.vw-100</span></th><td><span class="css-ref">.bleed</span></td></tr>
+      <tr><th scope="row"><span class="css-ref">.small</span></th><td><span class="css-ref">.font-size-small</span></td></tr>
+      <tr><th scope="row"><span class="variable-ref">$element-margin</span></th><td><span class="code-ref">token(flow)</span></td></tr>
+      <tr><th scope="row"><span class="variable-ref">$weight-bold</span></th><td><span class="code-ref">get-weight(bold)</span></td></tr>
+      <tr><th scope="row"><span class="code-ref">smooth()</span></th><td><span class="code-ref">motion()</span></td></tr>
+      <tr><th scope="row"><span class="code-ref">onclick="toggleModal('id')"</span></th><td><span class="code-ref">data-modal-target="id"</span></td></tr>
+    </tbody>
+  </table>
+  <p>Everything else: <a href="./whats-new.html">What's new in v5</a>.</p>
+</div>
+</section>
+</main>
+</div>
+</div>
+<script type="text/javascript" src="../dist/js/jellyfish.min.js"></script>
+<script src="./prism.js"></script>
+<script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    var sidebarLinks = document.querySelectorAll('.sidebar a');
+    if (sidebarLinks.length > 0) {
+      sidebarLinks.forEach(function (linkElement) {
+        var link = linkElement.getAttribute('href');
+        link = link.replace('./', '');
+        var currentPage = window.location.pathname.split('/').pop();
+        if (link == currentPage) {
+          linkElement.classList.add('is-active');
+          linkElement.setAttribute('aria-current', 'page');
+        }
+      });
+    }
+  });
+
+  // Long lines scroll sideways, so code blocks need to take focus (Safari doesn't do it itself)
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      pre.tabIndex = 0;
+    });
+  });
+
+  // On document ready, set up the letters inside the element to be split into spans
+  document.addEventListener("DOMContentLoaded", function () {
+    let itemToChange = document.querySelector("#debounce-example");
+    if (!itemToChange) return;
+
+    if (!itemToChange.classList.contains("is-split")) {
+      // Add the is-split class to the element
+      itemToChange.classList.add("is-split");
+
+      let letters = itemToChange.innerHTML.split("");
+
+      // Wrap each letter inside the element with a span
+      itemToChange.innerHTML = letters
+        .map(
+          (letter) =>
+            `<span class="debounce-letter" style="transition-delay: ${Math.random() * 1
+            }s">${letter}</span>`
+        )
+        .join("");
+    }
+  });
+
+  function debounceExample(eventType) {
+    let itemToChange = document.querySelector("#debounce-example");
+    if (!itemToChange) return;
+
+    if (eventType === "changeCase") {
+      // Get all the letters inside the element and randomly set size between 0.8em and 1.2em
+      let lettersToChange = document.querySelectorAll(".debounce-letter");
+      lettersToChange.forEach((letter) => {
+        letter.style.fontSize = `${Math.random() * 0.4 + 0.8}em`;
+      });
+    } else if (eventType === "changeColor") {
+      let lettersToChange = document.querySelectorAll(".debounce-letter");
+      lettersToChange.forEach((letter) => {
+        let randomColor = Math.floor(Math.random() * 16777215).toString(16);
+        letter.style.color = `#${randomColor}`;
+      });
+    }
+  }
+  jfDebounce("resize", debounceExample, 100, ["changeCase"]);
+  jfDebounce("scroll", debounceExample, ["changeColor"]);
+</script>
+<script type="text/javascript">
+  // Tab-away easter egg: the jellyfish swims across the tab title while you're not looking.
+  (function () {
+    var originalTitle = document.title;
+    var track = ["~", "≈", "-", "~", "≈", "~", "-", "≈"];
+    var pos = 0;
+    var dir = 1;
+    var timer = null;
+
+    function frame() {
+      var chars = track.slice();
+      chars[pos] = "🪼";
+      document.title = chars.join("") + " " + originalTitle;
+      if (pos === track.length - 1) dir = -1;
+      else if (pos === 0) dir = 1;
+      pos += dir;
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        pos = 0;
+        dir = 1;
+        timer = setInterval(frame, 350);
+      } else {
+        clearInterval(timer);
+        document.title = originalTitle;
+      }
+    });
+  })();
+</script>
+</body>
+
+</html>
+

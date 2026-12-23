@@ -121,6 +121,25 @@
       }
     </code></pre>
   </div>
+  <h3 class="h4" id="surface-mixin">The surface mixin</h3>
+  <p><span class="code-ref">@include surface($surface, $on, $headings: null, $solid: null)</span> is what the <span class="css-ref">.bg-*</span> classes use. Reach for it when your own component has a background and holds headings, text or muted text. If you can add a class to the markup, use <span class="css-ref">.bg-*</span> instead; for a single bit of text, <span class="code-ref">color: get-on-color(&hellip;)</span> is enough.</p>
+  <p>It sets the background, text and heading tokens, re-mixes the muted and subtle text, and resets any link colours set by a surface further out. It <span class="bold">doesn't paint anything</span>, so add <span class="code-ref">background-color</span> and <span class="code-ref">color</span> yourself:</p>
+  <pre class="language-scss"><code>
+    .notice {
+      @include surface(
+        get-color-role(primary, subtle),
+        token(color-on-primary-subtle),
+        token(color-on-primary-subtle-tint)
+      );
+      background-color: token(color-surface);
+      color: token(color-text);
+    }
+  </code></pre>
+  <ul>
+    <li><span class="code-ref">$headings</span> &mdash; pass it. Left out, headings keep the colour of the surface around this one.</li>
+    <li><span class="code-ref">$solid</span> &mdash; only for a background that's the same in light and dark. Pass it as a plain colour, such as <span class="code-ref">get-color-raw(primary, 500)</span>, and the muted text and focus ring are adjusted to stay readable on it.</li>
+    <li><span class="css-ref">--jf-color-surface</span> isn't inherited. Read it on the element that includes the mixin, not on its children.</li>
+  </ul>
 </div>
 <div class="section is-tight bg-base" id="text-modifiers">
   <h2 class="h3">Text modifiers</h2>
@@ -176,7 +195,7 @@
     <code>
       JellyfishTheme.get();            // 'dark' | 'light' (resolved)
       JellyfishTheme.set('dark');      // force + persist
-      JellyfishTheme.set('system');    // clear the stored choice, follow the OS
+      JellyfishTheme.set('system');    // force the OS setting + persist
       JellyfishTheme.toggle();         // flip between dark and light
     </code>
   </pre>

@@ -55,6 +55,9 @@
           <li>
             <a href="./whats-new.html">What's new in v5</a>
           </li>
+          <li>
+            <a href="./cheatsheet.html">Cheatsheet</a>
+          </li>
           <li class="li-title mt-0">
             HTML
           </li>
@@ -226,10 +229,50 @@
   </div>
 </div>
 
+<div class="section is-tight bg-base">
+  <h2 class="h3" id="on-a-background">Buttons on a background</h2>
+  <p>Like links, buttons <span class="bold">don't change colour on a <span class="css-ref">.bg-*</span></span>. Check the ones you use on each background, and set their custom properties where they don't stand out:</p>
+  <table class="is-responsive has-border">
+    <caption class="screen-reader-text">Which button custom property to set</caption>
+    <thead><tr><th scope="col">Button</th><th scope="col">Normal</th><th scope="col">Hover and focus</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Solid</th><td><span class="css-ref">--jf-button-color-theme</span> (fill), <span class="css-ref">--jf-button-color-text</span></td><td><span class="css-ref">--jf-button-hover-color-theme</span> (fill), <span class="css-ref">--jf-button-hover-color-text</span></td></tr>
+      <tr><th scope="row"><span class="css-ref">.outline</span></th><td><span class="css-ref">--jf-button-color-text</span> (text and border)</td><td>Same as solid, because it fills in</td></tr>
+      <tr><th scope="row"><span class="css-ref">.ghost</span></th><td><span class="css-ref">--jf-button-color-text</span></td><td><span class="css-ref">--jf-button-hover-color-text</span></td></tr>
+    </tbody>
+  </table>
+  <pre class="language-scss"><code>
+    .bg-primary {
+      .button.outline,
+      .button.ghost {
+        #{token-name(button-color-text)}: token(color-text);
+      }
+      .button.primary:not(.outline, .ghost) {
+        #{token-name(button-color-theme)}: token(color-text);
+        #{token-name(button-color-text)}: token(color-primary);
+      }
+    }
+  </code></pre>
+  <p>Set the properties on the button, not on the section, because every button sets its own. Don't set <span class="code-ref">color</span> or <span class="code-ref">background-color</span>: that also overrides the hover style. <span class="css-ref">.soft</span> and <span class="css-ref">.muted</span> work the same way.</p>
+  <h3 class="h4">Adding your own button colour</h3>
+  <p>A colour in <span class="variable-ref">$colors</span> gets its button for free. If you write one yourself, give it a second text colour for <span class="css-ref">.outline</span> and <span class="css-ref">.ghost</span>, which have no fill behind them:</p>
+  <pre class="language-scss"><code>
+    .button.brand {
+      #{token-name(button-color-theme)}: #ffd166;
+      #{token-name(button-color-text)}: #231f20;
+
+      &:where(.outline, .ghost) {
+        #{token-name(button-color-text)}: #7a5200;
+      }
+    }
+  </code></pre>
+</div>
+
 <div class="section is-tight bg-soft">
   <h2 class="h3" id="overriding">Overriding</h2>
   <ul>
     <li><strong>One button / a scoped rule</strong> &mdash; <span class="code-ref">--jf-button-color-theme</span> / <span class="code-ref">-color-text</span> and their <span class="code-ref">-hover-</span> pair; <span class="code-ref">--jf-button-padding-x</span> / <span class="code-ref">-y</span>; <span class="code-ref">--jf-button-scale-modifier</span>.</li>
+    <li><strong>On a background</strong> &mdash; see <a href="#on-a-background">Buttons on a background</a>.</li>
     <li><strong>Everywhere</strong> &mdash; the Sass variables below. <span class="variable-ref">$buttons</span> is the selector list every rule targets; <span class="variable-ref">$button-base-color</span> sets the default family.</li>
   </ul>
 
@@ -279,10 +322,9 @@
       <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
       <tbody>
         <tr><td><span class="css-ref">--jf-button-color-theme</span></td><td>the family's 500</td><td>Fill and border colour. Family / <span class="css-ref">.soft</span> / <span class="css-ref">.muted</span> modifiers repoint it.</td></tr>
-        <tr><td><span class="css-ref">--jf-button-outline-color</span></td><td>the theme colour</td><td>Text and border of <span class="css-ref">.outline</span>, and text of <span class="css-ref">.ghost</span>. Mixed with the text colour only as far as it needs to pass 4.5:1 on the page background.</td></tr>
-        <tr><td><span class="css-ref">--jf-button-color-text</span></td><td>its <span class="code-ref">--jf-color-on-*</span></td><td>Text colour, contrast-picked against the fill.</td></tr>
+        <tr><td><span class="css-ref">--jf-button-color-text</span></td><td>its <span class="code-ref">--jf-color-on-*</span></td><td>Text colour, contrast-picked against the fill. On <span class="css-ref">.outline</span> and <span class="css-ref">.ghost</span> it's <span class="code-ref">--jf-color-{family}-text</span>, which is readable on the page, and colours the border too.</td></tr>
         <tr><td><span class="css-ref">--jf-button-hover-color-theme</span></td><td>the family at <span class="variable-ref">$button-hover-value</span></td><td>Fill and border on hover / focus. Not emitted when <span class="variable-ref">$button-hover-value</span> is <span class="code-ref">500</span>.</td></tr>
-        <tr><td><span class="css-ref">--jf-button-hover-color-text</span></td><td>its <span class="code-ref">--jf-color-on-*</span></td><td>Text colour on hover / focus.</td></tr>
+        <tr><td><span class="css-ref">--jf-button-hover-color-text</span></td><td>its <span class="code-ref">--jf-color-on-*</span></td><td>Text colour on hover / focus. On a <span class="css-ref">.ghost</span> it's <span class="css-ref">--jf-color-text</span>, as there's no fill.</td></tr>
         <tr><td><span class="css-ref">--jf-button-padding-x</span> </td><td><span class="variable-ref">$button-padding-x</span></td><td>Inline padding, multiplied by the scale modifier below.</td></tr>
         <tr><td><span class="css-ref">--jf-button-padding-y</span></td><td><span class="variable-ref">$button-padding-y</span></td><td>Block padding, multiplied by the scale modifier below.</td></tr>
         <tr><td><span class="css-ref">--jf-button-scale-modifier</span></td><td><span class="code-ref">1</span></td><td>Multiplier applied to both paddings. <span class="css-ref">.xsmall</span> sets <span class="code-ref">0.66</span>, <span class="css-ref">.small</span> <span class="code-ref">0.8</span>, <span class="css-ref">.large</span> <span class="code-ref">1</span>.</td></tr>

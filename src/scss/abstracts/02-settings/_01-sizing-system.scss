@@ -50,6 +50,6 @@ $space-scale: map.merge(
 $flow-step: "md" !default;
 $scroll-offset: 0 !default;
 
-$section-space: fluid(get-size(2), get-size(6)) !default;
+$section-space: fluid(get-size(2), get-size(4)) !default;
 $section-space-tight: fluid(get-size(2), get-size(3)) !default;
 $section-space-loose: fluid(get-size(3), get-size(8)) !default;

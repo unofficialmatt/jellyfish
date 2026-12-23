@@ -40,7 +40,7 @@
       </tr>
       <tr>
         <td><span class="variable-ref">$section-space</span></td>
-        <td><span class="code-ref">fluid(32px, 96px)</span></td>
+        <td><span class="code-ref">fluid(32px, 64px)</span></td>
         <td>Block padding on a <a href="./grid.html#sections">.section</a> band, emitted as <span class="code-ref">--jf-section-space</span>.</td>
       </tr>
       <tr>
@@ -223,8 +223,8 @@
       </tr>
       <tr>
         <td><span class="variable-ref">$measure</span></td>
-        <td><span class="code-ref">none</span></td>
-        <td>Optional max line length for reading text (WCAG 1.4.8). Emitted as <span class="code-ref">--jf-measure</span> and applied as <span class="code-ref">max-inline-size</span> to <span class="css-ref">p</span> / <span class="css-ref">li</span> / <span class="css-ref">dd</span> / <span class="css-ref">blockquote</span>. Set a <span class="code-ref">ch</span> value (e.g. <span class="code-ref">66ch</span>), or flip it on per-context at runtime via the custom property.</td>
+        <td><span class="code-ref">90ch</span></td>
+        <td>Max line length for reading text (WCAG 1.4.8). Emitted as <span class="code-ref">--jf-measure</span> and applied as <span class="code-ref">max-inline-size</span> to <span class="css-ref">p</span> / <span class="css-ref">li</span> / <span class="css-ref">dd</span> / <span class="css-ref">blockquote</span>. <span class="code-ref">none</span> turns it off. Change it for one area with the custom property.</td>
       </tr>
       <tr>
         <td><span class="variable-ref">$font-size-adjust</span></td>
@@ -484,8 +484,8 @@
       </tr>
       <tr>
         <td><span class="variable-ref">$scoped-layout</span></td>
-        <td><span class="code-ref">false</span></td>
-        <td>Opt in to <a href="./grid.html#scoped-layout">container-based grid, order, bleed and hide/show</a> &mdash; <span class="css-ref">.col</span>, <span class="css-ref">.order-*</span>, <span class="css-ref">.bleed-*</span> and <span class="css-ref">hide-*</span> measure the nearest <span class="css-ref">.grid-scope</span> ancestor (<span class="code-ref">&lt;body&gt;</span> by default) instead of the viewport. Off is byte-identical to a build without the flag.</td>
+        <td><span class="code-ref">true</span></td>
+        <td><a href="./grid.html#scoped-layout">Container-based grid, order, bleed and hide/show</a> &mdash; <span class="css-ref">.col</span>, <span class="css-ref">.order-*</span>, <span class="css-ref">.bleed-*</span> and <span class="css-ref">hide-*</span> measure the nearest <span class="css-ref">.grid-scope</span> ancestor (<span class="code-ref">&lt;body&gt;</span> by default) instead of the viewport. <span class="code-ref">false</span> uses plain media queries.</td>
       </tr>
     </tbody>
   </table>

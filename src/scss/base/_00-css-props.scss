@@ -23,7 +23,11 @@
 }
 
 :root {
-  color-scheme: light dark;
+  @if $dark-mode-enabled {
+    color-scheme: light dark;
+  } @else {
+    color-scheme: light;
+  }
   #{token-name("color-white")}: #{$color-white};
   #{token-name("color-black")}: #{$color-black};
   @include map-to-css-properties($colors, "color-");

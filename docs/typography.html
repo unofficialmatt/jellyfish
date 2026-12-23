@@ -55,6 +55,9 @@
           <li>
             <a href="./whats-new.html">What's new in v5</a>
           </li>
+          <li>
+            <a href="./cheatsheet.html">Cheatsheet</a>
+          </li>
           <li class="li-title mt-0">
             HTML
           </li>
@@ -303,7 +306,7 @@
 
 <div class="section is-tight bg-base">
   <h2 class="h3">Reading measure</h2>
-  <p>Set <span class="variable-ref">$measure</span> (or <span class="code-ref">--jf-measure</span> at runtime) to a value like <span class="code-ref">66ch</span> to cap line length on <span class="code-ref">p</span> / <span class="code-ref">li</span> / <span class="code-ref">dd</span> / <span class="code-ref">blockquote</span> / <span class="code-ref">small</span> (WCAG 1.4.8). Default is <span class="code-ref">none</span>.</p>
+  <p><span class="variable-ref">$measure</span> (or <span class="code-ref">--jf-measure</span> at runtime) caps line length on <span class="code-ref">p</span> / <span class="code-ref">li</span> / <span class="code-ref">dd</span> / <span class="code-ref">blockquote</span> / <span class="code-ref">small</span> (WCAG 1.4.8). Default is <span class="code-ref">90ch</span>; <span class="code-ref">none</span> turns it off.</p>
 </div>
 
 <div class="section is-tight bg-soft">
@@ -336,7 +339,7 @@
         <tr><td><span class="variable-ref">$root-font-size</span></td><td><span class="code-ref">token(font-size-base)</span> (1rem)</td><td>Applied to <span class="code-ref">&lt;html&gt;</span> &rarr; <span class="css-ref">--jf-root-font-size</span>. The whole scale is <span class="code-ref">rem</span>, so overriding this one property rescales everything &mdash; that's how the <a href="./accessibility.html">font-size control</a> works.</td></tr>
         <tr><td><span class="variable-ref">$root-line-height</span></td><td><span class="code-ref">token(leading-base)</span> (1.5),</td><td>Applied to <span class="code-ref">&lt;body&gt;</span> &rarr; <span class="css-ref">--jf-root-line-height</span>. Holds a <span class="code-ref">var()</span>, so it can't be passed to Sass maths &mdash; use the token.</td></tr>
         <tr><td><span class="variable-ref">$font-size-adjust</span></td><td><span class="code-ref">none</span></td><td>&rarr; <span class="css-ref">--jf-font-size-adjust</span> on <span class="code-ref">&lt;html&gt;</span>. Normalises apparent size across faces by x-height when a swapped-in typeface reads small or large. Progressive &mdash; unsupported browsers skip it.</td></tr>
-        <tr><td><span class="variable-ref">$measure</span></td><td><span class="code-ref">none</span></td><td>&rarr; <span class="css-ref">--jf-measure</span>, a <span class="code-ref">max-inline-size</span> on <span class="code-ref">p</span> / <span class="code-ref">li</span> / <span class="code-ref">dd</span> / <span class="code-ref">blockquote</span> / <span class="code-ref">small</span> (WCAG 1.4.8). Set a <span class="code-ref">ch</span> value like <span class="code-ref">66ch</span>.</td></tr>
+        <tr><td><span class="variable-ref">$measure</span></td><td><span class="code-ref">90ch</span></td><td>&rarr; <span class="css-ref">--jf-measure</span>, a <span class="code-ref">max-inline-size</span> on <span class="code-ref">p</span> / <span class="code-ref">li</span> / <span class="code-ref">dd</span> / <span class="code-ref">blockquote</span> / <span class="code-ref">small</span> (WCAG 1.4.8). <span class="code-ref">none</span> turns it off.</td></tr>
       </tbody>
     </table>
   </div>

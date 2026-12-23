@@ -18,8 +18,8 @@
     display: block;
     z-index: 100000;
     padding: get-space(2xs);
-    color: token(color-text);
-    background-color: token(color-surface);
+    color: token(color-text-base);
+    background-color: token(color-bg);
   }
 }
 

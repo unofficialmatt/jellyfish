@@ -10,4 +10,4 @@ $breakpoints: (
 $grid-columns: 12;
 $grid-one-col: math.div(100%, $grid-columns);
 
-$scoped-layout: false !default;
+$scoped-layout: true !default;

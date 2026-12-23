@@ -12,7 +12,7 @@ What has shipped in v5, what's still open, and what was considered and left out.
 - **Accessibility checks by hand.** VoiceOver and NVDA on the overlays, stacked tables and mobile menu; Windows High Contrast on a real machine.
 - **Nested `.grid` in a `.col`.** Its columns don't line up with the outer 12-column grid. `.subgrid-rows` only lines up row heights. To decide: whether to add a `subgrid` version for columns.
 - **Esc in the drill-down menu.** In the slide-in menu, Esc closes the whole menu. It should go up one level and focus that level's button, as it does on the bar, and close the menu only from the top. While a submenu button is the way back, give it an `aria-label` such as "Back to Species". No hidden instruction text. Esc on a popover is the browser's, so test in Chrome, Safari and Firefox.
-- **`.text-{family}` on `bg-*` surfaces.** `--jf-color-{family}-text` is picked against the page only, so `.text-{family}` or an outline button on a `bg-*` can fall below 4.5:1 without a lint warning. Preferred fix: `surface()` picks the shade again against its plain colour.
+- **`.text-{family}` on `bg-*` surfaces.** `--jf-color-{family}-text` is picked against the page only, so `.text-{family}` on a `bg-*` can fall below 4.5:1 without a lint warning.
 - **Coloured callout headings for secondary and warning.** No shade of those families passes on their `-subtle` background (50 light, 800 dark), so the headings use the text colour. Fix: push `-subtle` further from the seed.
 - **`%accessible-focus` as a mixin.** It would add CSS at every use, but the minifier couldn't merge the focus ring rules in a way that breaks them. To decide.
 
@@ -57,6 +57,7 @@ Each has its own `$generate-*` flag and docs page, uses the semantic tokens, and
 - **Cascade layers (`@layer`).** Themes and plugins need to override Jellyfish the ordinary way.
 - **`:where()` on base elements.** It let any plugin's `body { font-size }` or `html { box-sizing }` beat Jellyfish and break the layout. Keep it for parts inside a component, or to remove an `!important`.
 - **APCA contrast.** Built, then replaced with WCAG 2.x AA, because it was stricter than the standard this project works to.
+- **Buttons and links that recolour themselves on a `bg-*`.** The project checks and sets them, as `buttons.html` and `theme-colors.html` explain.
 - **`light-dark()`.** A class on `<html>` lets a theme override a single dark value.
 - **A `<dialog>` for the mobile menu.** It can't also be the always-visible bar on wide screens.
 - **Container units for `--jf-bleed-space`.** They can't point at a named container, so it uses `100vw`.
@@ -66,6 +67,11 @@ Each has its own `$generate-*` flag and docs page, uses the semantic tokens, and
 ---
 
 ## Shipped
+
+### 5.3 (not released yet)
+
+- **New defaults:** `$scoped-layout` is on, `$measure` is `90ch`, and `$section-space` goes up to 64px. These match how every project was already set up.
+- **Buttons:** `--jf-button-color-text` colours every button's text. `--jf-button-outline-color` is removed.
 
 ### 5.2
 
@@ -81,7 +87,7 @@ Each has its own `$generate-*` flag and docs page, uses the semantic tokens, and
 
 ### 5.1
 
-- **Scoped layout:** with `$scoped-layout` on, the grid, bleeds and `hide-*` measure the nearest `.grid-scope` instead of the screen. `.vp-hide-*` always measures the screen. It's off by default for projects, and on in this repo's own build so the docs can show it.
+- **Scoped layout:** with `$scoped-layout` on, the grid, bleeds and `hide-*` measure the nearest `.grid-scope` instead of the screen. `.vp-hide-*` always measures the screen. On by default from 5.3.
 - **Link colours per surface:** `--jf-link-color*` changes links on one surface without affecting surfaces inside it. The theme's own colour is `--jf-link-color-default*`.
 
 ### 5.0

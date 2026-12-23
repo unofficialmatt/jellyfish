@@ -46,9 +46,9 @@ dialog.modal {
   // zeroes the duration tokens, so it all collapses to instant.
   opacity: 0;
   transition:
-    opacity var(--jf-duration-slow) var(--jf-ease-in-out),
-    overlay var(--jf-duration-slow) allow-discrete,
-    display var(--jf-duration-slow) allow-discrete;
+    opacity token(duration-slow) token(ease-in-out),
+    overlay token(duration-slow) allow-discrete,
+    display token(duration-slow) allow-discrete;
 
   &[open] {
     display: flex;
@@ -70,9 +70,9 @@ dialog.modal {
     background-color: $modal-backdrop-color;
     opacity: 0;
     transition:
-      opacity var(--jf-duration-slow) var(--jf-ease-in-out),
-      overlay var(--jf-duration-slow) allow-discrete,
-      display var(--jf-duration-slow) allow-discrete;
+      opacity token(duration-slow) token(ease-in-out),
+      overlay token(duration-slow) allow-discrete,
+      display token(duration-slow) allow-discrete;
   }
   &[open]::backdrop {
     opacity: $modal-backdrop-opacity;

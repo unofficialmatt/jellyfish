@@ -5,7 +5,8 @@
 
 function jfLazyLoadBackgroundImage(element) {
   var bgImage = element.getAttribute('data-bg-img');
-  element.style.backgroundImage = "url("+bgImage+")";
+  if (!bgImage) return;
+  element.style.backgroundImage = "url(" + JSON.stringify(bgImage) + ")";
   element.removeAttribute('data-bg-img');
 }
 document.addEventListener("DOMContentLoaded", function() {

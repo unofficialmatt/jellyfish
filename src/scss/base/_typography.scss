@@ -37,8 +37,7 @@ figcaption {
   text-wrap: pretty;
 }
 
-// Optional reading measure (WCAG 1.4.8). --jf-measure defaults to `none`;
-// set $measure or override the custom property to cap line length. `small` is
+// Reading measure (WCAG 1.4.8), from $measure / --jf-measure. `small` is
 // display:block here, so fine-print blocks get it too.
 p,
 li,

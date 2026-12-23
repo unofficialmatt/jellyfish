@@ -171,14 +171,14 @@
 
     .navbar-start {
       justify-content: flex-start; // push to front
-      margin-right: auto;
+      margin-inline-end: auto;
       display: flex;
       align-items: stretch;
     }
 
     .navbar-end {
       justify-content: flex-end; // push to end
-      margin-left: auto;
+      margin-inline-start: auto;
       display: flex;
       align-items: center;
     }

@@ -31,8 +31,8 @@
   }
 }
 
-// Layout queries used by grid, ordering, bleed and hide/show. Off (default): plain
-// media queries, same as above/below/between. On ($scoped-layout): measure the nearest
+// Layout queries used by grid, ordering, bleed and hide/show. With $scoped-layout
+// off: plain media queries, same as above/below/between. On (default): measure the nearest
 // `.grid-scope` ancestor (`body` by default) instead of the viewport.
 
 @mixin layout-above($min) {

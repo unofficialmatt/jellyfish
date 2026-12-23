@@ -23,19 +23,18 @@ function jfSetCookie(name, value, days) {
  * @param {string} cookiename
  */
 function jfGetCookie(cookiename) {
-  var name = cookiename + "=";
-  var decodedCookie = decodeURIComponent(document.cookie);
-  var ca = decodedCookie.split(';');
-  for (var i = 0; i < ca.length; i++) {
-    var c = ca[i];
-    while (c.charAt(0) == ' ') {
-      c = c.substring(1);
-    }
-    if (c.indexOf(name) == 0) {
-      return c.substring(name.length, c.length);
-    }
+  var prefix = cookiename + "=";
+  var cookie = document.cookie.split("; ").find(function (item) {
+    return item.indexOf(prefix) === 0;
+  });
+  if (!cookie) return "";
+
+  var value = cookie.substring(prefix.length);
+  try {
+    return decodeURIComponent(value);
+  } catch (e) {
+    return value; // Set by another script, and not encoded
   }
-  return "";
 }
 
 /**

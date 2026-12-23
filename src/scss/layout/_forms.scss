@@ -115,12 +115,14 @@ select {
   background-color: token(form-input-background);
   background-image: token(form-select-bg-img);
   background-repeat: no-repeat;
-  background-position: right get-space(2xs) center;
+  #{token-name("form-select-arrow-x")}: calc(100% - #{get-space(2xs)});
+  background-position: token(form-select-arrow-x) center;
   background-size: get-size(1) get-size(0.75);
   padding-inline-end: calc(get-space(2xs) * 2 + get-space(sm));
-  line-height: get-leading(
-    snug
-  ); // looser than %forms' flush so the value isn't clipped
+  line-height: get-leading(snug);
+  &:dir(rtl) {
+    #{token-name("form-select-arrow-x")}: #{get-space(2xs)};
+  }
 }
 
 // Make color picker look better

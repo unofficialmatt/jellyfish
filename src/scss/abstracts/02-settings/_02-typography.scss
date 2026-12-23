@@ -59,8 +59,8 @@ $type-leading: map.merge(
   $type-leading
 );
 
-// Optional max line length for reading text (WCAG 1.4.8).
-$measure: none !default;
+// Max line length for reading text (WCAG 1.4.8). `none` turns it off.
+$measure: 90ch !default;
 
 $font-size-adjust: none !default;
 $root-font-size: token(font-size-base) !default;

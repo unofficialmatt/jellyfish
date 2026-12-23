@@ -2,9 +2,6 @@
 #{$buttons} {
   #{token-name("button-color-theme")}: #{token(color-#{$button-base-color})};
   #{token-name("button-color-text")}: #{get-on-color($button-base-color)};
-  #{token-name("button-outline-color")}: #{token(
-      color-#{$button-base-color}-text
-    )};
 
   @if $button-hover-value != 500 {
     #{token-name("button-hover-color-theme")}: #{token(
@@ -137,19 +134,31 @@ a.button {
 
   &.outline,
   &.ghost {
-    color: token(button-outline-color);
+    #{token-name("button-color-text")}: #{token(
+        color-#{$button-base-color}-text
+      )};
     background-color: transparent;
-    border-color: token(button-outline-color);
+    border-color: token(button-color-text);
+    &:disabled {
+      background-color: transparent !important;
+      border-color: token(button-color-text) !important;
+    }
   }
   &.ghost {
     @if $button-hover-value != 500 {
-      #{token-name("button-hover-color-text")}: #{token(color-text)};
       text-decoration: underline $text-decoration-thickness $text-decoration-style $text-decoration-color;
       border-color: transparent;
       &:hover,
       &:focus {
         border-color: transparent;
         background-color: transparent;
+      }
+      // :where() so a project's own underline on .ghost wins
+      &:where(:hover, :focus) {
+        text-decoration-thickness: #{token(border-width-strong)};
+      }
+      &:disabled {
+        border-color: transparent !important;
       }
     }
   }
@@ -166,6 +175,8 @@ a.button {
   }
 }
 
+// Colour variants only set tokens. Painting here would beat .outline and .ghost.
+// Each has a second text colour for .outline and .ghost, which sit on the page.
 .button,
 a.button {
   @each $key, $map in $colors {
@@ -181,8 +192,10 @@ a.button {
           neutral,
           subtle
         )};
+      #{token-name("button-hover-color-text")}: #{token(
+          color-on-neutral-subtle
+        )};
     }
-    color: token(button-color-text);
   }
   &.muted {
     #{token-name("button-color-theme")}: #{get-color-role(neutral, subtle)};
@@ -196,6 +209,14 @@ a.button {
           color-on-neutral-muted
         )};
     }
-    color: token(button-color-text);
+    &:where(.outline, .ghost) {
+      #{token-name("button-color-text")}: #{token(color-text-soft)};
+    }
+  }
+  // After the colours, whose hover text is picked to sit on a fill
+  @if $button-hover-value != 500 {
+    &.ghost {
+      #{token-name("button-hover-color-text")}: #{token(color-text)};
+    }
   }
 }
